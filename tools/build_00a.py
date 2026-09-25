@@ -60,7 +60,7 @@ protocol = pd.DataFrame([dict(
     aggregation="mean over cells (domain x photograph x condition), equal weight",
     bootstrap="paired over domains x photograph identities", n_boot=S.N_BOOT, seed=S.SEED,
     impulse_mask_verified=L.check_condition_masks(strict=True),  # raise, never stamp a silent False
-    descriptor_sha256=sha("lib/z13_final.py"), manifest_sha256=sha("MANIFEST.json"),
+    descriptor_sha256=sha("lib/d13_final.py"), manifest_sha256=sha("MANIFEST.json"),
     hybrid_nr_present=LANDED["hybrid_nr"])])   # SIDD is 00b's business, not this notebook's
 S.write(protocol.T.reset_index().rename(columns={"index": "field", 0: "value"}), "00_protocol")
 print(protocol.T.to_string(header=False))

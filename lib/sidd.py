@@ -29,7 +29,7 @@ import numpy as np
 import pandas as pd
 
 import loaders as L
-from z13_final import z13_from_z17, NAMES13
+from d13_final import z13_from_z17, NAMES13
 
 SIDD = os.path.join(L.RAW, "sidd")
 VAL = os.path.join(SIDD, "validation_cache")

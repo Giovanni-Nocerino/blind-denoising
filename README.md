@@ -6,7 +6,7 @@ exist. No GPU, no denoiser call, no training: the analysis runs on a laptop CPU 
 ## Two rules
 
 1. **Anything that is a descriptor or a statistic is recomputed here from scratch.**
-   `lib/z13_final.py` is a standalone reimplementation of D13 that imports nothing from
+   `lib/d13_final.py` is a standalone reimplementation of D13 that imports nothing from
    `src/noisefp/`, so an edit upstream cannot silently move a published number. Its self-test
    compares the two implementations over the seventeen coordinates and reports the maximum
    absolute difference, which is zero.
@@ -55,7 +55,7 @@ re-encoded. The only change made for distribution is that the `.npz` files origi
 `numpy.savez` were rewritten with `numpy.savez_compressed`, which is the same container with
 deflate turned on: 82 MB becomes 69 MB, `numpy.load` reads both identically, and nothing needs to
 be unpacked before running anything. Every array was compared before and after, and the whole
-analysis was rerun: all 54 files under `csv/` came out byte-for-byte identical. `MANIFEST.json`
+analysis was rerun: every file under `csv/` came out byte-for-byte identical. `MANIFEST.json`
 records the sha256 of the files as they are shipped.
 
 ## Build order
@@ -78,7 +78,7 @@ records the sha256 of the files as they are shipped.
     for n in 01 02 03 04 05 07 08: python tools/run_nb.py notebooks/${n}_*.ipynb
 
 `tools/check_figures.py` does the figure half of that on its own: it empties `figures/`, reruns
-the four builders and the six figure notebooks, and checks that what lands is exactly the set
+the five builders and the seven figure notebooks, and checks that what lands is exactly the set
 the bundle expects. `fig1_pipeline.pdf` is the one it cannot rebuild, because the photograph
 it crops is not redistributed here; set `PIPELINE_SOURCE` to any image to rebuild it.
 
@@ -94,6 +94,16 @@ deconvolved noise PSD of the unweighted luminance (`peak_prom`, `line_frac`, `an
 `anisotropy`). Z17 is the superset with eight radial bands. The deploy transform, `log(marg_var)`
 and `asinh(marg_kurt)`, is applied before the per-fold z-score and is part of the descriptor
 everywhere here; `scale="none"` exists only to reproduce an earlier number on request.
+
+**On the name.** The paper calls the descriptor D13, and so does this bundle's own
+implementation, `lib/d13_final.py`. Parts of the code still carry the earlier name `Z13`: the
+generator-side modules `src/noisefp/z13.py` and `src/noisefp/z17.py`, the frozen tensors
+`raw/parametric/z13.npz` and `raw/discrete/z17_discrete.npz`, the symbols `Z13_INDEX` and
+`z13_from_z17`, and the arm labelled `Z13` in `csv/arms.csv` and the tables. They are the same
+object under an older name. They were deliberately left alone: renaming a frozen tensor would
+break the hashes recorded in `MANIFEST.json`, and renaming an arm label would move strings the
+paper quotes. Read `Z13` as `D13` everywhere; `Z17` is the seventeen-coordinate superset that
+D13 is sliced from.
 
 Routing, in `lib/loaders.fold()`: standardise on the fold's references only, never the queries;
 1-NN in that space; then index the candidate table by the retrieved reference's condition. The

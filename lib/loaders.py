@@ -1,7 +1,7 @@
 """Frozen inputs. Everything under FINAL/raw/ is read-only evidence; nothing here recomputes PSNR.
 
 THE RULE THIS FILE ENFORCES
-    Anything that is a descriptor or a statistic is recomputed from scratch (lib/z13_final.py).
+    Anything that is a descriptor or a statistic is recomputed from scratch (lib/d13_final.py).
     Anything that required a GPU or a denoiser call is imported as a frozen tensor and verified by
     shape, by index order and by hash. A loader raises rather than silently aligning two objects
     that were indexed differently - that is the failure mode that produced the impulse-mask bug.
@@ -32,7 +32,7 @@ REPO = os.path.dirname(FINAL)
 
 import sys
 sys.path.insert(0, HERE)
-from z13_final import z13_from_z17, NAMES13, Z13_INDEX          # noqa: E402
+from d13_final import z13_from_z17, NAMES13, Z13_INDEX          # noqa: E402
 
 def src_dir(relative: str = "") -> str:
     """The vendored source tree. Every module this bundle imports lives under src/.

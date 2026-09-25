@@ -1,5 +1,5 @@
 field,value
-written,2026-09-25 16:09
+written,2026-09-25 21:36
 n_domains,10
 n_conditions,40
 n_photographs,30
@@ -13,6 +13,6 @@ bootstrap,paired over domains x photograph identities
 n_boot,5000
 seed,20260915
 impulse_mask_verified,True
-descriptor_sha256,51063b94048a
-manifest_sha256,468d84ec3b1d
+descriptor_sha256,613feab083bc
+manifest_sha256,39218ed636ca
 hybrid_nr_present,True

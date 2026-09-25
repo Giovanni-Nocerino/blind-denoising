@@ -43,7 +43,7 @@ import numpy as np, pandas as pd
 FINAL = os.path.abspath("..") if os.path.isdir(os.path.join("..", "lib")) else os.getcwd()
 os.chdir(FINAL); sys.path.insert(0, os.path.join(FINAL, "lib"))
 import stats as S
-from z13_final import NAMES13
+from d13_final import NAMES13
 
 # The primary run is the 300-photograph one: thirty per content domain, which is exactly the
 # photograph set the discrete benchmark is built on (verified below). The 40-photograph run of
@@ -71,7 +71,7 @@ Four, and they are the reason this run can be trusted without re-implementing it
 """)
 
 co(r"""
-assert list(raw.index) == NAMES13 == list(dep.index), "coordinate order differs from lib/z13_final"
+assert list(raw.index) == NAMES13 == list(dep.index), "coordinate order differs from lib/d13_final"
 print(f"[ok] coordinate order identical to the descriptor this paper uses")
 
 assert raw.shape == dep.shape == (13, 17), (raw.shape, dep.shape)

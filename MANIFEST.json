@@ -57,8 +57,8 @@
   },
   "experiments/sensitivity/bench_descriptor.py": {
    "bytes": 12946,
-   "mtime": "2026-09-25 14:19:32",
-   "sha256": "cfbbaee30eba019c3f8d98c672b0dd04e5f160049380297c047cfdaa4af38f2c"
+   "mtime": "2026-09-25 21:35:30",
+   "sha256": "9c3dd6617b65698325927e38ae2ba3bc2e0206bc985ca64d5136fbe6d714ca7f"
   },
   "experiments/sensitivity/compare_variants.py": {
    "bytes": 4026,
@@ -95,6 +95,11 @@
    "mtime": "2026-09-25 14:12:55",
    "sha256": "f71651c1e3f7b6ab5da1d7a6108427ead801ca77aef296edbeceed4c5f506f4e"
   },
+  "lib/d13_final.py": {
+   "bytes": 12418,
+   "mtime": "2026-09-25 21:35:30",
+   "sha256": "613feab083bce3611b040ce21a15bebdec7ca088cb29e92265525a7c211125fe"
+  },
   "lib/decision.py": {
    "bytes": 10242,
    "mtime": "2026-09-25 14:12:55",
@@ -112,8 +117,8 @@
   },
   "lib/loaders.py": {
    "bytes": 20962,
-   "mtime": "2026-09-25 14:13:33",
-   "sha256": "16ecc8800211644eee841f0a4e3c1c81cce9e5f2e313f3d136763ae435b3e8de"
+   "mtime": "2026-09-25 21:35:30",
+   "sha256": "cc531f4781b5e428bc6d5f4f635c2d10ddb22121eb86fc4f4fdcf25a5c823853"
   },
   "lib/parametric.py": {
    "bytes": 24117,
@@ -122,13 +127,13 @@
   },
   "lib/scaling.py": {
    "bytes": 4435,
-   "mtime": "2026-09-25 14:12:55",
-   "sha256": "01af120b2c6256dce403e85e1de5e8d6f2e5e210fed13ffdef8af69bf8d9d8f8"
+   "mtime": "2026-09-25 21:35:30",
+   "sha256": "2690d4629f98897c705961dd9dacb2883f51429a2fa8a5cfb60670b1ca989aa3"
   },
   "lib/sidd.py": {
    "bytes": 12367,
-   "mtime": "2026-09-25 14:12:55",
-   "sha256": "a50f8ef0b0e8750214fe886736db31237aac012c3528ff911815b5603356785e"
+   "mtime": "2026-09-25 21:35:30",
+   "sha256": "3282a7cb3543bbca5fc9537f15b6fcaa072529a91b0a2c64766ed54fe59d97f5"
   },
   "lib/stats.py": {
    "bytes": 8811,
@@ -139,11 +144,6 @@
    "bytes": 9075,
    "mtime": "2026-09-25 14:13:33",
    "sha256": "83db0dab4357b7c2a7929a222a546a726ec7e30c04d3fe49d8ffd869360f9fd2"
-  },
-  "lib/z13_final.py": {
-   "bytes": 12418,
-   "mtime": "2026-09-25 14:13:33",
-   "sha256": "51063b94048afde40b59381059d02cb556c7fa7f71be71f80e094b1bdcc37709"
   },
   "raw/discrete/complementary_benchmark.pkl": {
    "bytes": 2977602,
@@ -4647,8 +4647,8 @@
   },
   "tools/build_00a.py": {
    "bytes": 17196,
-   "mtime": "2026-09-25 16:09:19",
-   "sha256": "785290c75b768eb75d3634815e0d99fa5705b63f35df9eb89a5e4719d03d8b6b"
+   "mtime": "2026-09-25 21:35:30",
+   "sha256": "d05ef40506605785303c5eed01536fb5e0187c944d0c820276b9a21ddfc04e85"
   },
   "tools/build_00b.py": {
    "bytes": 16604,
@@ -4657,8 +4657,8 @@
   },
   "tools/build_00c.py": {
    "bytes": 10472,
-   "mtime": "2026-09-25 14:12:55",
-   "sha256": "550bc072aa95e55a6f8d09ca8e73e8a3f9dbbacf173471aa54568380abe7744a"
+   "mtime": "2026-09-25 21:35:30",
+   "sha256": "a018c674fe1f7b9a1d402dfafef2bde87d0945844630863e29a08d8128ba2940"
   },
   "tools/build_00d.py": {
    "bytes": 11514,
@@ -4752,8 +4752,8 @@
   },
   "tools/sidd_ab_decomposition.py": {
    "bytes": 8906,
-   "mtime": "2026-09-25 14:12:55",
-   "sha256": "eb959c5fabbd3d9a282b389b27ffed73b6584ce9e5834f3e265fe7a2661cfe92"
+   "mtime": "2026-09-25 21:35:30",
+   "sha256": "51bf7577a5afa22c68867985832bd8aa23aaa22cb850a86a20c05d349101caf1"
   },
   "tools/sidd_band_granularity.py": {
    "bytes": 7066,
@@ -4773,5 +4773,5 @@
  },
  "n_files": 954,
  "total_bytes": 69272465,
- "written": "2026-09-25 17:58:58"
+ "written": "2026-09-25 21:38:41"
 }

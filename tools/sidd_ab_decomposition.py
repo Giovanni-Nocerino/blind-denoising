@@ -32,7 +32,7 @@ os.chdir(FINAL); sys.path.insert(0, os.path.join(FINAL, "lib"))
 
 import loaders as L
 import sidd as SD
-from z13_final import NAMES13
+from d13_final import NAMES13
 
 ARM = "Z13"
 SEED = 20260922

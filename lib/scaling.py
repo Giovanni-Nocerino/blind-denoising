@@ -26,7 +26,7 @@ import pandas as pd
 
 import loaders as L
 import stats as S
-from z13_final import z13_from_z17
+from d13_final import z13_from_z17
 
 SIZES = (30, 60, 120, 270)
 BASE = 30

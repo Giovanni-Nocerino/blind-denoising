@@ -54,7 +54,7 @@ def load_descriptor(repo: str):
     import hashlib
     cands = [
         (os.path.join(repo, "Experiments", "rewrite", "src"), "noisefp.z17", "z17"),
-        (os.path.join(repo, "Final", "lib"), "z13_final", "z17"),
+        (os.path.join(repo, "Final", "lib"), "d13_final", "z17"),
         (os.path.join(repo, "Final", "code", "descriptor"), "z17", "z17"),
         (os.path.join(repo, "Final", "code", "descriptor"), "z13", "z13"),
         # cluster layout: the package lives at /path/to/src, with rewrite/src symlinked to it

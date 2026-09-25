@@ -20,7 +20,7 @@ edit upstream silently changing a published number. `selftest()` proves the two 
     which is the only other transformation the router sees. Without them a handful of conditions
     set the scale of two axes and the Euclidean retrieval is dominated by them.
 
-    python lib/z13_final.py            run the self-test
+    python lib/d13_final.py            run the self-test
 """
 from __future__ import annotations
 
