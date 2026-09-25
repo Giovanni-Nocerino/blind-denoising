@@ -1,0 +1,41 @@
+arm,arm_label,condition,true_type,accuracy,seen_type_accuracy
+z13_type_router,Z13 type router,gaussian_35,Gaussian,0.9666666666666667,
+z13_type_router,Z13 type router,poisson_20,Poisson,0.9133333333333333,
+z13_type_router,Z13 type router,speckle_15,Speckle,0.85,
+z13_type_router,Z13 type router,sp_8pct,S&P,0.95,
+z13_type_router,Z13 type router,all four,,0.9199999999999999,
+resize_b1,resize 1x (faithful),gaussian_35,Gaussian,0.6833333333333333,0.8108333333333334
+resize_b1,resize 1x (faithful),poisson_20,Poisson,0.8033333333333333,0.8108333333333334
+resize_b1,resize 1x (faithful),speckle_15,Speckle,0.7533333333333333,0.8108333333333334
+resize_b1,resize 1x (faithful),sp_8pct,S&P,0.9766666666666667,0.8108333333333334
+resize_b1,resize 1x (faithful),all four,,0.8041666666666667,0.8108333333333334
+resize_b9_s2508,"resize 9x, matched steps",gaussian_35,Gaussian,0.7,0.9069444444444447
+resize_b9_s2508,"resize 9x, matched steps",poisson_20,Poisson,0.9,0.9069444444444447
+resize_b9_s2508,"resize 9x, matched steps",speckle_15,Speckle,0.8833333333333333,0.9069444444444447
+resize_b9_s2508,"resize 9x, matched steps",sp_8pct,S&P,0.9933333333333333,0.9069444444444447
+resize_b9_s2508,"resize 9x, matched steps",all four,,0.8691666666666666,0.9069444444444447
+resize_b9_s7752,"resize 9x, 7752 steps",gaussian_35,Gaussian,0.71,0.9415277777777777
+resize_b9_s7752,"resize 9x, 7752 steps",poisson_20,Poisson,0.8633333333333333,0.9415277777777777
+resize_b9_s7752,"resize 9x, 7752 steps",speckle_15,Speckle,0.93,0.9415277777777777
+resize_b9_s7752,"resize 9x, 7752 steps",sp_8pct,S&P,0.99,0.9415277777777777
+resize_b9_s7752,"resize 9x, 7752 steps",all four,,0.8733333333333333,0.9415277777777777
+crop_b1,crop 1x,gaussian_35,Gaussian,0.39666666666666667,0.9945833333333333
+crop_b1,crop 1x,poisson_20,Poisson,0.95,0.9945833333333333
+crop_b1,crop 1x,speckle_15,Speckle,0.97,0.9945833333333333
+crop_b1,crop 1x,sp_8pct,S&P,1.0,0.9945833333333333
+crop_b1,crop 1x,all four,,0.8291666666666666,0.9945833333333333
+crop_b9_s2508,"crop 9x, matched steps",gaussian_35,Gaussian,0.45666666666666667,0.9926388888888888
+crop_b9_s2508,"crop 9x, matched steps",poisson_20,Poisson,0.9333333333333333,0.9926388888888888
+crop_b9_s2508,"crop 9x, matched steps",speckle_15,Speckle,0.9666666666666667,0.9926388888888888
+crop_b9_s2508,"crop 9x, matched steps",sp_8pct,S&P,1.0,0.9926388888888888
+crop_b9_s2508,"crop 9x, matched steps",all four,,0.8391666666666667,0.9926388888888888
+crop_b9_s7752,"crop 9x, 7752 steps",gaussian_35,Gaussian,0.6033333333333334,0.9963888888888889
+crop_b9_s7752,"crop 9x, 7752 steps",poisson_20,Poisson,0.9833333333333333,0.9963888888888889
+crop_b9_s7752,"crop 9x, 7752 steps",speckle_15,Speckle,0.97,0.9963888888888889
+crop_b9_s7752,"crop 9x, 7752 steps",sp_8pct,S&P,0.9966666666666667,0.9963888888888889
+crop_b9_s7752,"crop 9x, 7752 steps",all four,,0.8883333333333333,0.9963888888888889
+resize_bicubic_b1,bicubic 1x,gaussian_35,Gaussian,0.6066666666666667,0.7198611111111111
+resize_bicubic_b1,bicubic 1x,poisson_20,Poisson,0.7566666666666667,0.7198611111111111
+resize_bicubic_b1,bicubic 1x,speckle_15,Speckle,0.7333333333333333,0.7198611111111111
+resize_bicubic_b1,bicubic 1x,sp_8pct,S&P,0.9266666666666666,0.7198611111111111
+resize_bicubic_b1,bicubic 1x,all four,,0.7558333333333334,0.7198611111111111

@@ -1,0 +1,29 @@
+pool,pool_label,quantity,value,lo,hi
+classical_11,Classical,D routed = best of own condition,0.7194871794871789,0.6914102564102569,0.7433333333333335
+classical_11,Classical,E routed = best for this photograph,0.5625641025641027,0.52948717948718,0.59525641025641
+classical_11,Classical,F calibration-fixed = best for this photograph,0.21846153846153873,0.16730769230769252,0.27448717948717954
+classical_11,Classical,G best-of-own-condition = best for this photograph (the ceiling of any condition-level rule),0.6703846153846151,0.6276923076923082,0.7120544871794879
+classical_11,Classical,mean dB gain when D is right,2.008008658353284,,
+classical_11,Classical,mean dB gain when D is wrong,-0.2897718191549905,,
+classical_11,Classical,share of cells where D is wrong,0.2805128205128205,,
+specialists_14,Specialists,D routed = best of own condition,0.5256410256410255,0.49794551282051286,0.5523108974358972
+specialists_14,Specialists,E routed = best for this photograph,0.4556410256410253,0.4312820512820506,0.4799999999999996
+specialists_14,Specialists,F calibration-fixed = best for this photograph,0.054102564102564005,0.03935897435897429,0.07051282051282055
+specialists_14,Specialists,G best-of-own-condition = best for this photograph (the ceiling of any condition-level rule),0.7158974358974359,0.688589743589744,0.7419230769230764
+specialists_14,Specialists,mean dB gain when D is right,3.5551132255886153,,
+specialists_14,Specialists,mean dB gain when D is wrong,-0.6143667977245634,,
+specialists_14,Specialists,share of cells where D is wrong,0.47435897435897434,,
+sota_8,General-purpose,D routed = best of own condition,0.6398717948717939,0.6216666666666666,0.6578205128205123
+sota_8,General-purpose,E routed = best for this photograph,0.4852564102564103,0.4602564102564104,0.5103878205128213
+sota_8,General-purpose,F calibration-fixed = best for this photograph,0.3771794871794872,0.3326923076923079,0.4202564102564102
+sota_8,General-purpose,G best-of-own-condition = best for this photograph (the ceiling of any condition-level rule),0.6853846153846151,0.6457692307692319,0.7217948717948718
+sota_8,General-purpose,mean dB gain when D is right,1.074151594848619,,
+sota_8,General-purpose,mean dB gain when D is wrong,-1.5131298017311008,,
+sota_8,General-purpose,share of cells where D is wrong,0.36012820512820515,,
+mixed_best_18,Hybrid,D routed = best of own condition,0.5110256410256405,0.4875608974358971,0.5324358974358966
+mixed_best_18,Hybrid,E routed = best for this photograph,0.4042307692307689,0.3826891025641016,0.426410256410256
+mixed_best_18,Hybrid,F calibration-fixed = best for this photograph,0.34602564102564104,0.3016666666666671,0.39038782051282045
+mixed_best_18,Hybrid,G best-of-own-condition = best for this photograph (the ceiling of any condition-level rule),0.6491025641025635,0.6158942307692302,0.6801282051282052
+mixed_best_18,Hybrid,mean dB gain when D is right,2.242334068593278,,
+mixed_best_18,Hybrid,mean dB gain when D is wrong,-0.32749024478617456,,
+mixed_best_18,Hybrid,share of cells where D is wrong,0.488974358974359,,

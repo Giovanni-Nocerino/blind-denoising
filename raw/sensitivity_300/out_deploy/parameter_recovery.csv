@@ -1,0 +1,9 @@
+family,parameter,feature,spearman
+gaussian,sigma,marg_var,0.9558081807415483
+impulse,p,marg_kurt,-0.9077505682062734
+poisson,peak,sig_slope,0.6632824367723898
+correlated,length,spat_rlag01,-0.16095276442597334
+banding,amp,line_frac,0.4921293988447911
+banding,period,band centroid,-0.27815185384242375
+anisotropic,corr_x,anisotropy,0.33804712064872383
+annular,f0,band centroid,0.1647668877118977

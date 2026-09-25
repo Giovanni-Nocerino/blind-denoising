@@ -1,0 +1,71 @@
+Liu-faithful single-noise classifier adapted to denoiser routing
+Primary: resize, 1x, four held-out single-noise levels
+Bootstrap: 5000, paired domains x image identities, seed 20260915
+Fixed baseline: equal-weight macro average over the four Liu types
+Primary comparison: direct routed-PSNR difference (CNN minus Z13 type router)
+
+CNN crop, 1x (30 images/domain/condition, 100 epochs, 2600 steps/fold)
+  seen-type accuracy: 0.9946
+  classical_11: CNN gain +1.333, Z13 type gain +1.137, CNN-Z13 +0.196 [+0.115,+0.296] dB
+  specialists_14: CNN gain +3.453, Z13 type gain +3.148, CNN-Z13 +0.305 [+0.139,+0.520] dB
+  sota_8: CNN gain +1.009, Z13 type gain +0.992, CNN-Z13 +0.017 [-0.030,+0.079] dB
+  mixed_best_18: CNN gain +3.540, Z13 type gain +3.427, CNN-Z13 +0.113 [+0.004,+0.277] dB
+  unseen-level type accuracy: CNN 0.8292
+  unseen-level type accuracy: Z13 log/asinh k=1 0.9200
+
+CNN crop, 9x (270 images/domain/condition, 11 epochs, 2508 steps/fold)
+  seen-type accuracy: 0.9926
+  classical_11: CNN gain +1.307, Z13 type gain +1.137, CNN-Z13 +0.170 [+0.101,+0.250] dB
+  specialists_14: CNN gain +3.431, Z13 type gain +3.148, CNN-Z13 +0.283 [+0.115,+0.487] dB
+  sota_8: CNN gain +0.997, Z13 type gain +0.992, CNN-Z13 +0.006 [-0.048,+0.064] dB
+  mixed_best_18: CNN gain +3.528, Z13 type gain +3.427, CNN-Z13 +0.102 [-0.006,+0.248] dB
+  unseen-level type accuracy: CNN 0.8392
+  unseen-level type accuracy: Z13 log/asinh k=1 0.9200
+
+CNN crop, 9x (270 images/domain/condition, 34 epochs, 7752 steps/fold)
+  seen-type accuracy: 0.9964
+  NOTE: 7752 optimiser steps per fold against 2600 at 1x; this arm varies data and compute together
+  classical_11: CNN gain +1.297, Z13 type gain +1.137, CNN-Z13 +0.160 [+0.087,+0.247] dB
+  specialists_14: CNN gain +3.489, Z13 type gain +3.148, CNN-Z13 +0.341 [+0.172,+0.550] dB
+  sota_8: CNN gain +1.014, Z13 type gain +0.992, CNN-Z13 +0.023 [-0.028,+0.083] dB
+  mixed_best_18: CNN gain +3.532, Z13 type gain +3.427, CNN-Z13 +0.106 [-0.001,+0.254] dB
+  unseen-level type accuracy: CNN 0.8883
+  unseen-level type accuracy: Z13 log/asinh k=1 0.9200
+
+CNN resize, 1x (30 images/domain/condition, 100 epochs, 2600 steps/fold)
+  seen-type accuracy: 0.8108
+  classical_11: CNN gain +1.086, Z13 type gain +1.137, CNN-Z13 -0.051 [-0.190,+0.068] dB
+  specialists_14: CNN gain +3.174, Z13 type gain +3.148, CNN-Z13 +0.026 [-0.225,+0.291] dB
+  sota_8: CNN gain +0.932, Z13 type gain +0.992, CNN-Z13 -0.059 [-0.152,+0.031] dB
+  mixed_best_18: CNN gain +3.396, Z13 type gain +3.427, CNN-Z13 -0.031 [-0.193,+0.158] dB
+  unseen-level type accuracy: CNN 0.8042
+  unseen-level type accuracy: Z13 log/asinh k=1 0.9200
+
+CNN resize, 9x (270 images/domain/condition, 11 epochs, 2508 steps/fold)
+  seen-type accuracy: 0.9069
+  classical_11: CNN gain +1.210, Z13 type gain +1.137, CNN-Z13 +0.073 [-0.034,+0.188] dB
+  specialists_14: CNN gain +3.344, Z13 type gain +3.148, CNN-Z13 +0.196 [+0.007,+0.432] dB
+  sota_8: CNN gain +0.980, Z13 type gain +0.992, CNN-Z13 -0.012 [-0.088,+0.057] dB
+  mixed_best_18: CNN gain +3.479, Z13 type gain +3.427, CNN-Z13 +0.052 [-0.093,+0.222] dB
+  unseen-level type accuracy: CNN 0.8692
+  unseen-level type accuracy: Z13 log/asinh k=1 0.9200
+
+CNN resize, 9x (270 images/domain/condition, 34 epochs, 7752 steps/fold)
+  seen-type accuracy: 0.9415
+  NOTE: 7752 optimiser steps per fold against 2600 at 1x; this arm varies data and compute together
+  classical_11: CNN gain +1.202, Z13 type gain +1.137, CNN-Z13 +0.065 [-0.024,+0.161] dB
+  specialists_14: CNN gain +3.315, Z13 type gain +3.148, CNN-Z13 +0.167 [-0.042,+0.413] dB
+  sota_8: CNN gain +0.999, Z13 type gain +0.992, CNN-Z13 +0.008 [-0.067,+0.075] dB
+  mixed_best_18: CNN gain +3.485, Z13 type gain +3.427, CNN-Z13 +0.058 [-0.114,+0.245] dB
+  unseen-level type accuracy: CNN 0.8733
+  unseen-level type accuracy: Z13 log/asinh k=1 0.9200
+
+CNN resize_bicubic, 1x (30 images/domain/condition, 100 epochs, 2600 steps/fold)
+  seen-type accuracy: 0.7199
+  classical_11: CNN gain +0.959, Z13 type gain +1.137, CNN-Z13 -0.178 [-0.463,+0.038] dB
+  specialists_14: CNN gain +2.917, Z13 type gain +3.148, CNN-Z13 -0.232 [-0.660,+0.161] dB
+  sota_8: CNN gain +0.763, Z13 type gain +0.992, CNN-Z13 -0.228 [-0.451,-0.054] dB
+  mixed_best_18: CNN gain +3.072, Z13 type gain +3.427, CNN-Z13 -0.355 [-0.821,-0.001] dB
+  unseen-level type accuracy: CNN 0.7558
+  unseen-level type accuracy: Z13 log/asinh k=1 0.9200
+

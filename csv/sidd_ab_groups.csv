@@ -1,0 +1,29 @@
+pool,group,n,label_candidate,group_best,agrees,label_vs_fixed,best_vs_fixed
+Classical,SIDD iso800-1000,422,tv_0.15,tv_0.15,True,0.0,0.0
+Classical,SIDD iso>=3200,300,gauss_s2.4,gauss_s2.4,True,0.6402839561325102,0.6402839561325102
+Classical,SIDD iso1600-2000,237,tv_0.15,tv_0.15,True,0.0,0.0
+Classical,SIDD iso<=200,170,tv_0.05,tv_0.15,False,-2.2028487598396658,0.0
+Classical,SIDD iso320-640,146,tv_0.15,tv_0.15,True,0.0,0.0
+Classical,speckle_10,3,tv_0.05,tv_0.15,False,-0.3360430015311948,0.0
+Classical,banding,2,notch,median_5,False,-6.702223983014564,0.5336543136114393
+General-purpose,SIDD iso800-1000,422,S_Restormer_real,S_Restormer_real,True,5.34168406275828,5.34168406275828
+General-purpose,SIDD iso>=3200,300,S_Restormer_real,S_Restormer_real,True,6.018328037624615,6.018328037624615
+General-purpose,SIDD iso1600-2000,237,S_Restormer_real,S_Restormer_real,True,3.9548041737129163,3.9548041737129163
+General-purpose,SIDD iso<=200,170,S_Restormer_real,S_Restormer_real,True,3.806079317410137,3.806079317410137
+General-purpose,SIDD iso320-640,146,S_Restormer_real,S_Restormer_real,True,3.937845491530568,3.937845491530568
+General-purpose,speckle_10,3,S_DRUNet_s15,S_Restormer_real,False,-2.996075684672894,4.792051044186103
+General-purpose,banding,2,S_PromptIR,S_Restormer_real,False,-8.73220989120971,2.4572493072070074
+Hybrid,SIDD iso800-1000,422,S_NAFNet_SIDD_w32,S_Restormer_real,False,5.287172719958297,5.34168406275828
+Hybrid,SIDD iso>=3200,300,S_NAFNet_SIDD_w32,S_Restormer_real,False,5.966973460545922,6.018328037624615
+Hybrid,SIDD iso1600-2000,237,S_NAFNet_SIDD_w32,S_NAFNet_SIDD_w32,True,3.9769396514452393,3.9769396514452393
+Hybrid,SIDD iso<=200,170,S_NAFNet_SIDD_w32,S_Restormer_real,False,3.754781177836419,3.806079317410137
+Hybrid,SIDD iso320-640,146,S_NAFNet_SIDD_w32,S_Restormer_real,False,3.8135934968811296,3.937845491530568
+Hybrid,speckle_10,3,S_DRUNet_s15,S_NAFNet_SIDD_w32,False,-2.996075684672894,4.848868590157842
+Hybrid,banding,2,notch,S_Restormer_real,False,-13.083960439986406,2.4572493072070074
+Specialists,SIDD iso800-1000,422,M_laplacian_25,M_poisson_10,False,0.0,1.4314335562186906
+Specialists,SIDD iso>=3200,300,M_poisson_10,M_poisson_10,True,3.6344222003920157,3.6344222003920157
+Specialists,SIDD iso1600-2000,237,M_poisson_10,M_poisson_10,True,1.0112854830039635,1.0112854830039635
+Specialists,SIDD iso<=200,170,M_gaussian_15,M_poisson_30,False,-0.12738178440109177,0.056108584898381636
+Specialists,SIDD iso320-640,146,M_gaussian_15,M_laplacian_25,False,-1.1444767627871437,0.0
+Specialists,speckle_10,3,M_speckle_10,M_gaussian_15,False,-3.786064468704641,0.588974151636433
+Specialists,banding,2,M_banding,M_gaussian_50,False,-3.7261023775269084,1.0939421394453994

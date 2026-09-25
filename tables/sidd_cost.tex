@@ -1,0 +1,38 @@
+\begin{tabular}{llllrrrlllrr}
+\toprule
+arm & pool & pool\_label & metric & value & lo & hi & synthetic\_fixed & sidd\_hindsight\_fixed & specialists & n\_blocks & n\_images \\
+\midrule
+Z13 & classical\_11 & Classical & gain vs synthetic fixed & -3.293 & -3.781 & -2.836 & tv\_0.15 & tv\_0.15 & v2 & 1280.000 & 40.000 \\
+Z13 & classical\_11 & Classical & regret vs oracle & 3.607 & 3.155 & 4.101 & tv\_0.15 & tv\_0.15 & v2 & 1280.000 & 40.000 \\
+Z13 & classical\_11 & Classical & headroom & 0.314 & 0.194 & 0.448 & tv\_0.15 & tv\_0.15 & v2 & 1280.000 & 40.000 \\
+Z13 & classical\_11 & Classical & SIDD-hindsight fixed vs synthetic fixed & 0.000 & 0.000 & 0.000 & tv\_0.15 & tv\_0.15 & v2 & 1280.000 & 40.000 \\
+Z13 & specialists\_14 & Specialists & gain vs synthetic fixed & -1.014 & -1.534 & -0.513 & M\_laplacian\_25 & M\_poisson\_10 & v2 & 1280.000 & 40.000 \\
+Z13 & specialists\_14 & Specialists & regret vs oracle & 3.534 & 3.174 & 3.911 & M\_laplacian\_25 & M\_poisson\_10 & v2 & 1280.000 & 40.000 \\
+Z13 & specialists\_14 & Specialists & headroom & 2.520 & 2.092 & 2.969 & M\_laplacian\_25 & M\_poisson\_10 & v2 & 1280.000 & 40.000 \\
+Z13 & specialists\_14 & Specialists & SIDD-hindsight fixed vs synthetic fixed & 1.271 & 0.468 & 2.064 & M\_laplacian\_25 & M\_poisson\_10 & v2 & 1280.000 & 40.000 \\
+Z13 & sota\_8 & General-purpose & gain vs synthetic fixed & -7.946 & -8.868 & -6.968 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+Z13 & sota\_8 & General-purpose & regret vs oracle & 12.906 & 12.097 & 13.648 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+Z13 & sota\_8 & General-purpose & headroom & 4.960 & 4.173 & 5.820 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+Z13 & sota\_8 & General-purpose & SIDD-hindsight fixed vs synthetic fixed & 4.874 & 4.017 & 5.790 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+Z13 & mixed\_best\_18 & Hybrid & gain vs synthetic fixed & -8.008 & -8.923 & -7.027 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+Z13 & mixed\_best\_18 & Hybrid & regret vs oracle & 13.061 & 12.268 & 13.793 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+Z13 & mixed\_best\_18 & Hybrid & headroom & 5.053 & 4.276 & 5.902 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+Z13 & mixed\_best\_18 & Hybrid & SIDD-hindsight fixed vs synthetic fixed & 4.874 & 4.017 & 5.790 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+level-only & classical\_11 & Classical & gain vs synthetic fixed & -7.551 & -8.322 & -6.787 & tv\_0.15 & tv\_0.15 & v2 & 1280.000 & 40.000 \\
+level-only & classical\_11 & Classical & regret vs oracle & 7.865 & 7.184 & 8.548 & tv\_0.15 & tv\_0.15 & v2 & 1280.000 & 40.000 \\
+level-only & classical\_11 & Classical & headroom & 0.314 & 0.194 & 0.448 & tv\_0.15 & tv\_0.15 & v2 & 1280.000 & 40.000 \\
+level-only & classical\_11 & Classical & SIDD-hindsight fixed vs synthetic fixed & 0.000 & 0.000 & 0.000 & tv\_0.15 & tv\_0.15 & v2 & 1280.000 & 40.000 \\
+level-only & specialists\_14 & Specialists & gain vs synthetic fixed & -5.391 & -6.416 & -4.358 & M\_laplacian\_25 & M\_poisson\_10 & v2 & 1280.000 & 40.000 \\
+level-only & specialists\_14 & Specialists & regret vs oracle & 7.911 & 7.152 & 8.658 & M\_laplacian\_25 & M\_poisson\_10 & v2 & 1280.000 & 40.000 \\
+level-only & specialists\_14 & Specialists & headroom & 2.520 & 2.092 & 2.969 & M\_laplacian\_25 & M\_poisson\_10 & v2 & 1280.000 & 40.000 \\
+level-only & specialists\_14 & Specialists & SIDD-hindsight fixed vs synthetic fixed & 1.271 & 0.468 & 2.064 & M\_laplacian\_25 & M\_poisson\_10 & v2 & 1280.000 & 40.000 \\
+level-only & sota\_8 & General-purpose & gain vs synthetic fixed & -8.225 & -9.417 & -6.940 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+level-only & sota\_8 & General-purpose & regret vs oracle & 13.184 & 12.087 & 14.174 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+level-only & sota\_8 & General-purpose & headroom & 4.960 & 4.173 & 5.820 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+level-only & sota\_8 & General-purpose & SIDD-hindsight fixed vs synthetic fixed & 4.874 & 4.017 & 5.790 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+level-only & mixed\_best\_18 & Hybrid & gain vs synthetic fixed & -9.771 & -10.683 & -8.784 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+level-only & mixed\_best\_18 & Hybrid & regret vs oracle & 14.824 & 14.172 & 15.464 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+level-only & mixed\_best\_18 & Hybrid & headroom & 5.053 & 4.276 & 5.902 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+level-only & mixed\_best\_18 & Hybrid & SIDD-hindsight fixed vs synthetic fixed & 4.874 & 4.017 & 5.790 & S\_SCUNet\_real & S\_Restormer\_real & v2 & 1280.000 & 40.000 \\
+\bottomrule
+\end{tabular}

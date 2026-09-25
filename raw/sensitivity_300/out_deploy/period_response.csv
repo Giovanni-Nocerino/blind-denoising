@@ -1,0 +1,14 @@
+coordinate,period_span_sd,block
+marg_var,0.47971314927778175,marginal
+marg_skew,0.08640811748793073,marginal
+marg_kurt,1.0533496309807024,marginal
+sig_slope,0.01734644020864375,signal
+spat_rlag01,0.6327153663869016,spatial
+freq_band0,0.6724483051016373,band
+freq_band1,1.7448373154412113,band
+freq_band2,1.2714996434446215,band
+freq_band3,5.122369158474577,band
+peak_prom,0.2865034997367502,structural
+line_frac,0.3711003982008958,structural
+ang_conc,1.5987610521515656,structural
+anisotropy,0.9440116401132899,structural

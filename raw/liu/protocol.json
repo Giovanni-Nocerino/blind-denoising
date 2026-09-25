@@ -1,0 +1,77 @@
+{
+  "name": "liu_faithful_single_noise_routing",
+  "primary_variant": "resize",
+  "primary_budget": 1,
+  "labels": [
+    "Gaussian",
+    "Poisson",
+    "Speckle",
+    "S&P"
+  ],
+  "calibration_conditions": {
+    "Gaussian": [
+      "gaussian_15",
+      "gaussian_25",
+      "gaussian_50"
+    ],
+    "Poisson": [
+      "poisson_30",
+      "poisson_10"
+    ],
+    "Speckle": [
+      "speckle_10",
+      "speckle_20"
+    ],
+    "S&P": [
+      "sp_5pct"
+    ]
+  },
+  "primary_queries": [
+    "gaussian_35",
+    "poisson_20",
+    "speckle_15",
+    "sp_8pct"
+  ],
+  "mixture_stress_queries": [
+    "G25+P30_p03",
+    "G25+P30_p06",
+    "G25+SP5_p03",
+    "G25+SP5_p06"
+  ],
+  "z13_primary": {
+    "scale": "log/asinh",
+    "k": 1,
+    "references": "eight Liu conditions"
+  },
+  "fixed": "type-macro over the four Liu types, fitted on training domains only",
+  "fixed_secondary": "best average candidate over all 14 calibration conditions",
+  "photograph_allocation": {
+    "discrete_suite": "0-29",
+    "parametric_suite": "30-59",
+    "fresh_photograph_test": "60-89",
+    "additional_training_images": "90-329",
+    "note": "0-indexed positions in the sorted listing of each domain folder"
+  },
+  "large_budget": {
+    "images_per_domain_and_condition": 270,
+    "multiple_of_1x": 9,
+    "matched_optimiser_steps_per_fold": 2600
+  },
+  "bootstrap": {
+    "replicates": 5000,
+    "seed": 20260915,
+    "units": [
+      "domain",
+      "image_identity"
+    ]
+  },
+  "cnn_dispatch": "hard argmax type then training-fold type-best denoiser",
+  "declared_secondary": [
+    "crop",
+    "resize_bicubic",
+    "9x data",
+    "full Z13 router",
+    "mixtures",
+    "outside-taxonomy support"
+  ]
+}

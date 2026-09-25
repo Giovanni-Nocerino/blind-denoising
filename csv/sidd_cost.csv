@@ -1,0 +1,33 @@
+arm,pool,pool_label,metric,value,lo,hi,synthetic_fixed,sidd_hindsight_fixed,specialists,n_blocks,n_images
+Z13,classical_11,Classical,gain vs synthetic fixed,-3.2932848336847322,-3.7809752444065428,-2.8358559174102984,tv_0.15,tv_0.15,v2,1280,40
+Z13,classical_11,Classical,regret vs oracle,3.6073310294963505,3.155036914702215,4.100523990694556,tv_0.15,tv_0.15,v2,1280,40
+Z13,classical_11,Classical,headroom,0.3140461958116186,0.19397952540673616,0.448148468485121,tv_0.15,tv_0.15,v2,1280,40
+Z13,classical_11,Classical,SIDD-hindsight fixed vs synthetic fixed,0.0,0.0,0.0,tv_0.15,tv_0.15,v2,1280,40
+Z13,specialists_14,Specialists,gain vs synthetic fixed,-1.0137814613846172,-1.534085312327035,-0.5126284927397284,M_laplacian_25,M_poisson_10,v2,1280,40
+Z13,specialists_14,Specialists,regret vs oracle,3.5337510601513444,3.1742190037751365,3.9113183061129173,M_laplacian_25,M_poisson_10,v2,1280,40
+Z13,specialists_14,Specialists,headroom,2.5199695987667248,2.092364198143952,2.9687536423726915,M_laplacian_25,M_poisson_10,v2,1280,40
+Z13,specialists_14,Specialists,SIDD-hindsight fixed vs synthetic fixed,1.2706678452140443,0.4680183480335315,2.0641258087142336,M_laplacian_25,M_poisson_10,v2,1280,40
+Z13,sota_8,General-purpose,gain vs synthetic fixed,-7.946137608184155,-8.86770139567378,-6.967728805286848,S_SCUNet_real,S_Restormer_real,v2,1280,40
+Z13,sota_8,General-purpose,regret vs oracle,12.905851080117126,12.096727960097589,13.647777013740958,S_SCUNet_real,S_Restormer_real,v2,1280,40
+Z13,sota_8,General-purpose,headroom,4.959713471932933,4.172588185825843,5.819610494117243,S_SCUNet_real,S_Restormer_real,v2,1280,40
+Z13,sota_8,General-purpose,SIDD-hindsight fixed vs synthetic fixed,4.873615040946487,4.017444333530395,5.7899213248510994,S_SCUNet_real,S_Restormer_real,v2,1280,40
+Z13,mixed_best_18,Hybrid,gain vs synthetic fixed,-8.007620621201404,-8.923397916783918,-7.027002659846106,S_SCUNet_real,S_Restormer_real,v2,1280,40
+Z13,mixed_best_18,Hybrid,regret vs oracle,13.060605512030005,12.26825938323311,13.792922523167887,S_SCUNet_real,S_Restormer_real,v2,1280,40
+Z13,mixed_best_18,Hybrid,headroom,5.052984890828563,4.276451285567192,5.902274912672804,S_SCUNet_real,S_Restormer_real,v2,1280,40
+Z13,mixed_best_18,Hybrid,SIDD-hindsight fixed vs synthetic fixed,4.873615040946487,4.017444333530395,5.7899213248510994,S_SCUNet_real,S_Restormer_real,v2,1280,40
+level-only,classical_11,Classical,gain vs synthetic fixed,-7.550500351272161,-8.321918826896754,-6.78699339495685,tv_0.15,tv_0.15,v2,1280,40
+level-only,classical_11,Classical,regret vs oracle,7.864546547083785,7.184180526434281,8.548273947527994,tv_0.15,tv_0.15,v2,1280,40
+level-only,classical_11,Classical,headroom,0.3140461958116186,0.19397952540673616,0.448148468485121,tv_0.15,tv_0.15,v2,1280,40
+level-only,classical_11,Classical,SIDD-hindsight fixed vs synthetic fixed,0.0,0.0,0.0,tv_0.15,tv_0.15,v2,1280,40
+level-only,specialists_14,Specialists,gain vs synthetic fixed,-5.390850961973026,-6.415685716537946,-4.3580707990546825,M_laplacian_25,M_poisson_10,v2,1280,40
+level-only,specialists_14,Specialists,regret vs oracle,7.910820560739748,7.151878859053373,8.657579615691688,M_laplacian_25,M_poisson_10,v2,1280,40
+level-only,specialists_14,Specialists,headroom,2.5199695987667248,2.092364198143952,2.9687536423726915,M_laplacian_25,M_poisson_10,v2,1280,40
+level-only,specialists_14,Specialists,SIDD-hindsight fixed vs synthetic fixed,1.2706678452140443,0.4680183480335315,2.0641258087142336,M_laplacian_25,M_poisson_10,v2,1280,40
+level-only,sota_8,General-purpose,gain vs synthetic fixed,-8.22456593545449,-9.417125557470943,-6.939944381009714,S_SCUNet_real,S_Restormer_real,v2,1280,40
+level-only,sota_8,General-purpose,regret vs oracle,13.184279407387455,12.087371308184387,14.173616197883224,S_SCUNet_real,S_Restormer_real,v2,1280,40
+level-only,sota_8,General-purpose,headroom,4.959713471932933,4.172588185825843,5.819610494117243,S_SCUNet_real,S_Restormer_real,v2,1280,40
+level-only,sota_8,General-purpose,SIDD-hindsight fixed vs synthetic fixed,4.873615040946487,4.017444333530395,5.7899213248510994,S_SCUNet_real,S_Restormer_real,v2,1280,40
+level-only,mixed_best_18,Hybrid,gain vs synthetic fixed,-9.77080917750592,-10.683184624997798,-8.78359638381977,S_SCUNet_real,S_Restormer_real,v2,1280,40
+level-only,mixed_best_18,Hybrid,regret vs oracle,14.823794068334513,14.171857014466392,15.463814772908929,S_SCUNet_real,S_Restormer_real,v2,1280,40
+level-only,mixed_best_18,Hybrid,headroom,5.052984890828563,4.276451285567192,5.902274912672804,S_SCUNet_real,S_Restormer_real,v2,1280,40
+level-only,mixed_best_18,Hybrid,SIDD-hindsight fixed vs synthetic fixed,4.873615040946487,4.017444333530395,5.7899213248510994,S_SCUNet_real,S_Restormer_real,v2,1280,40

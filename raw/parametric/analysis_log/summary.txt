@@ -1,0 +1,82 @@
+Parametric suite v3 - interpolation, extrapolation, and the cost of coverage
+
+18000 cells = 10 domains x 10 families x 6 levels x 30 photographs; 23 union candidates; policy Z13 hard, one denoising call.
+
+Estimation counts
+   S1  references/fold [4050]   queries/fold [300]   cells behind each calibration-best [135]   query cells per condition per fold [15]
+   S2  references/fold [4050]   queries/fold [450]   cells behind each calibration-best [135]   query cells per condition per fold [15]
+   S3  references/fold [4050]   queries/fold [450]   cells behind each calibration-best [135]   query cells per condition per fold [15]
+
+PRIMARY endpoint E3 - dB of gain lost moving from interpolation to extrapolation
+   Operators    +0.477 dB   [+0.278, +0.689]
+   Pretrained   +0.286 dB   [+0.218, +0.351]
+   Hybrid       +0.717 dB   [+0.585, +0.859]
+
+Descriptive - gain over fixed, family-macro, by split
+   Operators    S1  +1.734 dB [+1.401, +2.102]   headroom  2.43 dB   recovered   71%   micro +1.734 (macro - micro +0.0000)
+   Operators    S2  +1.891 dB [+1.432, +2.381]   headroom  2.61 dB   recovered   72%   micro +1.891 (macro - micro +0.0000)
+   Operators    S3  +0.623 dB [+0.403, +0.843]   headroom  2.66 dB   recovered   23%   micro +0.623 (macro - micro -0.0000)
+   Pretrained   S1  +0.584 dB [+0.334, +0.781]   headroom  1.00 dB   recovered   58%   micro +0.584 (macro - micro +0.0000)
+   Pretrained   S2  +0.294 dB [+0.043, +0.467]   headroom  0.72 dB   recovered   41%   micro +0.294 (macro - micro +0.0000)
+   Pretrained   S3  +0.301 dB [+0.043, +0.478]   headroom  1.26 dB   recovered   24%   micro +0.301 (macro - micro -0.0000)
+   Hybrid       S1  +1.831 dB [+1.394, +2.204]   headroom  2.35 dB   recovered   78%   micro +1.831 (macro - micro -0.0000)
+   Hybrid       S2  +1.286 dB [+0.894, +1.573]   headroom  1.86 dB   recovered   69%   micro +1.286 (macro - micro +0.0000)
+   Hybrid       S3  +0.941 dB [+0.642, +1.152]   headroom  2.84 dB   recovered   33%   micro +0.941 (macro - micro +0.0000)
+
+Extrapolation asymmetry (S2 - S3); a non-zero value is itself a finding
+   Operators    +1.269 dB [+0.602, +1.950]
+   Pretrained   -0.006 dB [-0.079, +0.050]
+   Hybrid       +0.345 dB [+0.215, +0.474]
+
+Per family, S1 interpolation
+   Operators
+      gaussian     gain +0.786 [+0.495, +1.134]   headroom  1.28   recovered   61%   n 300
+      laplacian    gain +0.393 [+0.143, +0.598]   headroom  1.41   recovered   28%   n 300
+      uniform      gain +0.731 [+0.418, +0.996]   headroom  1.15   recovered   64%   n 300
+      poisson      gain +0.750 [+0.296, +1.340]   headroom  1.43   recovered   52%   n 300
+      speckle      gain +1.111 [+0.168, +2.072]   headroom  2.20   recovered   51%   n 300
+      impulse      gain +8.251 [+6.010, +10.603]   headroom  8.62   recovered   96%   n 300
+      correlated   gain +0.998 [+0.696, +1.301]   headroom  1.52   recovered   66%   n 300
+      banding      gain +3.758 [+2.981, +4.323]   headroom  4.45   recovered   84%   n 300
+      anisotropic  gain +0.390 [+0.136, +0.689]   headroom  0.75   recovered   52%   n 300
+      annular      gain +0.173 [-0.194, +0.547]   headroom  1.48   recovered   12%   n 300
+   Pretrained
+      gaussian     gain +0.389 [+0.200, +0.542]   headroom  0.74   recovered   53%   n 300
+      laplacian    gain +0.532 [+0.384, +0.658]   headroom  0.97   recovered   55%   n 300
+      uniform      gain +0.496 [+0.301, +0.640]   headroom  0.87   recovered   57%   n 300
+      poisson      gain -0.061 [-0.159, +0.004]   headroom  0.16   recovered  -38%   n 300
+      speckle      gain +0.007 [-0.591, +0.393]   headroom  1.08   recovered    1%   n 300
+      impulse      gain +3.667 [+2.943, +4.475]   headroom  3.88   recovered   94%   n 300
+      correlated   gain -0.698 [-1.138, -0.346]   headroom  0.01   recovered  nan%   n 300
+      banding      gain +0.528 [+0.429, +0.631]   headroom  0.81   recovered   65%   n 300
+      anisotropic  gain +1.069 [+0.679, +1.569]   headroom  1.35   recovered   79%   n 300
+      annular      gain -0.093 [-0.209, -0.016]   headroom  0.12   recovered  -77%   n 300
+   Hybrid
+      gaussian     gain +0.322 [-0.026, +0.550]   headroom  0.74   recovered   44%   n 300
+      laplacian    gain +0.427 [+0.118, +0.653]   headroom  0.97   recovered   44%   n 300
+      uniform      gain +0.431 [+0.086, +0.650]   headroom  0.87   recovered   50%   n 300
+      poisson      gain -0.104 [-0.279, +0.004]   headroom  0.16   recovered  -64%   n 300
+      speckle      gain -0.018 [-0.659, +0.393]   headroom  1.09   recovered   -2%   n 300
+      impulse      gain +12.816 [+11.112, +14.696]   headroom 13.33   recovered   96%   n 300
+      correlated   gain -0.719 [-1.186, -0.347]   headroom  0.01   recovered  nan%   n 300
+      banding      gain +4.167 [+3.455, +4.803]   headroom  4.81   recovered   87%   n 300
+      anisotropic  gain +1.071 [+0.680, +1.563]   headroom  1.41   recovered   76%   n 300
+      annular      gain -0.088 [-0.200, -0.015]   headroom  0.14   recovered  -62%   n 300
+
+Integrity
+   policy                     Z13 hard, 13 coordinates, one call
+   scale correction           log
+   arms excluded              anchored, hybrid, NIQE-selected - none entered
+   NIQE                       recorded during generation, read by nothing here
+   joins                      explicit row keys with cardinality assertions
+   candidate map              by name; S_SwinIR and S_SwinIR_s15 aliased
+   headroom >= 0              OK
+   gain <= headroom           OK
+   PSNR rows re-verified      1200 rows in 40 cell files
+   bootstrap                  2000 replicates, unit = content domain, paired
+
+Limitations, stated rather than fixed
+   Ten content domains is a small resampling unit; every interval rests on ten points.
+   Synthetic noise throughout; neither suite contains real sensor noise.
+   One photograph population; agreement with the discrete suite is agreement about noise design, not content generality.
+   Dropping the specialists removes the most favourable setting, which makes this more conservative rather than weaker.

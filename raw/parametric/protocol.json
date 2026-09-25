@@ -1,0 +1,732 @@
+{
+  "crossing": "levels and photographs are fully crossed; every level sees all 30 photographs",
+  "domains": [
+    "cassette_player",
+    "chain_saw",
+    "church",
+    "english_springer",
+    "french_horn",
+    "garbage_truck",
+    "gas_pump",
+    "golf_ball",
+    "parachute",
+    "tench"
+  ],
+  "endpoints": {
+    "E1": "interpolation - parameter values the calibration panel brackets",
+    "E2": "extrapolation - parameter values outside the calibrated range",
+    "E3": "PRIMARY - the cost of coverage, gain(S1) - 0.5*[gain(S2) + gain(S3)]",
+    "E4": "agreement with the discrete suite, which follows for free"
+  },
+  "estimation": "within a split, calibration-best for each (family, level) is estimated on the calibration-half photographs of the training domains of the fold; fixed is the candidate with the best mean PSNR over the whole calibration panel, same estimate; both are re-estimated per fold; nothing from the discrete suite enters",
+  "families": [
+    "gaussian",
+    "laplacian",
+    "uniform",
+    "poisson",
+    "speckle",
+    "impulse",
+    "correlated",
+    "banding",
+    "anisotropic",
+    "annular"
+  ],
+  "grid": {
+    "cells": 18000,
+    "domains": 10,
+    "families": 10,
+    "levels": 6,
+    "photographs": 30
+  },
+  "image_assignment": {
+    "cassette_player": {
+      "calibration": [
+        "n02979186_10930.JPEG",
+        "n02979186_11000.JPEG",
+        "n02979186_11122.JPEG",
+        "n02979186_11151.JPEG",
+        "n02979186_11372.JPEG",
+        "n02979186_11410.JPEG",
+        "n02979186_11550.JPEG",
+        "n02979186_11782.JPEG",
+        "n02979186_11861.JPEG",
+        "n02979186_11881.JPEG",
+        "n02979186_12072.JPEG",
+        "n02979186_12101.JPEG",
+        "n02979186_12122.JPEG",
+        "n02979186_12260.JPEG",
+        "n02979186_12590.JPEG"
+      ],
+      "test": [
+        "n02979186_10912.JPEG",
+        "n02979186_11.JPEG",
+        "n02979186_11052.JPEG",
+        "n02979186_11120.JPEG",
+        "n02979186_11481.JPEG",
+        "n02979186_11670.JPEG",
+        "n02979186_1171.JPEG",
+        "n02979186_11790.JPEG",
+        "n02979186_11871.JPEG",
+        "n02979186_11971.JPEG",
+        "n02979186_1200.JPEG",
+        "n02979186_12060.JPEG",
+        "n02979186_12092.JPEG",
+        "n02979186_12140.JPEG",
+        "n02979186_12172.JPEG"
+      ]
+    },
+    "chain_saw": {
+      "calibration": [
+        "n03000684_10960.JPEG",
+        "n03000684_1100.JPEG",
+        "n03000684_11180.JPEG",
+        "n03000684_11241.JPEG",
+        "n03000684_11441.JPEG",
+        "n03000684_11552.JPEG",
+        "n03000684_11861.JPEG",
+        "n03000684_12051.JPEG",
+        "n03000684_12430.JPEG",
+        "n03000684_12570.JPEG",
+        "n03000684_12642.JPEG",
+        "n03000684_12880.JPEG",
+        "n03000684_1290.JPEG",
+        "n03000684_1300.JPEG",
+        "n03000684_13071.JPEG"
+      ],
+      "test": [
+        "n03000684_10992.JPEG",
+        "n03000684_11070.JPEG",
+        "n03000684_11090.JPEG",
+        "n03000684_11122.JPEG",
+        "n03000684_1122.JPEG",
+        "n03000684_11511.JPEG",
+        "n03000684_11672.JPEG",
+        "n03000684_11701.JPEG",
+        "n03000684_11821.JPEG",
+        "n03000684_12052.JPEG",
+        "n03000684_1210.JPEG",
+        "n03000684_12170.JPEG",
+        "n03000684_12370.JPEG",
+        "n03000684_12470.JPEG",
+        "n03000684_12670.JPEG"
+      ]
+    },
+    "church": {
+      "calibration": [
+        "n03028079_10241.JPEG",
+        "n03028079_10451.JPEG",
+        "n03028079_10452.JPEG",
+        "n03028079_10590.JPEG",
+        "n03028079_10631.JPEG",
+        "n03028079_108321.JPEG",
+        "n03028079_1090.JPEG",
+        "n03028079_1091.JPEG",
+        "n03028079_11111.JPEG",
+        "n03028079_11250.JPEG",
+        "n03028079_112802.JPEG",
+        "n03028079_12090.JPEG",
+        "n03028079_12330.JPEG",
+        "n03028079_12681.JPEG",
+        "n03028079_12802.JPEG"
+      ],
+      "test": [
+        "n03028079_10410.JPEG",
+        "n03028079_10511.JPEG",
+        "n03028079_105232.JPEG",
+        "n03028079_10611.JPEG",
+        "n03028079_1102.JPEG",
+        "n03028079_110420.JPEG",
+        "n03028079_113001.JPEG",
+        "n03028079_11401.JPEG",
+        "n03028079_11591.JPEG",
+        "n03028079_116072.JPEG",
+        "n03028079_12061.JPEG",
+        "n03028079_122592.JPEG",
+        "n03028079_12732.JPEG",
+        "n03028079_12812.JPEG",
+        "n03028079_13002.JPEG"
+      ]
+    },
+    "english_springer": {
+      "calibration": [
+        "n02102040_1160.JPEG",
+        "n02102040_1172.JPEG",
+        "n02102040_1181.JPEG",
+        "n02102040_1210.JPEG",
+        "n02102040_1222.JPEG",
+        "n02102040_1230.JPEG",
+        "n02102040_1272.JPEG",
+        "n02102040_1300.JPEG",
+        "n02102040_1301.JPEG",
+        "n02102040_1302.JPEG",
+        "n02102040_132.JPEG",
+        "n02102040_1430.JPEG",
+        "n02102040_1442.JPEG",
+        "n02102040_1450.JPEG",
+        "n02102040_1552.JPEG"
+      ],
+      "test": [
+        "n02102040_1200.JPEG",
+        "n02102040_1201.JPEG",
+        "n02102040_1241.JPEG",
+        "n02102040_1252.JPEG",
+        "n02102040_1260.JPEG",
+        "n02102040_1261.JPEG",
+        "n02102040_1292.JPEG",
+        "n02102040_1310.JPEG",
+        "n02102040_142.JPEG",
+        "n02102040_150.JPEG",
+        "n02102040_1512.JPEG",
+        "n02102040_1590.JPEG",
+        "n02102040_1592.JPEG",
+        "n02102040_1612.JPEG",
+        "n02102040_1620.JPEG"
+      ]
+    },
+    "french_horn": {
+      "calibration": [
+        "n03394916_16601.JPEG",
+        "n03394916_16781.JPEG",
+        "n03394916_17141.JPEG",
+        "n03394916_17890.JPEG",
+        "n03394916_18901.JPEG",
+        "n03394916_20420.JPEG",
+        "n03394916_21040.JPEG",
+        "n03394916_21092.JPEG",
+        "n03394916_21272.JPEG",
+        "n03394916_22661.JPEG",
+        "n03394916_22791.JPEG",
+        "n03394916_230.JPEG",
+        "n03394916_23071.JPEG",
+        "n03394916_25580.JPEG",
+        "n03394916_25781.JPEG"
+      ],
+      "test": [
+        "n03394916_17100.JPEG",
+        "n03394916_17780.JPEG",
+        "n03394916_180.JPEG",
+        "n03394916_18691.JPEG",
+        "n03394916_19491.JPEG",
+        "n03394916_20281.JPEG",
+        "n03394916_2151.JPEG",
+        "n03394916_23222.JPEG",
+        "n03394916_23411.JPEG",
+        "n03394916_23742.JPEG",
+        "n03394916_23942.JPEG",
+        "n03394916_24391.JPEG",
+        "n03394916_24420.JPEG",
+        "n03394916_24532.JPEG",
+        "n03394916_25670.JPEG"
+      ]
+    },
+    "garbage_truck": {
+      "calibration": [
+        "n03417042_10751.JPEG",
+        "n03417042_10752.JPEG",
+        "n03417042_11031.JPEG",
+        "n03417042_11062.JPEG",
+        "n03417042_11072.JPEG",
+        "n03417042_11091.JPEG",
+        "n03417042_11222.JPEG",
+        "n03417042_11441.JPEG",
+        "n03417042_11452.JPEG",
+        "n03417042_11511.JPEG",
+        "n03417042_12031.JPEG",
+        "n03417042_12190.JPEG",
+        "n03417042_12232.JPEG",
+        "n03417042_12291.JPEG",
+        "n03417042_12531.JPEG"
+      ],
+      "test": [
+        "n03417042_10802.JPEG",
+        "n03417042_11.JPEG",
+        "n03417042_11000.JPEG",
+        "n03417042_11552.JPEG",
+        "n03417042_11602.JPEG",
+        "n03417042_11611.JPEG",
+        "n03417042_1182.JPEG",
+        "n03417042_11871.JPEG",
+        "n03417042_12002.JPEG",
+        "n03417042_12050.JPEG",
+        "n03417042_1211.JPEG",
+        "n03417042_12170.JPEG",
+        "n03417042_12300.JPEG",
+        "n03417042_12322.JPEG",
+        "n03417042_12400.JPEG"
+      ]
+    },
+    "gas_pump": {
+      "calibration": [
+        "n03425413_11311.JPEG",
+        "n03425413_11370.JPEG",
+        "n03425413_11470.JPEG",
+        "n03425413_11650.JPEG",
+        "n03425413_1172.JPEG",
+        "n03425413_11910.JPEG",
+        "n03425413_12092.JPEG",
+        "n03425413_12270.JPEG",
+        "n03425413_1242.JPEG",
+        "n03425413_12672.JPEG",
+        "n03425413_12711.JPEG",
+        "n03425413_12712.JPEG",
+        "n03425413_12861.JPEG",
+        "n03425413_12962.JPEG",
+        "n03425413_13012.JPEG"
+      ],
+      "test": [
+        "n03425413_11460.JPEG",
+        "n03425413_11592.JPEG",
+        "n03425413_11731.JPEG",
+        "n03425413_12701.JPEG",
+        "n03425413_12710.JPEG",
+        "n03425413_12722.JPEG",
+        "n03425413_12761.JPEG",
+        "n03425413_12921.JPEG",
+        "n03425413_12951.JPEG",
+        "n03425413_12980.JPEG",
+        "n03425413_12982.JPEG",
+        "n03425413_13060.JPEG",
+        "n03425413_13072.JPEG",
+        "n03425413_13080.JPEG",
+        "n03425413_13100.JPEG"
+      ]
+    },
+    "golf_ball": {
+      "calibration": [
+        "n03445777_1072.JPEG",
+        "n03445777_10750.JPEG",
+        "n03445777_10760.JPEG",
+        "n03445777_10782.JPEG",
+        "n03445777_1091.JPEG",
+        "n03445777_11011.JPEG",
+        "n03445777_11122.JPEG",
+        "n03445777_11150.JPEG",
+        "n03445777_11171.JPEG",
+        "n03445777_11401.JPEG",
+        "n03445777_11481.JPEG",
+        "n03445777_1152.JPEG",
+        "n03445777_12172.JPEG",
+        "n03445777_12490.JPEG",
+        "n03445777_12640.JPEG"
+      ],
+      "test": [
+        "n03445777_10721.JPEG",
+        "n03445777_10762.JPEG",
+        "n03445777_10862.JPEG",
+        "n03445777_110.JPEG",
+        "n03445777_11162.JPEG",
+        "n03445777_1132.JPEG",
+        "n03445777_11642.JPEG",
+        "n03445777_11690.JPEG",
+        "n03445777_11822.JPEG",
+        "n03445777_12030.JPEG",
+        "n03445777_12202.JPEG",
+        "n03445777_12262.JPEG",
+        "n03445777_12480.JPEG",
+        "n03445777_12500.JPEG",
+        "n03445777_1252.JPEG"
+      ]
+    },
+    "parachute": {
+      "calibration": [
+        "n03888257_11450.JPEG",
+        "n03888257_11561.JPEG",
+        "n03888257_11580.JPEG",
+        "n03888257_1171.JPEG",
+        "n03888257_11802.JPEG",
+        "n03888257_11931.JPEG",
+        "n03888257_12.JPEG",
+        "n03888257_121.JPEG",
+        "n03888257_12331.JPEG",
+        "n03888257_12400.JPEG",
+        "n03888257_12401.JPEG",
+        "n03888257_12501.JPEG",
+        "n03888257_12641.JPEG",
+        "n03888257_12752.JPEG",
+        "n03888257_12811.JPEG"
+      ],
+      "test": [
+        "n03888257_11222.JPEG",
+        "n03888257_11282.JPEG",
+        "n03888257_11452.JPEG",
+        "n03888257_11491.JPEG",
+        "n03888257_11730.JPEG",
+        "n03888257_11901.JPEG",
+        "n03888257_11912.JPEG",
+        "n03888257_12070.JPEG",
+        "n03888257_12212.JPEG",
+        "n03888257_1222.JPEG",
+        "n03888257_12301.JPEG",
+        "n03888257_12491.JPEG",
+        "n03888257_1251.JPEG",
+        "n03888257_12560.JPEG",
+        "n03888257_12801.JPEG"
+      ]
+    },
+    "tench": {
+      "calibration": [
+        "n01440764_10531.JPEG",
+        "n01440764_10542.JPEG",
+        "n01440764_10550.JPEG",
+        "n01440764_10812.JPEG",
+        "n01440764_10852.JPEG",
+        "n01440764_11011.JPEG",
+        "n01440764_11170.JPEG",
+        "n01440764_11190.JPEG",
+        "n01440764_11281.JPEG",
+        "n01440764_11350.JPEG",
+        "n01440764_1141.JPEG",
+        "n01440764_11420.JPEG",
+        "n01440764_11612.JPEG",
+        "n01440764_11650.JPEG",
+        "n01440764_11652.JPEG"
+      ],
+      "test": [
+        "n01440764_10491.JPEG",
+        "n01440764_10592.JPEG",
+        "n01440764_10740.JPEG",
+        "n01440764_10792.JPEG",
+        "n01440764_10822.JPEG",
+        "n01440764_1091.JPEG",
+        "n01440764_10910.JPEG",
+        "n01440764_11151.JPEG",
+        "n01440764_11211.JPEG",
+        "n01440764_11331.JPEG",
+        "n01440764_11400.JPEG",
+        "n01440764_11570.JPEG",
+        "n01440764_11590.JPEG",
+        "n01440764_11602.JPEG",
+        "n01440764_11750.JPEG"
+      ]
+    }
+  },
+  "level_sampling_rule": "the range is divided into six equal strata and one value is drawn uniformly inside each stratum with a recorded seed; level index L runs 1..6 low to high along the shift axis",
+  "level_values": {
+    "anisotropic": [
+      2.4063755542835272,
+      3.566780453397453,
+      6.972171289744925,
+      10.145325103629698,
+      11.875698101366506,
+      14.862781058167883
+    ],
+    "annular": [
+      0.0914661562843088,
+      0.1557917784007562,
+      0.22615495526071924,
+      0.2602947256176352,
+      0.36188677149448256,
+      0.4070691999416902
+    ],
+    "banding": [
+      7.8936569853145,
+      9.234889427084248,
+      15.765210551319202,
+      20.51222139016263,
+      25.276994380701254,
+      29.214296376523155
+    ],
+    "correlated": [
+      2.1851503211866192,
+      2.9952297649140456,
+      4.057725444665911,
+      5.1307603296993,
+      6.8280152378177075,
+      7.507035438022263
+    ],
+    "gaussian": [
+      10.045199745433237,
+      22.703497431147312,
+      29.875824402536235,
+      35.18991361698535,
+      36.7356901302325,
+      45.48075972145866
+    ],
+    "impulse": [
+      0.017627328324972307,
+      0.030089822016429815,
+      0.05460245529745969,
+      0.07058715028572964,
+      0.09115242301804014,
+      0.11892917133831551
+    ],
+    "laplacian": [
+      15.544875771230327,
+      22.026955080221693,
+      25.224961809352557,
+      31.57149365298066,
+      41.40850737436243,
+      48.142910158439584
+    ],
+    "poisson": [
+      13.449889773114842,
+      23.37491466133569,
+      33.15668708104058,
+      42.031448376267335,
+      49.03136866592093,
+      58.31547863812204
+    ],
+    "speckle": [
+      0.06036944420135226,
+      0.07892941516474423,
+      0.11153422199945609,
+      0.15726198909013947,
+      0.18937025687726733,
+      0.22012022584950977
+    ],
+    "uniform": [
+      13.20328622553711,
+      21.502008389037645,
+      23.621974035095594,
+      32.77722322879782,
+      41.67219650833963,
+      46.22473180028596
+    ]
+  },
+  "mixtures": false,
+  "n_levels": 6,
+  "n_photographs_per_domain": 30,
+  "nuisance_held_at": {
+    "anisotropic": {
+      "corr_y": 1.0,
+      "sigma": 25.0
+    },
+    "annular": {
+      "bw": 0.04,
+      "sigma": 25.0
+    },
+    "banding": {
+      "amp": 20.0,
+      "orient": 0.0
+    },
+    "correlated": {
+      "sigma": 25.0
+    },
+    "gaussian": {},
+    "impulse": {},
+    "laplacian": {},
+    "poisson": {},
+    "speckle": {},
+    "uniform": {}
+  },
+  "parameter_source": "noisefp.synth.FAMILIES",
+  "photograph_identity_split": "15/15 calibration/test, drawn once per domain with a recorded seed and never changed between splits or endpoints; references always come from the calibration half, queries always from the test half",
+  "photograph_rule": "sorted positions 31-60 of each domain's val/ directory, disjoint from the 30 the discrete suite uses",
+  "policy": {
+    "anchored": false,
+    "denoiser_calls_per_query": 1,
+    "hybrid": false,
+    "name": "hard",
+    "niqe_in_any_primary_number": false,
+    "niqe_recorded_during_generation": true,
+    "niqe_selection": false,
+    "representation": "Z13"
+  },
+  "prohibited_after_freeze": [
+    "changing the Z13 hard policy or adding an anchored, NIQE or hybrid arm to the primary",
+    "changing the shift axes, the held nuisance values or the parameter ranges",
+    "changing the level count or the stratified draw",
+    "changing the photograph positions or the identity split",
+    "changing the split definitions or adding a fourth split",
+    "adding mixtures",
+    "adding or removing families",
+    "changing the toolbox composition or the union candidate set",
+    "choosing the headline endpoint after seeing the numbers"
+  ],
+  "protocol_hash": "904622bab9d4c96a1ef1087e8612bdf0d586ae6f25de2b166242ff4c3c2f1c55",
+  "protocol_name": "parametric_suite_v3",
+  "protocol_version": 3,
+  "seeds": {
+    "bootstrap": 20260912,
+    "level": 20260910,
+    "noise_base": 20263000,
+    "split": 20260911
+  },
+  "shift_axis": {
+    "anisotropic": "corr_x",
+    "annular": "f0",
+    "banding": "period",
+    "correlated": "length",
+    "gaussian": "sigma",
+    "impulse": "p",
+    "laplacian": "sigma",
+    "poisson": "peak",
+    "speckle": "sigma",
+    "uniform": "sigma"
+  },
+  "shift_axis_range": {
+    "anisotropic": [
+      1.0,
+      16.0
+    ],
+    "annular": [
+      0.08,
+      0.42
+    ],
+    "banding": [
+      5.0,
+      30.0
+    ],
+    "correlated": [
+      1.5,
+      8.0
+    ],
+    "gaussian": [
+      10.0,
+      50.0
+    ],
+    "impulse": [
+      0.01,
+      0.12
+    ],
+    "laplacian": [
+      10.0,
+      50.0
+    ],
+    "poisson": [
+      8.0,
+      60.0
+    ],
+    "speckle": [
+      0.04,
+      0.25
+    ],
+    "uniform": [
+      10.0,
+      50.0
+    ]
+  },
+  "specialists": "dropped from the paper entirely; never in the parametric candidate pool",
+  "splits": {
+    "S1": {
+      "calibration": [
+        1,
+        3,
+        5
+      ],
+      "serves": "E1 interpolation",
+      "test": [
+        2,
+        4
+      ]
+    },
+    "S2": {
+      "calibration": [
+        1,
+        2,
+        3
+      ],
+      "serves": "E2 extrapolation up",
+      "test": [
+        4,
+        5,
+        6
+      ]
+    },
+    "S3": {
+      "calibration": [
+        4,
+        5,
+        6
+      ],
+      "serves": "E2 extrapolation down, mirrored",
+      "test": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "statistics": {
+    "aggregation": "family-macro, ten families weighted equally",
+    "multiplicity": "three splits x three toolboxes is nine numbers; E3 is the single primary endpoint and everything else is descriptive",
+    "n_boot": 2000,
+    "n_domains": 10,
+    "paired": true,
+    "primary_endpoint": "E3",
+    "resampling_unit": "content domain"
+  },
+  "supersedes": "parametric suite v2, entirely",
+  "toolboxes": {
+    "Hybrid": {
+      "legacy_name": "mixed_best_18",
+      "members": [
+        "S_DRUNet_s15",
+        "S_DRUNet_s25",
+        "S_DRUNet_s50",
+        "S_SwinIR_s15",
+        "S_SwinIR_s25",
+        "S_SwinIR_s50",
+        "S_SCUNet_real",
+        "S_PromptIR",
+        "S_Restormer_gau",
+        "S_Restormer_real",
+        "S_NAFNet_SIDD_w32",
+        "median_3",
+        "median_5",
+        "adaptive_median_w7",
+        "tv_0.05",
+        "tv_0.15",
+        "wavelet",
+        "notch"
+      ],
+      "n": 18
+    },
+    "Operators": {
+      "legacy_name": "classical_11",
+      "members": [
+        "gauss_s0.6",
+        "gauss_s1.2",
+        "gauss_s2.4",
+        "median_3",
+        "median_5",
+        "tv_0.05",
+        "tv_0.15",
+        "wavelet",
+        "bilateral",
+        "wiener_5",
+        "notch"
+      ],
+      "n": 11
+    },
+    "Pretrained": {
+      "legacy_name": "sota_8",
+      "members": [
+        "S_DRUNet_s15",
+        "S_DRUNet_s25",
+        "S_DRUNet_s50",
+        "S_SCUNet_real",
+        "S_SwinIR_s15",
+        "S_PromptIR",
+        "S_Restormer_gau",
+        "S_Restormer_real"
+      ],
+      "n": 8
+    }
+  },
+  "union_candidates": [
+    "gauss_s0.6",
+    "gauss_s1.2",
+    "gauss_s2.4",
+    "median_3",
+    "median_5",
+    "tv_0.05",
+    "tv_0.15",
+    "wavelet",
+    "bilateral",
+    "wiener_5",
+    "notch",
+    "S_DRUNet_s15",
+    "S_DRUNet_s25",
+    "S_DRUNet_s50",
+    "S_SwinIR_s15",
+    "S_SwinIR_s25",
+    "S_SwinIR_s50",
+    "S_SCUNet_real",
+    "S_PromptIR",
+    "S_Restormer_gau",
+    "S_Restormer_real",
+    "S_NAFNet_SIDD_w32",
+    "adaptive_median_w7"
+  ]
+}

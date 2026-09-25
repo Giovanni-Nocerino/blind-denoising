@@ -1,0 +1,25 @@
+arm,toolbox,metric,value,lo,hi,fixed,hindsight
+Z13,Classical,gain vs synthetic fixed,-3.2932848336847322,-3.7809752444065428,-2.8358559174102984,tv_0.15,tv_0.15
+Z13,Classical,regret vs oracle,3.6073310294963505,3.155036914702215,4.100523990694556,tv_0.15,tv_0.15
+Z13,Classical,headroom,0.3140461958116186,0.19397952540673616,0.448148468485121,tv_0.15,tv_0.15
+Z13,Classical,SIDD-hindsight fixed vs synthetic fixed,0.0,0.0,0.0,tv_0.15,tv_0.15
+Z13,Specialists,gain vs synthetic fixed,-1.4538606492690815,-1.9528768482038414,-0.9512159852754744,M_laplacian_25,M_poisson_10
+Z13,Specialists,regret vs oracle,4.600117994906588,3.992522729641924,5.2366079963791226,M_laplacian_25,M_poisson_10
+Z13,Specialists,headroom,3.146257345637509,2.5904317175576352,3.7308433502815643,M_laplacian_25,M_poisson_10
+Z13,Specialists,SIDD-hindsight fixed vs synthetic fixed,2.219828468515022,1.3830769679426345,3.06998644222531,M_laplacian_25,M_poisson_10
+Z13,General-purpose,gain vs synthetic fixed,-7.946137608184155,-8.86770139567378,-6.967728805286848,S_SCUNet_real,S_Restormer_real
+Z13,General-purpose,regret vs oracle,12.905851080117126,12.096727960097589,13.647777013740958,S_SCUNet_real,S_Restormer_real
+Z13,General-purpose,headroom,4.959713471932933,4.172588185825843,5.819610494117243,S_SCUNet_real,S_Restormer_real
+Z13,General-purpose,SIDD-hindsight fixed vs synthetic fixed,4.873615040946487,4.017444333530395,5.7899213248510994,S_SCUNet_real,S_Restormer_real
+level-only,Classical,gain vs synthetic fixed,-7.550500351272161,-8.321918826896754,-6.78699339495685,tv_0.15,tv_0.15
+level-only,Classical,regret vs oracle,7.864546547083785,7.184180526434281,8.548273947527994,tv_0.15,tv_0.15
+level-only,Classical,headroom,0.3140461958116186,0.19397952540673616,0.448148468485121,tv_0.15,tv_0.15
+level-only,Classical,SIDD-hindsight fixed vs synthetic fixed,0.0,0.0,0.0,tv_0.15,tv_0.15
+level-only,Specialists,gain vs synthetic fixed,-5.065829981144718,-6.030657726495857,-4.0884649111895595,M_laplacian_25,M_poisson_10
+level-only,Specialists,regret vs oracle,8.2120873267822,7.317679174894108,9.062127931760838,M_laplacian_25,M_poisson_10
+level-only,Specialists,headroom,3.146257345637509,2.5904317175576352,3.7308433502815643,M_laplacian_25,M_poisson_10
+level-only,Specialists,SIDD-hindsight fixed vs synthetic fixed,2.219828468515022,1.3830769679426345,3.06998644222531,M_laplacian_25,M_poisson_10
+level-only,General-purpose,gain vs synthetic fixed,-8.22456593545449,-9.417125557470943,-6.939944381009714,S_SCUNet_real,S_Restormer_real
+level-only,General-purpose,regret vs oracle,13.184279407387455,12.087371308184387,14.173616197883224,S_SCUNet_real,S_Restormer_real
+level-only,General-purpose,headroom,4.959713471932933,4.172588185825843,5.819610494117243,S_SCUNet_real,S_Restormer_real
+level-only,General-purpose,SIDD-hindsight fixed vs synthetic fixed,4.873615040946487,4.017444333530395,5.7899213248510994,S_SCUNet_real,S_Restormer_real

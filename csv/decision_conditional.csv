@@ -1,0 +1,9 @@
+pool,pool_label,given,share_of_images,decision_correct
+classical_11,Classical,condition retrieved correctly,0.6001666666666666,1.0
+classical_11,Classical,condition retrieved wrongly,0.3998333333333333,0.7261358899541476
+specialists_14,Specialists,condition retrieved correctly,0.6001666666666666,1.0
+specialists_14,Specialists,condition retrieved wrongly,0.3998333333333333,0.5733639016256774
+sota_8,General-purpose,condition retrieved correctly,0.6001666666666666,1.0
+sota_8,General-purpose,condition retrieved wrongly,0.3998333333333333,0.6490204251771572
+mixed_best_18,Hybrid,condition retrieved correctly,0.6001666666666666,1.0
+mixed_best_18,Hybrid,condition retrieved wrongly,0.3998333333333333,0.5648186744476865
