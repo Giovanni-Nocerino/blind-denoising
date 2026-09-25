@@ -4646,9 +4646,9 @@
    "sha256": "795f9ac444ade84f55457188915474215c9f28550b3d172cc5ac4f0e9fd2fb63"
   },
   "tools/build_00a.py": {
-   "bytes": 17876,
-   "mtime": "2026-09-25 16:07:45",
-   "sha256": "12594113d63a00fa0eadfbf6b691756b4909ada5105958c06f1350babf925a8a"
+   "bytes": 17196,
+   "mtime": "2026-09-25 16:09:19",
+   "sha256": "785290c75b768eb75d3634815e0d99fa5705b63f35df9eb89a5e4719d03d8b6b"
   },
   "tools/build_00b.py": {
    "bytes": 16604,
@@ -4666,9 +4666,9 @@
    "sha256": "2371e157b37fa1bb3c0c395a929c667119136713afec72f3fc1994961c4381da"
   },
   "tools/build_fig_0127.py": {
-   "bytes": 12810,
-   "mtime": "2026-09-25 14:12:55",
-   "sha256": "a3bb9e20916543171196092c9cf662b19ed50d2e65311f6d5fd2f21719f53ee7"
+   "bytes": 9428,
+   "mtime": "2026-09-25 16:17:38",
+   "sha256": "fe8e97f63be569c7f7e55368cbde2aa76fbd0356e1dead03073837db6c99da73"
   },
   "tools/build_fig_03.py": {
    "bytes": 3328,
@@ -4676,14 +4676,19 @@
    "sha256": "b302733b91a7bdaaf94d2db3ca6e1c1c9e65bf18ac5f53ae4553b9bbc0df59bb"
   },
   "tools/build_fig_04.py": {
-   "bytes": 3848,
-   "mtime": "2026-09-25 14:12:55",
-   "sha256": "3e00cd8aaf41fd1ba1c25887be8c8a5145680e8bb3fd6ac018d72cd40c53cf97"
+   "bytes": 2516,
+   "mtime": "2026-09-25 16:17:05",
+   "sha256": "e5fde945055b4a978f8266fa579d0ac7bccb1f8bd044001810065d86478c3b31"
   },
   "tools/build_fig_05.py": {
-   "bytes": 8563,
-   "mtime": "2026-09-25 14:12:55",
-   "sha256": "aaebf5cd847f98e9ef85bbe3f47769fe84f5f03aa767680aa54bae8aecd0565f"
+   "bytes": 4639,
+   "mtime": "2026-09-25 16:16:16",
+   "sha256": "a7be6eccf7ef13937d93a04648af3d2c45aacd907969696fb5487dba14f458a3"
+  },
+  "tools/build_fig_08.py": {
+   "bytes": 4219,
+   "mtime": "2026-09-25 17:58:20",
+   "sha256": "8ed09f4513dedb71b90dfba4ad24db063d0fdaae02b336d9fdd02868bd4c3dec"
   },
   "tools/build_pipeline_figure.py": {
    "bytes": 6590,
@@ -4699,6 +4704,11 @@
    "bytes": 1746,
    "mtime": "2026-09-25 14:12:55",
    "sha256": "064e3fdaf666266139525c8a0de320d2757c781acffffb144ca7227e8c4f3adf"
+  },
+  "tools/check_figures.py": {
+   "bytes": 3108,
+   "mtime": "2026-09-25 17:58:28",
+   "sha256": "758def929ff1b9136b2605c25048b4e1126232967b12b9902d91d7c430641918"
   },
   "tools/coverage_flag.py": {
    "bytes": 8313,
@@ -4730,6 +4740,11 @@
    "mtime": "2026-09-25 14:12:55",
    "sha256": "d50fd5d5bd8bf28f01fd7c8bbf362f26d4a5f0d5b33c7e5b1d2ec2b66b35b78f"
   },
+  "tools/pca_families.py": {
+   "bytes": 4604,
+   "mtime": "2026-09-25 17:58:20",
+   "sha256": "f8eb8d57df93ba997303067e6a2807cb1e77844ad269a3c63ff80573e07d621b"
+  },
   "tools/run_nb.py": {
    "bytes": 351,
    "mtime": "2026-09-25 14:12:55",
@@ -4756,7 +4771,7 @@
    "sha256": "9226e00ec0088dee879a1bdcb8823c891d0fd6d1d52738c22f7efa3fa7540fb0"
   }
  },
- "n_files": 951,
- "total_bytes": 69269852,
- "written": "2026-09-25 16:08:28"
+ "n_files": 954,
+ "total_bytes": 69272465,
+ "written": "2026-09-25 17:58:58"
 }

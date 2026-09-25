@@ -70,14 +70,16 @@ records the sha256 of the files as they are shipped.
     python tools/sidd_ab_decomposition.py
     python tools/sidd_band_granularity.py
     python tools/sidd_cover_heldout.py
+    python tools/pca_families.py             # writes csv/pca_families.csv, read by figure 8
     python tools/build_fig_0127.py ; build_fig_03.py ; build_fig_04.py ; build_fig_05.py
+    python tools/build_fig_08.py
     python tools/build_table_parametric_s3.py        # before the next one
     python tools/build_table_parametric_by_family.py
-    for n in 01 02 03 04 05 07: python tools/run_nb.py notebooks/${n}_*.ipynb
+    for n in 01 02 03 04 05 07 08: python tools/run_nb.py notebooks/${n}_*.ipynb
 
 `tools/check_figures.py` does the figure half of that on its own: it empties `figures/`, reruns
-the four builders and the six figure notebooks, and checks that what lands is exactly the seven
-figures the paper uses. `fig1_pipeline.pdf` is the one it cannot rebuild, because the photograph
+the four builders and the six figure notebooks, and checks that what lands is exactly the set
+the bundle expects. `fig1_pipeline.pdf` is the one it cannot rebuild, because the photograph
 it crops is not redistributed here; set `PIPELINE_SOURCE` to any image to rebuild it.
 
 `build_00c.py` does not rerun the sensitivity experiment; it reads the frozen results under

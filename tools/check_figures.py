@@ -20,9 +20,13 @@ EXPECTED = {
     "fig4b_families.pdf":         "04_fig_decomposition",
     "fig5_parametric_splits.pdf": "05_fig_parametric",
     "fig7b_sidd_covering.pdf":    "07_fig_sidd",
+    "fig8_pca_families.pdf":             "08_fig_pca",
+    "fig8b_pca_families_behind.pdf":     "08_fig_pca",
+    "fig8c_pca_families_no_mixtures.pdf": "08_fig_pca",
 }
 PIPELINE = "fig1_pipeline.pdf"          # needs PIPELINE_SOURCE, see tools/build_pipeline_figure.py
-BUILDERS = ["build_fig_0127", "build_fig_03", "build_fig_04", "build_fig_05"]
+BUILDERS = ["build_fig_0127", "build_fig_03", "build_fig_04", "build_fig_05",
+            "build_fig_08"]
 
 
 def run(cmd):
@@ -69,7 +73,7 @@ def main():
         print(f"\n  absent    {PIPELINE}  (needs PIPELINE_SOURCE to be rebuilt)")
 
     bad = fail or missing or extra
-    print("\n" + ("FAILED" if bad else "OK - the figures are exactly the paper's seven"))
+    print("\n" + ("FAILED" if bad else "OK - every figure rebuilt and the set is exactly the expected one"))
     return 1 if bad else 0
 
 
