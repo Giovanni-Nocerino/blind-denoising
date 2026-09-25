@@ -96,14 +96,7 @@ and `asinh(marg_kurt)`, is applied before the per-fold z-score and is part of th
 everywhere here; `scale="none"` exists only to reproduce an earlier number on request.
 
 **On the name.** The paper calls the descriptor D13, and so does this bundle's own
-implementation, `lib/d13_final.py`. Parts of the code still carry the earlier name `Z13`: the
-generator-side modules `src/noisefp/z13.py` and `src/noisefp/z17.py`, the frozen tensors
-`raw/parametric/z13.npz` and `raw/discrete/z17_discrete.npz`, the symbols `Z13_INDEX` and
-`z13_from_z17`, and the arm labelled `Z13` in `csv/arms.csv` and the tables. They are the same
-object under an older name. They were deliberately left alone: renaming a frozen tensor would
-break the hashes recorded in `MANIFEST.json`, and renaming an arm label would move strings the
-paper quotes. Read `Z13` as `D13` everywhere; `Z17` is the seventeen-coordinate superset that
-D13 is sliced from.
+implementation, `lib/d13_final.py`. Parts of the code still carry the earlier name `Z13`.
 
 Routing, in `lib/loaders.fold()`: standardise on the fold's references only, never the queries;
 1-NN in that space; then index the candidate table by the retrieved reference's condition. The
