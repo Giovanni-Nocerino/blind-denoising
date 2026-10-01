@@ -46,9 +46,31 @@ side by side, so a single entry on `sys.path` serves both; `lib/loaders.src_dir(
 `demo/route.py` computes D13 on an image you supply, retrieves the nearest calibration condition and
 applies the denoiser that condition prefers. The classical pool runs out of the box; for the three
 network pools the script reports the denoiser it would use and stops, since their checkpoints are
-not shipped — the selection itself needs none of them. `demo/README.md` explains the flags, the one
-way in which the deploy-time table differs from the paper's per-fold protocol, and the two things
-that will mislead you. `python tools/check_demo.py` exercises the whole path in five seconds.
+not shipped — the selection itself needs none of them.
+
+    image              the noisy image: grayscale or RGB, anything Pillow opens. The only
+                       required argument. Routing uses no reference and no noise estimate.
+    --pool POOL        classical_11 (default, runs here), specialists_14, sota_8, mixed_best_18.
+                       Retrieval is identical across pools; only the condition -> denoiser
+                       lookup differs.
+    --out PATH         where the denoised image goes. Default <image>_routed.png; '-' writes
+                       nothing, which is what you want when only the selection matters.
+    --panel PATH       also write a side-by-side panel, captioned with the retrieved condition
+                       and its distance. The extension picks the format.
+    --clean PATH       a clean reference, if you have one. Never used for routing: it only adds
+                       PSNR for the input, the routed result and the fixed baseline.
+    --oracle           with --clean, run every candidate too and report the gap to the best one.
+                       Needs the reference, so it is a diagnostic and not a deployment mode.
+    --json             the full report as JSON: the thirteen named coordinates, the five nearest
+                       conditions with distances, the candidate list, and a `runnable` flag.
+
+By default exactly one denoiser runs, the selected one. `--clean` adds the fixed baseline so the
+comparison can be printed, and `--oracle` runs the whole pool. The image written is always the
+routed one: choosing a better result would take the reference the method does not have.
+
+`demo/README.md` goes through all of this in full, including the one way the deploy-time table
+differs from the paper's per-fold protocol and the two things that will mislead you.
+`python tools/check_demo.py` exercises the whole path in five seconds.
 
 This is the deployed form of the method, not a published result: nothing under `csv/`, `tables/` or
 `figures/` is computed from `deploy/routing_table.npz`.
