@@ -31,9 +31,27 @@ notebooks read `csv/` and nothing else. A figure and a table therefore cannot di
     figures/         the figures
     experiments/     the scripts that produced the frozen tensors (GPU stages)
     reference/       frozen protocol files the analysis reads
+    demo/            route one image of your own: the method, applied (demo/README.md)
+    deploy/          the routing table demo/ needs, built by tools/build_deploy_table.py
 
 `src/` carries one copy of every module. The `noisefp` package and the flat benchmark modules sit
 side by side, so a single entry on `sys.path` serves both; `lib/loaders.src_dir()` returns it.
+
+## Routing an image of your own
+
+    pip install -r requirements.txt
+    python tools/build_deploy_table.py        # once
+    python demo/route.py noisy.png
+
+`demo/route.py` computes D13 on an image you supply, retrieves the nearest calibration condition and
+applies the denoiser that condition prefers. The classical pool runs out of the box; for the three
+network pools the script reports the denoiser it would use and stops, since their checkpoints are
+not shipped — the selection itself needs none of them. `demo/README.md` explains the flags, the one
+way in which the deploy-time table differs from the paper's per-fold protocol, and the two things
+that will mislead you. `python tools/check_demo.py` exercises the whole path in five seconds.
+
+This is the deployed form of the method, not a published result: nothing under `csv/`, `tables/` or
+`figures/` is computed from `deploy/routing_table.npz`.
 
 ## What is not in this bundle
 

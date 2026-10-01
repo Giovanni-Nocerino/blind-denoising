@@ -22,3 +22,7 @@ ipykernel
 # denoiser checkpoints. Not needed for anything in this bundle.
 # torch
 # iqa-pytorch
+
+# Only needed by demo/route.py, which runs the classical candidates themselves. Nothing under
+# csv/, tables/ or figures/ calls a denoiser, so the frozen analysis does not need it.
+scikit-image==0.25.2

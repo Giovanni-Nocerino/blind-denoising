@@ -1,5 +1,25 @@
 {
  "files": {
+  "demo/README.md": {
+   "bytes": 4350,
+   "mtime": "2026-10-01 12:00:23",
+   "sha256": "7e92f529af8b20799801083e9049ccfa7733a03999223b4cc4a110653cd263ad"
+  },
+  "demo/example_panel.png": {
+   "bytes": 196634,
+   "mtime": "2026-10-01 12:00:23",
+   "sha256": "f7f3b47f3806e2f52ffba47cd4bb969b50b0c643adb9c3918e0638e451dd4f0c"
+  },
+  "demo/route.py": {
+   "bytes": 11479,
+   "mtime": "2026-10-01 11:57:56",
+   "sha256": "83c1f9af947c2b49f69ddf8a3765489b99f15964dc24383a6d2a7c987e96c51d"
+  },
+  "deploy/routing_table.npz": {
+   "bytes": 431952,
+   "mtime": "2026-10-01 11:59:23",
+   "sha256": "e9698e933814dd7ece1940ba019a12515ad5f4dbfbabe34dbe1b11c60cd47e45"
+  },
   "experiments/README.md": {
    "bytes": 1592,
    "mtime": "2026-09-25 14:21:47",
@@ -4665,6 +4685,11 @@
    "mtime": "2026-09-25 14:12:55",
    "sha256": "2371e157b37fa1bb3c0c395a929c667119136713afec72f3fc1994961c4381da"
   },
+  "tools/build_deploy_table.py": {
+   "bytes": 5562,
+   "mtime": "2026-10-01 11:59:20",
+   "sha256": "138d31ed81853a295bf7defabaea16a28f8fc78180316a703426f559a2717e3c"
+  },
   "tools/build_fig_0127.py": {
    "bytes": 9428,
    "mtime": "2026-09-25 16:17:38",
@@ -4705,6 +4730,11 @@
    "mtime": "2026-09-25 14:12:55",
    "sha256": "064e3fdaf666266139525c8a0de320d2757c781acffffb144ca7227e8c4f3adf"
   },
+  "tools/check_demo.py": {
+   "bytes": 6532,
+   "mtime": "2026-10-01 11:58:36",
+   "sha256": "aea8387a951227ea00d1316ae37529f3c0b9b041f2678860697958fa7a00ae12"
+  },
   "tools/check_figures.py": {
    "bytes": 3108,
    "mtime": "2026-09-25 17:58:28",
@@ -4716,9 +4746,9 @@
    "sha256": "db70cf62d9fbdc383ea95b1e83e8458d57a7a14fce57d76c4589519e184e6a46"
   },
   "tools/make_manifest.py": {
-   "bytes": 2795,
-   "mtime": "2026-09-25 14:14:15",
-   "sha256": "e5ffaf54db5c901e0f4cda7e7c8eeba834a6c36558d1e27d981776327b308757"
+   "bytes": 2813,
+   "mtime": "2026-10-01 12:00:50",
+   "sha256": "2610f3171055823b30ecb4d9cc6f5d02615e1204eca89fb86691380b9a32ab6f"
   },
   "tools/nbwrite.py": {
    "bytes": 1813,
@@ -4771,7 +4801,7 @@
    "sha256": "9226e00ec0088dee879a1bdcb8823c891d0fd6d1d52738c22f7efa3fa7540fb0"
   }
  },
- "n_files": 954,
- "total_bytes": 69272465,
- "written": "2026-09-25 21:52:28"
+ "n_files": 960,
+ "total_bytes": 69928992,
+ "written": "2026-10-01 12:00:50"
 }

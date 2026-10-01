@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse, hashlib, json, os, sys, time
 
 FINAL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TRACKED = ("raw", "lib", "src", "tools", "experiments", "reference")
+TRACKED = ("raw", "lib", "src", "tools", "experiments", "reference", "demo", "deploy")
 OUT = os.path.join(FINAL, "MANIFEST.json")
 
 
