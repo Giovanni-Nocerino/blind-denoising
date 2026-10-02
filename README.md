@@ -48,6 +48,13 @@ applies the denoiser that condition prefers. The classical pool runs out of the 
 network pools the script reports the denoiser it would use and stops, since their checkpoints are
 not shipped — the selection itself needs none of them.
 
+![routing a photograph](demo/example_photo.jpg)
+
+A colour photograph corrupted with impulse noise, routed without a reference and without a noise
+estimate. The descriptor places it next to the impulsive calibration condition at a distance of
+0.76, against 1.52 for the runner-up, and that condition selects a median filter. The single fixed
+choice over this pool would have been `tv_0.15`, worth about 6 dB less here.
+
     image              the noisy image: grayscale or RGB, anything Pillow opens. The only
                        required argument. Routing uses no reference and no noise estimate.
     --pool POOL        classical_11 (default, runs here), specialists_14, sota_8, mixed_best_18.
