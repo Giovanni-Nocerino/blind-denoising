@@ -167,7 +167,9 @@ def panel(path: str, noisy: np.ndarray, routed: np.ndarray, r: dict, clean=None)
         a.set_xticks([]); a.set_yticks([])
     fig.suptitle(f"{r['pool_label']} pool - nearest calibration condition: {r['condition']} "
                  f"(d = {r['distance']:.2f})", fontsize=10)
-    fig.tight_layout()
+    # tight_layout ignores the suptitle, which then lands on the axes titles whenever the panels
+    # are tall relative to the figure, as they are for square images. Reserve the strip explicitly.
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(path, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
