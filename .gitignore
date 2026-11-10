@@ -10,3 +10,6 @@ __pycache__/
 *.orig
 *.swp
 *~
+
+# Third-party checkpoints (not redistributed)
+*.ckpt
