@@ -1,0 +1,13 @@
+quantity,value,note
+"oracle gap, lowest pool",0.9277961371842074,General-purpose
+"oracle gap, highest pool",2.5416782240075495,Specialists
+"routing gain, lowest pool",0.14239858933676872,General-purpose
+"routing gain, highest pool",1.5772829581195444,Specialists
+"recovered fraction, pools where the choice matters",0.5725531662161357,mean over pools with headroom above 1 dB
+"recovered fraction, general-purpose pool",0.15348047230390277,"small gap, little to recover"
+"exact condition, 1-NN, 40-way",0.6001666666666666,chance 0.025
+"decision class, lowest pool",0.826,
+"decision class, highest pool",0.8905,
+"decision class, permutation baseline, mean",0.6725611041666666,condition -> candidate permuted at fixed group sizes
+"gain on the 21 non-impulse held-out conditions, specialists v2",0.40335319286742743,
+"descriptor cost, ms per 256x256 image on one core of an Apple M2 Max",23.69,"median over 50 photographs, 7 repeats each, sd 0.64 ms"

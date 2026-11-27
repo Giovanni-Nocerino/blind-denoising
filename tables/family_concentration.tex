@@ -1,0 +1,18 @@
+\begin{tabular}{lllrrrrrrrrrrrrl}
+\toprule
+pool & pool\_label & subset & contribution & n\_conditions & gain & lo & hi & headroom & headroom\_lo & headroom\_hi & recovered & fixed\_psnr & routed\_psnr & equals\_oracle & gain\_below\_headroom \\
+\midrule
+classical\_11 & Classical & all 26 held-out & 1.363 & 26.000 & 1.363 & 1.212 & 1.492 & 2.050 & 1.937 & 2.162 & 0.665 & 24.363 & 25.726 & 0.563 & yes \\
+classical\_11 & Classical & impulse and banding & 0.756 & 3.000 & 6.550 & 5.887 & 7.170 & 7.593 & 6.930 & 8.242 & 0.863 & 23.909 & 30.460 & 0.831 & yes \\
+classical\_11 & Classical & the other 23 & 0.608 & 23.000 & 0.687 & 0.507 & 0.843 & 1.327 & 1.216 & 1.442 & 0.518 & 24.422 & 25.109 & 0.528 & yes \\
+specialists\_14 & Specialists & all 26 held-out & 1.577 & 26.000 & 1.577 & 1.479 & 1.669 & 2.542 & 2.414 & 2.706 & 0.621 & 25.914 & 27.491 & 0.456 & yes \\
+specialists\_14 & Specialists & impulse and banding & 0.616 & 3.000 & 5.338 & 5.096 & 5.591 & 7.273 & 7.008 & 7.557 & 0.734 & 23.313 & 28.651 & 0.359 & yes \\
+specialists\_14 & Specialists & the other 23 & 0.961 & 23.000 & 1.087 & 0.987 & 1.174 & 1.925 & 1.804 & 2.087 & 0.565 & 26.254 & 27.340 & 0.468 & yes \\
+sota\_8 & General-purpose & all 26 held-out & 0.142 & 26.000 & 0.142 & -0.009 & 0.265 & 0.928 & 0.814 & 1.073 & 0.153 & 26.475 & 26.617 & 0.485 & yes \\
+sota\_8 & General-purpose & impulse and banding & 0.193 & 3.000 & 1.673 & 1.531 & 1.809 & 1.917 & 1.801 & 2.036 & 0.873 & 22.691 & 24.364 & 0.597 & yes \\
+sota\_8 & General-purpose & the other 23 & -0.051 & 23.000 & -0.057 & -0.219 & 0.075 & 0.799 & 0.681 & 0.952 & -0.072 & 26.969 & 26.911 & 0.471 & yes \\
+mixed\_best\_18 & Hybrid & all 26 held-out & 0.986 & 26.000 & 0.986 & 0.710 & 1.161 & 2.282 & 2.046 & 2.547 & 0.432 & 26.475 & 27.461 & 0.404 & yes \\
+mixed\_best\_18 & Hybrid & impulse and banding & 1.038 & 3.000 & 8.992 & 7.996 & 9.959 & 10.152 & 9.152 & 11.138 & 0.886 & 22.691 & 31.682 & 0.838 & yes \\
+mixed\_best\_18 & Hybrid & the other 23 & -0.052 & 23.000 & -0.059 & -0.307 & 0.090 & 1.256 & 1.099 & 1.455 & -0.047 & 26.969 & 26.910 & 0.348 & yes \\
+\bottomrule
+\end{tabular}

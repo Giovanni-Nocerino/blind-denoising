@@ -1,0 +1,17 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Editor and scratch
+*.orig
+*.swp
+*~
+
+# Third-party checkpoints (not redistributed)
+*.ckpt

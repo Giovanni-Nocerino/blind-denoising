@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Routing on SIDD validation blocks as real references enter the library.}
+\label{tab:sidd_covering}
+\begin{tabular}{llrrrrrr}
+\toprule
+pool\_label & library & gain & gain\_lo & gain\_hi & regret & regret\_lo & regret\_hi \\
+\midrule
+Classical & synthetic & -3.293 & -3.781 & -2.836 & 3.607 & 3.155 & 4.101 \\
+Classical & synthetic + SIDD Small & -0.154 & -0.328 & 0.023 & 0.468 & 0.373 & 0.568 \\
+Classical & SIDD Small only & -0.116 & -0.306 & 0.075 & 0.430 & 0.331 & 0.541 \\
+Specialists & synthetic & -1.014 & -1.534 & -0.513 & 3.534 & 3.174 & 3.911 \\
+Specialists & synthetic + SIDD Small & 0.877 & 0.316 & 1.462 & 1.643 & 1.337 & 1.944 \\
+Specialists & SIDD Small only & 0.976 & 0.416 & 1.565 & 1.544 & 1.255 & 1.827 \\
+General-purpose & synthetic & -7.946 & -8.868 & -6.968 & 12.906 & 12.097 & 13.648 \\
+General-purpose & synthetic + SIDD Small & 4.838 & 3.978 & 5.764 & 0.122 & 0.008 & 0.309 \\
+General-purpose & SIDD Small only & 4.874 & 4.017 & 5.790 & 0.086 & 0.000 & 0.248 \\
+Hybrid & synthetic & -8.008 & -8.923 & -7.027 & 13.061 & 12.268 & 13.793 \\
+Hybrid & synthetic + SIDD Small & 4.784 & 3.924 & 5.711 & 0.269 & 0.125 & 0.497 \\
+Hybrid & SIDD Small only & 4.825 & 3.974 & 5.743 & 0.228 & 0.108 & 0.427 \\
+\bottomrule
+\end{tabular}
+\end{table}

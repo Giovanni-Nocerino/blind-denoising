@@ -1,0 +1,47 @@
+\begin{tabular}{llrrlrrr}
+\toprule
+suite & condition & moce & scunet & best\_candidate & best & moce\_rank & n\_candidates \\
+\midrule
+frozen (26) & gaussian\_35 & 29.945 & 29.692 & S\_PromptIR & 29.926 & 1.000 & 37.000 \\
+frozen (26) & poisson\_20 & 28.380 & 29.346 & S\_SCUNet\_real & 29.346 & 3.000 & 37.000 \\
+frozen (26) & speckle\_15 & 30.257 & 32.045 & S\_SCUNet\_real & 32.045 & 6.000 & 37.000 \\
+frozen (26) & sp\_8pct & 15.848 & 18.602 & M\_sp\_5pct & 34.679 & 34.000 & 37.000 \\
+frozen (26) & corr\_gauss\_l5 & 20.387 & 23.492 & M\_corr\_gauss & 26.404 & 32.000 & 37.000 \\
+frozen (26) & corr\_gauss\_l8 & 20.429 & 21.818 & M\_corr\_gauss & 24.742 & 28.000 & 37.000 \\
+frozen (26) & banding\_p14 & 25.217 & 24.746 & notch & 32.798 & 11.000 & 37.000 \\
+frozen (26) & banding\_vert & 25.334 & 24.725 & notch & 32.954 & 15.000 & 37.000 \\
+frozen (26) & aniso\_v & 20.628 & 24.265 & M\_gaussian\_25 & 25.593 & 36.000 & 37.000 \\
+frozen (26) & aniso\_h\_long & 21.191 & 23.543 & M\_aniso\_h & 28.555 & 32.000 & 37.000 \\
+frozen (26) & annular\_lo & 20.502 & 26.432 & M\_corr\_gauss & 28.604 & 36.000 & 37.000 \\
+frozen (26) & annular\_hi & 31.308 & 32.008 & S\_SCUNet\_real & 32.008 & 2.000 & 37.000 \\
+frozen (26) & G25+P30\_p03 & 29.856 & 30.373 & S\_SCUNet\_real & 30.373 & 3.000 & 37.000 \\
+frozen (26) & G25+P30\_p06 & 30.819 & 30.571 & S\_PromptIR & 30.977 & 2.000 & 37.000 \\
+frozen (26) & G25+SP5\_p03 & 19.441 & 21.623 & M\_sp\_5pct & 29.304 & 33.000 & 37.000 \\
+frozen (26) & G25+SP5\_p06 & 21.649 & 23.785 & median\_3 & 27.006 & 31.000 & 37.000 \\
+frozen (26) & CG+G25\_p03 & 29.928 & 29.880 & S\_PromptIR & 29.986 & 2.000 & 37.000 \\
+frozen (26) & CG+G25\_p06 & 24.768 & 27.839 & S\_SCUNet\_real & 27.839 & 18.000 & 37.000 \\
+frozen (26) & band+P30\_p03 & 28.598 & 29.467 & S\_SCUNet\_real & 29.467 & 4.000 & 37.000 \\
+frozen (26) & band+P30\_p06 & 26.908 & 27.243 & M\_poisson\_30 & 27.868 & 9.000 & 37.000 \\
+frozen (26) & aniso+G25\_p03 & 30.618 & 30.195 & S\_PromptIR & 30.621 & 2.000 & 37.000 \\
+frozen (26) & aniso+G25\_p06 & 25.819 & 27.907 & S\_SwinIR\_s50 & 28.076 & 15.000 & 37.000 \\
+frozen (26) & annular+SP5\_p03 & 19.266 & 21.666 & M\_sp\_5pct & 29.114 & 34.000 & 37.000 \\
+frozen (26) & annular+SP5\_p06 & 20.670 & 24.144 & median\_3 & 26.735 & 34.000 & 37.000 \\
+frozen (26) & CG+band\_p03 & 25.786 & 26.165 & M\_gaussian\_25 & 26.994 & 19.000 & 37.000 \\
+frozen (26) & CG+band\_p06 & 24.051 & 26.780 & S\_SwinIR\_s50 & 27.039 & 25.000 & 37.000 \\
+JPEG (9) & gaussian\_15+jpeg90 & 26.780 & 32.317 & S\_SCUNet\_real & 32.317 & 28.000 & 37.000 \\
+JPEG (9) & gaussian\_15+jpeg70 & 27.668 & 31.878 & S\_DRUNet\_s15 & 32.176 & 26.000 & 37.000 \\
+JPEG (9) & gaussian\_15+jpeg50 & 27.577 & 31.237 & S\_SCUNet\_real & 31.237 & 25.000 & 37.000 \\
+JPEG (9) & gaussian\_25+jpeg90 & 23.045 & 30.778 & S\_SCUNet\_real & 30.778 & 34.000 & 37.000 \\
+JPEG (9) & gaussian\_25+jpeg70 & 23.190 & 30.473 & S\_SCUNet\_real & 30.473 & 34.000 & 37.000 \\
+JPEG (9) & gaussian\_25+jpeg50 & 24.027 & 30.138 & S\_SCUNet\_real & 30.138 & 34.000 & 37.000 \\
+JPEG (9) & poisson\_30+jpeg90 & 21.521 & 30.053 & S\_SCUNet\_real & 30.053 & 35.000 & 37.000 \\
+JPEG (9) & poisson\_30+jpeg70 & 21.303 & 29.781 & S\_SCUNet\_real & 29.781 & 37.000 & 37.000 \\
+JPEG (9) & poisson\_30+jpeg50 & 21.903 & 29.518 & S\_SCUNet\_real & 29.518 & 36.000 & 37.000 \\
+Poisson-Gaussian (6) & poisson\_30+read5 & 29.001 & 30.196 & S\_SCUNet\_real & 30.196 & 4.000 & 37.000 \\
+Poisson-Gaussian (6) & poisson\_30+read15 & 28.980 & 29.823 & S\_SCUNet\_real & 29.823 & 3.000 & 37.000 \\
+Poisson-Gaussian (6) & poisson\_30+read25 & 28.791 & 29.201 & S\_SCUNet\_real & 29.201 & 3.000 & 37.000 \\
+Poisson-Gaussian (6) & poisson\_10+read5 & 25.718 & 27.437 & S\_SCUNet\_real & 27.437 & 4.000 & 37.000 \\
+Poisson-Gaussian (6) & poisson\_10+read15 & 25.537 & 27.291 & S\_SCUNet\_real & 27.291 & 4.000 & 37.000 \\
+Poisson-Gaussian (6) & poisson\_10+read25 & 25.095 & 27.035 & S\_SCUNet\_real & 27.035 & 4.000 & 37.000 \\
+\bottomrule
+\end{tabular}

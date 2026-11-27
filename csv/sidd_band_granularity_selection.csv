@@ -1,0 +1,25 @@
+scheme,pool,locv_gain_vs_real_fixed
+1 equal-count band,Classical,-0.021918399157196976
+1 equal-count band,Specialists,-0.07615310046008221
+1 equal-count band,General-purpose,-0.1904310640792672
+1 equal-count band,Hybrid,-0.1510186479862367
+2 equal-count bands,Classical,-0.1713992987703688
+2 equal-count bands,Specialists,0.05302067746619969
+2 equal-count bands,General-purpose,-0.1904310640792672
+2 equal-count bands,Hybrid,-0.1510186479862367
+3 equal-count bands,Classical,-0.29657234394255483
+3 equal-count bands,Specialists,0.5537858561524024
+3 equal-count bands,General-purpose,-0.1904310640792672
+3 equal-count bands,Hybrid,-0.1510186479862367
+4 equal-count bands,Classical,-0.2062268626682698
+4 equal-count bands,Specialists,0.6330564909431363
+4 equal-count bands,General-purpose,-0.1904310640792672
+4 equal-count bands,Hybrid,-0.1510186479862367
+5 equal-count bands,Classical,-0.15411205049285256
+5 equal-count bands,Specialists,0.555259467482766
+5 equal-count bands,General-purpose,-0.1904310640792672
+5 equal-count bands,Hybrid,-0.1510186479862367
+5 published edges,Classical,0.029431613002900692
+5 published edges,Specialists,0.5149565650957778
+5 published edges,General-purpose,-0.1904310640792672
+5 published edges,Hybrid,-0.1510186479862367

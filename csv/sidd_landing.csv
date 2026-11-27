@@ -1,0 +1,14 @@
+retrieved_condition,Z13,level-only
+aniso_h,0,25
+annular_mid,42,24
+banding,87,824
+corr_gauss,70,116
+gaussian_15,430,9
+gaussian_25,12,15
+gaussian_50,127,0
+laplacian_25,329,19
+poisson_30,30,0
+sp_5pct,1,100
+speckle_10,38,0
+speckle_20,8,0
+uniform_25,106,148

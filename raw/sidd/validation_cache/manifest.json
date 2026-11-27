@@ -1,0 +1,180 @@
+{
+  "source": "SIDD sRGB validation blocks",
+  "n_blocks": 1280,
+  "id_hash": "4144cda3a311",
+  "started": "2026-09-17 19:53:32",
+  "stage": "neural",
+  "stages": {
+    "neural": [
+      {
+        "model": "M_gaussian_15",
+        "cached": false,
+        "mean_PSNR": 27.91505418074769,
+        "mean_SSIM": 0.5401827548754385
+      },
+      {
+        "model": "M_gaussian_25",
+        "cached": false,
+        "mean_PSNR": 28.886232778911165,
+        "mean_SSIM": 0.5951594930496406
+      },
+      {
+        "model": "M_gaussian_50",
+        "cached": false,
+        "mean_PSNR": 27.13783559136928,
+        "mean_SSIM": 0.6253693823585014
+      },
+      {
+        "model": "M_laplacian_25",
+        "cached": false,
+        "mean_PSNR": 29.282627466843138,
+        "mean_SSIM": 0.6223086433202955
+      },
+      {
+        "model": "M_uniform_25",
+        "cached": false,
+        "mean_PSNR": 28.50938407428007,
+        "mean_SSIM": 0.5901904896401339
+      },
+      {
+        "model": "M_poisson_30",
+        "cached": false,
+        "mean_PSNR": 29.30247705947759,
+        "mean_SSIM": 0.6379708842218276
+      },
+      {
+        "model": "M_poisson_10",
+        "cached": false,
+        "mean_PSNR": 31.50245593535816,
+        "mean_SSIM": 0.7662949942375115
+      },
+      {
+        "model": "M_speckle_10",
+        "cached": false,
+        "mean_PSNR": 25.722057864029324,
+        "mean_SSIM": 0.424070471864838
+      },
+      {
+        "model": "M_speckle_20",
+        "cached": false,
+        "mean_PSNR": 26.363838053237373,
+        "mean_SSIM": 0.4995396823963854
+      },
+      {
+        "model": "M_sp_5pct",
+        "cached": false,
+        "mean_PSNR": 25.31622680790462,
+        "mean_SSIM": 0.39125458337898894
+      },
+      {
+        "model": "M_corr_gauss",
+        "cached": false,
+        "mean_PSNR": 24.823856657748372,
+        "mean_SSIM": 0.36927700692188237
+      },
+      {
+        "model": "M_banding",
+        "cached": false,
+        "mean_PSNR": 23.714642089074594,
+        "mean_SSIM": 0.2954041999766802
+      },
+      {
+        "model": "M_aniso_h",
+        "cached": false,
+        "mean_PSNR": 25.23106956184558,
+        "mean_SSIM": 0.366355027727119
+      },
+      {
+        "model": "M_annular_mid",
+        "cached": false,
+        "mean_PSNR": 26.901579683253157,
+        "mean_SSIM": 0.481900313295618
+      },
+      {
+        "model": "S_DRUNet_s15",
+        "cached": false,
+        "mean_PSNR": 28.14606631920473,
+        "mean_SSIM": 0.563238690996914
+      },
+      {
+        "model": "S_DRUNet_s25",
+        "cached": false,
+        "mean_PSNR": 31.83506568610104,
+        "mean_SSIM": 0.6874217585023411
+      },
+      {
+        "model": "S_DRUNet_s50",
+        "cached": false,
+        "mean_PSNR": 33.98598263988759,
+        "mean_SSIM": 0.819567766897036
+      },
+      {
+        "model": "S_SCUNet_real",
+        "cached": false,
+        "mean_PSNR": 35.14195995178862,
+        "mean_SSIM": 0.8611220412004965
+      },
+      {
+        "model": "S_SwinIR",
+        "cached": false,
+        "mean_PSNR": 27.6249613562482,
+        "mean_SSIM": 0.5496374712394549
+      },
+      {
+        "model": "S_PromptIR",
+        "cached": false,
+        "mean_PSNR": 24.32465268406895,
+        "mean_SSIM": 0.37870225856494655
+      },
+      {
+        "model": "S_Restormer_gau",
+        "cached": false,
+        "mean_PSNR": 23.994718783750017,
+        "mean_SSIM": 0.3443376833797227
+      },
+      {
+        "model": "S_Restormer_real",
+        "cached": false,
+        "mean_PSNR": 40.015574992735104,
+        "mean_SSIM": 0.9156825355445963
+      }
+    ]
+  },
+  "finished": "2026-09-17 20:14:33",
+  "models_done": [
+    "gauss_s0.6",
+    "gauss_s1.2",
+    "gauss_s2.4",
+    "median_3",
+    "median_5",
+    "tv_0.05",
+    "tv_0.15",
+    "wavelet",
+    "bilateral",
+    "wiener_5",
+    "notch",
+    "M_gaussian_15",
+    "M_gaussian_25",
+    "M_gaussian_50",
+    "M_laplacian_25",
+    "M_uniform_25",
+    "M_poisson_30",
+    "M_poisson_10",
+    "M_speckle_10",
+    "M_speckle_20",
+    "M_sp_5pct",
+    "M_corr_gauss",
+    "M_banding",
+    "M_aniso_h",
+    "M_annular_mid",
+    "S_DRUNet_s15",
+    "S_DRUNet_s25",
+    "S_DRUNet_s50",
+    "S_SCUNet_real",
+    "S_SwinIR",
+    "S_PromptIR",
+    "S_Restormer_gau",
+    "S_Restormer_real"
+  ],
+  "models_missing": []
+}

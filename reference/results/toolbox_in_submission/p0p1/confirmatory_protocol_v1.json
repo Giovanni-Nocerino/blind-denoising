@@ -1,0 +1,202 @@
+{
+  "protocol_name": "toolbox_in_confirmatory_v1",
+  "protocol_version": 1,
+  "created_at": "2026-09-05T18:23:56.143474+02:00",
+  "created_by_notebook": "Paper-ToolboxIn-P0P1-Audit.ipynb",
+  "frozen_methods": {
+    "primary": {
+      "name": "hyb3_niqe",
+      "status": "development-selected",
+      "shortlist_width_k": 3,
+      "shortlist_rule": "rank calibration conditions by squared euclidean distance to their nearest individual standardised X13 reference image; take the calibration-best candidate of the top-k conditions; deduplicate",
+      "rerank_metric": "niqe",
+      "rerank_lower_is_better": true
+    },
+    "reference": {
+      "name": "hard",
+      "status": "frozen",
+      "k": 1
+    },
+    "baseline": {
+      "name": "fixed_calibration",
+      "status": "frozen"
+    },
+    "matched_budget_controls": [
+      "hard_fixed_niqe",
+      "hard_staticB_niqe",
+      "hard_randomB_niqe"
+    ],
+    "exhaustive_control": "global_niqe",
+    "diagnostics": [
+      "hindsight_fixed",
+      "hyb3_oracle",
+      "oracle"
+    ]
+  },
+  "immutable_choices": {
+    "x13_implementation": "fpcore.descriptor13 via the canonical benchmark X13 array",
+    "x13_feature_order": [
+      "marg_var",
+      "marg_skew",
+      "marg_kurt",
+      "sig_slope",
+      "spat_rlag01",
+      "freq_band0",
+      "freq_band1",
+      "freq_band2",
+      "freq_band3",
+      "freq_band4",
+      "freq_band5",
+      "freq_band6",
+      "freq_band7"
+    ],
+    "calibration_conditions": [
+      "gaussian_15",
+      "gaussian_25",
+      "gaussian_50",
+      "laplacian_25",
+      "uniform_25",
+      "poisson_30",
+      "poisson_10",
+      "speckle_10",
+      "speckle_20",
+      "sp_5pct",
+      "corr_gauss",
+      "banding",
+      "aniso_h",
+      "annular_mid"
+    ],
+    "candidate_toolboxes_primary": [
+      "classical_11",
+      "mixed_best_18"
+    ],
+    "candidate_toolboxes_secondary": [
+      "sota_8"
+    ],
+    "candidate_ids": {
+      "classical_11": [
+        "gauss_s0.6",
+        "gauss_s1.2",
+        "gauss_s2.4",
+        "median_3",
+        "median_5",
+        "tv_0.05",
+        "tv_0.15",
+        "wavelet",
+        "bilateral",
+        "wiener_5",
+        "notch"
+      ],
+      "mixed_best_18": [
+        "S_DRUNet_s15",
+        "S_DRUNet_s25",
+        "S_DRUNet_s50",
+        "S_SwinIR_s15",
+        "S_SwinIR_s25",
+        "S_SwinIR_s50",
+        "S_SCUNet_real",
+        "S_PromptIR",
+        "S_Restormer_gau",
+        "S_Restormer_real",
+        "S_NAFNet_SIDD_w32",
+        "median_3",
+        "median_5",
+        "adaptive_median_w7",
+        "tv_0.05",
+        "tv_0.15",
+        "wavelet",
+        "notch"
+      ],
+      "sota_8": [
+        "S_DRUNet_s15",
+        "S_DRUNet_s25",
+        "S_DRUNet_s50",
+        "S_SCUNet_real",
+        "S_SwinIR",
+        "S_PromptIR",
+        "S_Restormer_gau",
+        "S_Restormer_real"
+      ]
+    },
+    "excluded_from_p2": [
+      "specialists_14 (church-only proof-of-concept specialists)"
+    ],
+    "n_parameter_panels": 6,
+    "n_images_per_domain_per_panel": 4,
+    "families": [
+      "gaussian",
+      "laplacian",
+      "uniform",
+      "poisson",
+      "speckle",
+      "impulse",
+      "correlated",
+      "banding",
+      "anisotropic",
+      "annular"
+    ],
+    "image_sampling_rule": "deterministic; 24 fresh clean images per content domain, disjoint across the six panels, with zero overlap against the 30 development image identities per domain",
+    "parameter_sampling_rule": "per family, sample from the numerical envelope of that family parameters across the existing 14 calibration and 12 single-mechanism development test conditions; for dimensions constant in all existing conditions use a +/-20% neighbourhood clipped to the valid domain; scrambled Sobol design across panels; every tuple must be numerically separated from all existing tuples and from every other panel of the same family; selection may never use denoiser PSNR, routing gain, NIQE or oracle behaviour",
+    "endpoints_primary": [
+      "family-macro gain of hyb3_niqe over fixed_calibration",
+      "paired family-macro hyb3_niqe - hard",
+      "paired family-macro hyb3_niqe - hard_staticB_niqe",
+      "paired family-macro hyb3_niqe - hard_randomB_niqe",
+      "gain of hyb3_niqe over hindsight_fixed",
+      "shortlist-oracle headroom recovery",
+      "actual inference count and measured runtime"
+    ],
+    "endpoints_secondary": [
+      "public checkpoint toolbox",
+      "condition-micro result",
+      "non-impulse family-macro",
+      "per-family results",
+      "per-panel stability",
+      "harmful-switch rate",
+      "fifth-percentile per-image gain",
+      "exact and within-0.1 dB selection accuracy",
+      "shortlist miss regret and reranker regret"
+    ],
+    "statistical_design": {
+      "n_boot": 5000,
+      "primary": "paired hierarchical bootstrap keeping all ten families in every replicate; resample parameter panels, content domains, and image identities; compute each family mean first, then average equally over the ten families",
+      "sensitivity": "additional clearly-labelled interval that also resamples families",
+      "per_panel_point_estimates_reported": true
+    },
+    "seeds": {
+      "protocol": 20260906,
+      "noise_seed_base": 20261000,
+      "bootstrap": 20260907
+    }
+  },
+  "prohibited_in_p2": [
+    "tuning k or evaluating k=2 or k=5",
+    "changing or adding a quality metric",
+    "adding BRISQUE",
+    "adding or changing a gate",
+    "changing the X13 feature set",
+    "adding a candidate toolbox",
+    "ProductKNN or any Study II analysis",
+    "selecting corruption parameters using denoiser output",
+    "adding or removing endpoints after results become visible",
+    "reporting scientific summaries from partial coverage"
+  ],
+  "development_provenance": {
+    "benchmark_sha256": "c07a843247e66dc547c34e99f5ae504b8529faedd0df26d25194ca0f070eb2a4",
+    "complementary_sha256": "90d030df66cfc0a9d9d24007e5bf4229968d9309f1f2778a4a0b61838837c726",
+    "hyb3_development_gain": {
+      "classical_11": 1.466,
+      "specialists_14": 1.338,
+      "sota_8": -0.113,
+      "mixed_best_18": 0.796
+    },
+    "hard_development_gain": {
+      "classical_11": 1.083,
+      "specialists_14": 1.02,
+      "sota_8": -0.044,
+      "mixed_best_18": 0.687
+    },
+    "note": "These development values must never be presented as confirmatory."
+  },
+  "protocol_hash": "84249302a8a1b89e4d4a7ca1c835401f2386cbc05a0af901fe8f6cc74dd3efb7"
+}

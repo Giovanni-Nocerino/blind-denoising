@@ -1,0 +1,4 @@
+{
+  "marg_var": "log(marg_var)",
+  "marg_kurt": "asinh(marg_kurt)"
+}

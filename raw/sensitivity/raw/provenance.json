@@ -1,0 +1,29 @@
+{
+  "variant": "raw",
+  "transform": "none",
+  "coordinate_order": [
+    "marg_var",
+    "marg_skew",
+    "marg_kurt",
+    "sig_slope",
+    "spat_rlag01",
+    "freq_band0",
+    "freq_band1",
+    "freq_band2",
+    "freq_band3",
+    "peak_prom",
+    "line_frac",
+    "ang_conc",
+    "anisotropy"
+  ],
+  "descriptor_source_sha256": "8aa21033030ca58405eef6f5484542c2dcbcdbfaad384492fad42ebe6d0fac2f",
+  "sec2_source_sha256": "efa836b86fff88a4875b82d4bacef9d0398a61df8c30cd7439057206ba7e71c5",
+  "images_dir": "data/imagenette2-320/val",
+  "images_used": 40,
+  "git_commit": "1b619a04cc5750da39070ff21469d5ba4328e681",
+  "n_images": 40,
+  "n_seeds": 5,
+  "n_sweep": 13,
+  "size": 256,
+  "seed": 20260906
+}

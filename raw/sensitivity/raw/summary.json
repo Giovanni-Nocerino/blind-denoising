@@ -1,0 +1,22 @@
+{
+ "effective_rank": 7.466086997721474,
+ "max_abs_corr": 0.8485057904655855,
+ "most_correlated_pair": [
+  "peak_prom",
+  "line_frac"
+ ],
+ "n_visible_params": 12,
+ "n_params": 17,
+ "weakest_param": "banding.orient",
+ "weakest_param_sd": 0.2670811051456284,
+ "config": {
+  "images_dir": "data/imagenette2-320/val",
+  "out": "results/sensitivity/out_raw",
+  "n_images": 40,
+  "n_seeds": 5,
+  "n_sweep": 13,
+  "size": 256,
+  "seed": 20260906
+ },
+ "runtime_s": 601.9
+}

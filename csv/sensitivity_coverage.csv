@@ -1,0 +1,6 @@
+variant,parameters_above_3sd,n_parameters,cells_above_1sd,n_cells,weakest_parameter,weakest_value
+"300 photographs, raw",11,17,107,221,banding.orient,0.1330830975823209
+"300 photographs, deploy",11,17,108,221,banding.orient,0.1330830975823209
+"40 photographs, deploy",12,17,114,221,banding.orient,0.2670811051456284
+"40 photographs, raw",12,17,113,221,banding.orient,0.2670811051456284
+"historical (train split, 40)",13,17,113,221,banding.orient,0.2053869799396348

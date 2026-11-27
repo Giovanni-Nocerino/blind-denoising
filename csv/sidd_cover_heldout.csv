@@ -1,0 +1,73 @@
+protocol,pool,metric,library,value,lo,hi,n_patches,n_instances
+camera out,Classical,gain vs synthetic fixed,synthetic,-2.631021819657586,-3.102694648248389,-2.170678804961588,320,160
+camera out,Classical,gain vs synthetic fixed,synthetic + SIDD Small,0.029431613002900692,-0.1764402537361997,0.23752978877892517,320,160
+camera out,Classical,gain vs synthetic fixed,SIDD Small only,0.12628484178196758,-0.094447713220286,0.35732263618427706,320,160
+camera out,Classical,gain vs fixed on the real references,synthetic,-2.631021819657586,-3.102694648248389,-2.170678804961588,320,160
+camera out,Classical,gain vs fixed on the real references,synthetic + SIDD Small,0.029431613002900692,-0.1764402537361997,0.23752978877892517,320,160
+camera out,Classical,gain vs fixed on the real references,SIDD Small only,0.12628484178196758,-0.094447713220286,0.35732263618427706,320,160
+camera out,Classical,regret vs oracle,synthetic,3.397631145921487,3.0023533869715466,3.810766453186395,320,160
+camera out,Classical,regret vs oracle,synthetic + SIDD Small,0.737177713261001,0.5779818663206792,0.9126773278655463,320,160
+camera out,Classical,regret vs oracle,SIDD Small only,0.6403244844819342,0.51365098691725,0.7719687548525407,320,160
+camera out,Specialists,gain vs synthetic fixed,synthetic,-0.6218633093675427,-1.0521466970709665,-0.21675474231512873,320,160
+camera out,Specialists,gain vs synthetic fixed,synthetic + SIDD Small,0.9571169115947529,0.6353019764202736,1.2703436784256346,320,160
+camera out,Specialists,gain vs synthetic fixed,SIDD Small only,1.0883516320302573,0.7696321204018197,1.3976510751796498,320,160
+camera out,Specialists,gain vs fixed on the real references,synthetic,-1.0640236558665177,-1.5153778108853266,-0.631605144889116,320,160
+camera out,Specialists,gain vs fixed on the real references,synthetic + SIDD Small,0.5149565650957777,0.17282741009883418,0.8473127253267954,320,160
+camera out,Specialists,gain vs fixed on the real references,SIDD Small only,0.6461912855312815,0.3271191884153419,0.9669471565174667,320,160
+camera out,Specialists,regret vs oracle,synthetic,3.25049695022211,2.857304178273256,3.6608384485507734,320,160
+camera out,Specialists,regret vs oracle,synthetic + SIDD Small,1.671516729259812,1.4246996603075637,1.9317057050304927,320,160
+camera out,Specialists,regret vs oracle,SIDD Small only,1.540282008824308,1.3239330482257303,1.7656220834185266,320,160
+camera out,General-purpose,gain vs synthetic fixed,synthetic,-6.227310390847162,-6.976585635137432,-5.473531557761331,320,160
+camera out,General-purpose,gain vs synthetic fixed,synthetic + SIDD Small,4.936704703047792,4.5154359620856495,5.36008727715793,320,160
+camera out,General-purpose,gain vs synthetic fixed,SIDD Small only,5.12713576712706,4.756421564456992,5.514610685162036,320,160
+camera out,General-purpose,gain vs fixed on the real references,synthetic,-11.354446157974222,-12.039602359477863,-10.678310438717823,320,160
+camera out,General-purpose,gain vs fixed on the real references,synthetic + SIDD Small,-0.1904310640792672,-0.47873772692542255,-0.022647742526237115,320,160
+camera out,General-purpose,gain vs fixed on the real references,SIDD Small only,0.0,0.0,0.0,320,160
+camera out,General-purpose,regret vs oracle,synthetic,11.354446157974222,10.678310438717823,12.039602359477863,320,160
+camera out,General-purpose,regret vs oracle,synthetic + SIDD Small,0.1904310640792672,0.022647742526237115,0.4787377269254224,320,160
+camera out,General-purpose,regret vs oracle,SIDD Small only,0.0,0.0,0.0,320,160
+camera out,Hybrid,gain vs synthetic fixed,synthetic,-6.001255831207088,-6.728923001784353,-5.279105465238112,320,160
+camera out,Hybrid,gain vs synthetic fixed,synthetic + SIDD Small,5.312855498033548,4.938589121886092,5.708531926391134,320,160
+camera out,Hybrid,gain vs synthetic fixed,SIDD Small only,5.463874146019785,5.090323498998506,5.845639876967772,320,160
+camera out,Hybrid,gain vs fixed on the real references,synthetic,-11.465129977226878,-12.135202417538851,-10.812908047915931,320,160
+camera out,Hybrid,gain vs fixed on the real references,synthetic + SIDD Small,-0.1510186479862367,-0.3415388315942387,-0.024570935216946487,320,160
+camera out,Hybrid,gain vs fixed on the real references,SIDD Small only,0.0,0.0,0.0,320,160
+camera out,Hybrid,regret vs oracle,synthetic,11.496281423515068,10.846748547116814,12.16585627906637,320,160
+camera out,Hybrid,regret vs oracle,synthetic + SIDD Small,0.18217009427442715,0.05474573709469028,0.3714257679585868,320,160
+camera out,Hybrid,regret vs oracle,SIDD Small only,0.031151446288190453,0.01951941295881173,0.044703387310767714,320,160
+camera and scene out,Classical,gain vs synthetic fixed,synthetic,-2.631021819657586,-3.102694648248389,-2.170678804961588,320,160
+camera and scene out,Classical,gain vs synthetic fixed,synthetic + SIDD Small,-0.1288528357796726,-0.32328198076840425,0.06706109578099034,320,160
+camera and scene out,Classical,gain vs synthetic fixed,SIDD Small only,0.0876103328162067,-0.1411275819368406,0.322337590932873,320,160
+camera and scene out,Classical,gain vs fixed on the real references,synthetic,-2.631021819657586,-3.102694648248389,-2.170678804961588,320,160
+camera and scene out,Classical,gain vs fixed on the real references,synthetic + SIDD Small,-0.1288528357796726,-0.32328198076840425,0.06706109578099034,320,160
+camera and scene out,Classical,gain vs fixed on the real references,SIDD Small only,0.0876103328162067,-0.1411275819368406,0.322337590932873,320,160
+camera and scene out,Classical,regret vs oracle,synthetic,3.397631145921487,3.0023533869715466,3.810766453186395,320,160
+camera and scene out,Classical,regret vs oracle,synthetic + SIDD Small,0.8954621620435743,0.7057670621107687,1.1007825805476175,320,160
+camera and scene out,Classical,regret vs oracle,SIDD Small only,0.6789989934476951,0.5520566672044598,0.8163839556577702,320,160
+camera and scene out,Specialists,gain vs synthetic fixed,synthetic,-0.6218633093675427,-1.0521466970709665,-0.21675474231512873,320,160
+camera and scene out,Specialists,gain vs synthetic fixed,synthetic + SIDD Small,0.6561840777152534,0.3121996286936044,0.9858111668899073,320,160
+camera and scene out,Specialists,gain vs synthetic fixed,SIDD Small only,0.9663905816261407,0.6435203774627266,1.2754627260291107,320,160
+camera and scene out,Specialists,gain vs fixed on the real references,synthetic,-1.0640236558665177,-1.5153778108853266,-0.631605144889116,320,160
+camera and scene out,Specialists,gain vs fixed on the real references,synthetic + SIDD Small,0.21402373121627813,-0.16778410976325062,0.5897552056515976,320,160
+camera and scene out,Specialists,gain vs fixed on the real references,SIDD Small only,0.5242302351271656,0.19390002551256458,0.8646142278625605,320,160
+camera and scene out,Specialists,regret vs oracle,synthetic,3.25049695022211,2.857304178273256,3.6608384485507734,320,160
+camera and scene out,Specialists,regret vs oracle,synthetic + SIDD Small,1.9724495631393109,1.6939709375930145,2.2632579023329398,320,160
+camera and scene out,Specialists,regret vs oracle,SIDD Small only,1.6622430592284245,1.434010700694055,1.9015016589980414,320,160
+camera and scene out,General-purpose,gain vs synthetic fixed,synthetic,-6.227310390847162,-6.976585635137432,-5.473531557761331,320,160
+camera and scene out,General-purpose,gain vs synthetic fixed,synthetic + SIDD Small,4.454178293223386,4.003254332289861,4.896340020923103,320,160
+camera and scene out,General-purpose,gain vs synthetic fixed,SIDD Small only,5.12713576712706,4.756421564456992,5.514610685162036,320,160
+camera and scene out,General-purpose,gain vs fixed on the real references,synthetic,-11.354446157974222,-12.039602359477863,-10.678310438717823,320,160
+camera and scene out,General-purpose,gain vs fixed on the real references,synthetic + SIDD Small,-0.6729574739036741,-1.0735046857287585,-0.3395709734839061,320,160
+camera and scene out,General-purpose,gain vs fixed on the real references,SIDD Small only,0.0,0.0,0.0,320,160
+camera and scene out,General-purpose,regret vs oracle,synthetic,11.354446157974222,10.678310438717823,12.039602359477863,320,160
+camera and scene out,General-purpose,regret vs oracle,synthetic + SIDD Small,0.6729574739036741,0.3395709734839059,1.0735046857287582,320,160
+camera and scene out,General-purpose,regret vs oracle,SIDD Small only,0.0,0.0,0.0,320,160
+camera and scene out,Hybrid,gain vs synthetic fixed,synthetic,-6.001255831207088,-6.728923001784353,-5.279105465238112,320,160
+camera and scene out,Hybrid,gain vs synthetic fixed,synthetic + SIDD Small,4.813980692013554,4.386625064857992,5.246851772676994,320,160
+camera and scene out,Hybrid,gain vs synthetic fixed,SIDD Small only,5.463874146019785,5.090323498998506,5.845639876967772,320,160
+camera and scene out,Hybrid,gain vs fixed on the real references,synthetic,-11.465129977226878,-12.135202417538851,-10.812908047915931,320,160
+camera and scene out,Hybrid,gain vs fixed on the real references,synthetic + SIDD Small,-0.6498934540062297,-1.0053279095996137,-0.33911266246243277,320,160
+camera and scene out,Hybrid,gain vs fixed on the real references,SIDD Small only,0.0,0.0,0.0,320,160
+camera and scene out,Hybrid,regret vs oracle,synthetic,11.496281423515068,10.846748547116814,12.16585627906637,320,160
+camera and scene out,Hybrid,regret vs oracle,synthetic + SIDD Small,0.6810449002944198,0.3648492183934622,1.041605642040384,320,160
+camera and scene out,Hybrid,regret vs oracle,SIDD Small only,0.031151446288190453,0.01951941295881173,0.044703387310767714,320,160
