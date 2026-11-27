@@ -2,8 +2,8 @@
 
 Code and frozen analysis artifacts for the collaborative research project *Blind Denoiser Selection
 without Noise Identification*. The analysis scripts recompute the included results from stored
-tensors on a CPU; the image demo also runs a classical denoiser. This repository is being prepared
-alongside a revised preprint. The later JPEG/FBCNN experiment and ablation scripts are supplied
+tensors on a CPU; the image demo also runs a classical denoiser. This repository accompanies a
+preprint in preparation. The JPEG/FBCNN experiment and ablation scripts are supplied
 under `experiments/jpeg_specialist/` and `tools/paper_appendices/`; their frozen outputs permit
 CPU analysis without redistributing the third-party model. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the exact scope and
 [PAPER_CODE_MAP.md](PAPER_CODE_MAP.md) to find the included analyses.
@@ -11,7 +11,7 @@ CPU analysis without redistributing the third-party model. See [RELEASE_NOTES.md
 The manuscript authors, in order, are Giovanni Nocerino, Matteo Colantoni,
 Rubén Sanchez-Garcia, and Luciano Dyballa. The source bundle was maintained in
 Giovanni Nocerino's repository and is copied here with his permission. This release
-includes later analysis and a deployment demo. Individual contributions should not be
+includes the manuscript analyses and a deployment demo. Individual contributions should not be
 inferred from the manuscript author order.
 
 Paper: public preprint link to be added when available.
@@ -57,7 +57,7 @@ available. Rather than classify the corruption or run every candidate and score 
 method describes the noisy image by thirteen statistics, retrieves a nearby labeled calibration
 image, and applies that image's preferred denoiser. The calibration labels come from denoising
 known reference images; deployment uses one denoiser call. On the held-out synthetic conditions in
-the current draft, routing recovers 43–66% of the available oracle improvement in the three pools
+the manuscript, routing recovers 43–66% of the available oracle improvement in the three pools
 with a gap above 2 dB. These results are group findings; the code history does not identify each
 person's contribution to every experiment.
 

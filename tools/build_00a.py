@@ -89,7 +89,7 @@ md(r"""
 **Substitution loss.** For every ordered pair of conditions, the dB lost by serving the first with
 the second's preferred denoiser. If descriptor distance is informative, near pairs cost little.
 Reported twice: over all 1560 pairs, and excluding the pairs that share a candidate and whose cost
-is zero by construction — the second is the number a careful reviewer will want.
+is zero by construction — the second makes the comparison more informative.
 """)
 
 co(r"""

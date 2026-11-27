@@ -185,7 +185,7 @@ def check_parameter_space():
 def level_values(seed: int = LEVEL_SEED):
     """Six stratified draws per family: equal strata over the range, one uniform value in each.
 
-    Continuous values - not round numbers a reviewer can call cherry-picked - but ordered and evenly
+    Continuous values rather than round numbers, ordered and evenly
     spread, which is what the interpolation and extrapolation splits require.
     """
     check_parameter_space()

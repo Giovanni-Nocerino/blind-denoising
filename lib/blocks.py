@@ -7,7 +7,7 @@ per_family()      the same by degradation family, beside the headroom each famil
 concentration()   how much of each pool's gain sits on the three impulse and banding
                   conditions, and what is left on the other 23.
 per_condition()   one row per held-out condition. Not a paper table; the material for the figures
-                  and the answer to a reviewer who asks about a specific corruption.
+                  and a way to inspect any specific corruption.
 arms()            the router against every reference-free proxy and MC-SURE, at 1 call against K.
 sure_rho()        where SURE is right and where it is anti-correlated, per condition.
 
@@ -219,7 +219,7 @@ def sure_rho(D, tb, nr):
 def nr_on_noisy(D, nr):
     """What the reference-free metrics say about the corrupted image itself, per condition.
 
-    Reported because a reviewer will ask whether these metrics see noise at all: they do, and that
+    This checks whether these metrics see noise at all: they do, and that
     is why running them on every candidate output is a fair comparison rather than a straw man.
     """
     if nr is None or not nr.get("noisy"):

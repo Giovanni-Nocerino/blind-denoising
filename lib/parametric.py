@@ -20,7 +20,7 @@ excluded, while halving three things at once:
 Both are computed here. `use_halves=True` reproduces the frozen tables exactly and is reported as a
 declared robustness line; `use_halves=False` is the unified protocol and is primary.
 
-RESAMPLING, revised 22 Sept 2026. Both studies now resample CONTENT DOMAINS AND PHOTOGRAPH
+RESAMPLING. Both studies resample CONTENT DOMAINS AND PHOTOGRAPH
 IDENTITIES JOINTLY, `stats.N_BOOT` replicates, so the paper carries one resampling scheme and needs
 no footnote. The frozen module's own bootstrap (`b2v3_analysis.bootstrap`) resamples domains only;
 it is kept reachable as `scheme="domains"` so the published frozen line still reproduces, and it is
@@ -36,7 +36,7 @@ The suite has the same ten domains and the same thirty photographs per domain as
 so there was never a structural reason for the two to differ; the difference was inherited from the
 order in which the modules were frozen.
 
-LEVEL ORDERING, revised 22 Sept 2026. The six levels of a family are numbered by the value of the
+LEVEL ORDERING. The six levels of a family are numbered by the value of the
 varied parameter. For eight families that runs with severity; for POISSON and ANNULAR it runs
 against it. A lower Poisson peak count is noisier, so its level 1 is the most severe; annular noise
 gains energy as its centre frequency rises but becomes easier to remove, so its level 6 is the

@@ -11,8 +11,8 @@ md(r"""
 # 00d — the decision-class number, taken apart
 
 The paper's most quotable sentence is that the descriptor identifies the exact corruption in six
-images out of ten and the preferred denoiser in more than eight. It is also the sentence a reviewer
-will press hardest, so this notebook does not compute one number: it computes four nested ones and
+images out of ten and the preferred denoiser in more than eight. The distinction matters, so this
+notebook does not compute one number: it computes four nested ones and
 prints them together, because only the first two are what the sentence says.
 
     A  exact condition        the retrieved reference carries the query's own condition
