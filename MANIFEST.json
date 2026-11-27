@@ -100,6 +100,66 @@
    "mtime": "2026-11-11 17:54:20",
    "sha256": "71e597857f92719624b02424ead5d689825f17607b30dd30198b6fb6f9797839"
   },
+  "experiments/jpeg_specialist/README.md": {
+   "bytes": 1344,
+   "mtime": "2026-11-27 21:17:22",
+   "sha256": "bcc5198faa8e0eafc20f261b4d356d2ecaa8554a59dfb27a9b436ecb03b4cf8d"
+  },
+  "experiments/jpeg_specialist/SHA256SUMS": {
+   "bytes": 756,
+   "mtime": "2026-11-27 21:17:12",
+   "sha256": "651a1fc17f8f8ba39ebfe4f95e8b1f93739f64236db905ff189c2f896fa974f3"
+  },
+  "experiments/jpeg_specialist/results/controls_strong.csv": {
+   "bytes": 4440,
+   "mtime": "2026-11-27 21:14:36",
+   "sha256": "9cfb33ada5dba266f69b00e69e9211b59a38660c9b1f41a53602b3a25528b4ef"
+  },
+  "experiments/jpeg_specialist/results/m_jpeg_fbcnn_scores.npz": {
+   "bytes": 102024,
+   "mtime": "2026-11-27 16:45:32",
+   "sha256": "04dee10d4af594eae961faa4b649788a5c3616306d84588ddd6c99d17dd70605"
+  },
+  "experiments/jpeg_specialist/results/routing_by_quality_strong.csv": {
+   "bytes": 5856,
+   "mtime": "2026-11-27 21:14:36",
+   "sha256": "8c15fda3afe1c46a593b84c612157d4a72470ba098298affac2d477a7cc8d402"
+  },
+  "experiments/jpeg_specialist/results/routing_strong.csv": {
+   "bytes": 4603,
+   "mtime": "2026-11-27 21:14:36",
+   "sha256": "b14f0aba4132aa2acc96f2b4edf41c81f57a399780b8001a9e52261bb0ecd010"
+  },
+  "experiments/jpeg_specialist/score_route.py": {
+   "bytes": 20083,
+   "mtime": "2026-11-27 21:13:19",
+   "sha256": "839dcbeaaf6909164985b36aaf15ddd623673d8a384a10f328099a4c39a47fb8"
+  },
+  "experiments/jpeg_specialist/strong/fbcnn_scores.npz": {
+   "bytes": 97609,
+   "mtime": "2026-11-27 16:45:32",
+   "sha256": "7742a289c33ca0dc96faf0e7b1bf72b58662b09561b779de3826e3cc83abd4ef"
+  },
+  "experiments/jpeg_specialist/strong/jc_classical.npz": {
+   "bytes": 196164,
+   "mtime": "2026-11-27 16:45:32",
+   "sha256": "c52226af946f753575ac65168c61568cafaf5c7ab3e8233c8021333e90580495"
+  },
+  "experiments/jpeg_specialist/strong/jc_general_gpu.npz": {
+   "bytes": 81725,
+   "mtime": "2026-11-27 16:45:32",
+   "sha256": "9345712757261a1b3382b7532513508c24a84cf3be5c1e00e9a28ec516fd3a78"
+  },
+  "experiments/jpeg_specialist/strong/jc_specialists_v2.npz": {
+   "bytes": 95093,
+   "mtime": "2026-11-27 16:45:32",
+   "sha256": "97a9afbcdf4885c7e74cde467d22fbbfdecb67d4d9dbf6b136c1cb44c62b7555"
+  },
+  "experiments/jpeg_specialist/strong_jpeg.py": {
+   "bytes": 5273,
+   "mtime": "2026-11-27 21:13:19",
+   "sha256": "a5b20851fb2ed8d3cdf1b6bab6a7efd97065c3e317e760fb10cb86f372d5a7a0"
+  },
   "experiments/learned_router/parts/classical_11_0.npz": {
    "bytes": 78030,
    "mtime": "2026-11-11 17:54:20",
@@ -5430,6 +5490,46 @@
    "mtime": "2026-11-11 17:54:20",
    "sha256": "bd02cb07cb179d60fde0f1361f2dc593da743c5d3b3ce1f0389faac6fe11eeaf"
   },
+  "tools/paper_appendices/ablation_merged.py": {
+   "bytes": 2313,
+   "mtime": "2026-11-27 21:13:19",
+   "sha256": "748bf8f2079a6e9bd3e859f062e45bfcfa387ce7c6535a6a29d596491e0ab610"
+  },
+  "tools/paper_appendices/ablation_union.py": {
+   "bytes": 2719,
+   "mtime": "2026-11-27 21:13:19",
+   "sha256": "10177a7933bab448e09a804d4c2998295305817a66ee13fb3138991d23e92cdc"
+  },
+  "tools/paper_appendices/figures/pca_new_conditions.pdf": {
+   "bytes": 242969,
+   "mtime": "2026-11-27 21:15:32",
+   "sha256": "3961eef53e3417c3eb236a8b90b87354900b3fee8c99a33b765e247704b3a6ca"
+  },
+  "tools/paper_appendices/figures/pca_new_conditions.png": {
+   "bytes": 563216,
+   "mtime": "2026-11-27 21:15:32",
+   "sha256": "406a2efcb5258ed8c09e7961e4345d486aabc6a9c996b152a98d188795d99fb1"
+  },
+  "tools/paper_appendices/figures/router_comparison.png": {
+   "bytes": 86665,
+   "mtime": "2026-11-27 21:18:38",
+   "sha256": "587e462a2e1532052ee94aa8e8bebf865db7fcaa6c50c3609b6b2ceb86f14087"
+  },
+  "tools/paper_appendices/learned_router_table.py": {
+   "bytes": 2875,
+   "mtime": "2026-11-27 21:13:19",
+   "sha256": "af2b7b15c47e7b530fd06cfc59617b775f229b919f3fa0a776517e14f01374d9"
+  },
+  "tools/paper_appendices/pca_new_conditions.py": {
+   "bytes": 9241,
+   "mtime": "2026-11-27 21:15:17",
+   "sha256": "be7ba1fc8f5ff832477a4257ed384bbcb33c80cd1fa05cdb81c6427c8917ddb9"
+  },
+  "tools/paper_appendices/router_comparison_plot.py": {
+   "bytes": 4214,
+   "mtime": "2026-11-27 21:13:19",
+   "sha256": "8630af33cac346663efc6d734e613f73387627db26bf525cb5239c139031a246"
+  },
   "tools/parametric_direction_asymmetry.py": {
    "bytes": 3054,
    "mtime": "2026-11-11 17:54:20",
@@ -5486,7 +5586,7 @@
    "sha256": "9226e00ec0088dee879a1bdcb8823c891d0fd6d1d52738c22f7efa3fa7540fb0"
   }
  },
- "n_files": 1097,
- "total_bytes": 80143090,
- "written": "2026-11-27 13:55:42"
+ "n_files": 1117,
+ "total_bytes": 81672272,
+ "written": "2026-11-27 21:18:44"
 }

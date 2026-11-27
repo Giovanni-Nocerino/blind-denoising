@@ -18,16 +18,20 @@ Nocerino, shared with his permission. It starts from the tracked tree at source 
 ## Current manuscript coverage
 
 The current manuscript contains newer JPEG results using FBCNN as an
-additional candidate and reports a gap within 0.25 dB of the per-image oracle. The copied source
-tree has neither FBCNN code nor its corresponding frozen outputs. Its older JPEG analyses are a
-different experiment; they must not be presented as reproducing the FBCNN result. Figure 10’s
-JPEG panel and some accompanying plots are also newer than the tracked source snapshot. The
-manuscript PDF is not included; a public preprint link will be added on release.
+additional candidate. Giovanni supplied the subsequent quality 20/10/5 JPEG code and frozen
+outputs separately; they are under `experiments/jpeg_specialist/`, together with the saved
+Table 25 CSVs. The `strong_jpeg.py analyze` command regenerates those CSVs from frozen tensors
+without a checkpoint. Its earlier JPEG analyses use a different quality set and must not be
+substituted for this experiment. The PCA script for the new-corruption panel is under
+`tools/paper_appendices/`. The FBCNN implementation and checkpoint must be obtained from the
+official third-party release, as documented in the README. The manuscript PDF is not included;
+a public preprint link will be added on release.
 
 `notebooks/09_new_conditions_checks.ipynb` incorporates the corrected 13 November analysis of
 SIDD validation blocks and the available new corruption conditions. Unlike the figure notebooks,
 this check notebook was written directly without a `tools/build_*.py` generator. It does not
-produce the later JPEG/FBCNN results or the complete Figure 10.
+produce the later JPEG/FBCNN results or the complete Figure 10 by itself; use the supplementary
+scripts and tensors noted above for the JPEG cohort.
 
 The source bundle’s demo photograph had no recorded provenance, so this copy uses only the
 generated synthetic demo panel.
@@ -36,6 +40,7 @@ The build instructions in the README apply to results for which frozen inputs ar
 photograph datasets or third-party model weights are included. Please consult the public preprint
 once released for the final result set and citation.
 
-The current manuscript's descriptor ablation also extends beyond the included four-pool ablation:
-it combines the lag-one correlation and radial-band groups and reports an all-36-candidate column.
-Those five-group tables are not reproduced by `tools/ablation_d13.py` or its CSVs in this copy.
+The current manuscript's descriptor ablation extends the original four-pool analysis: it
+combines the lag-one correlation and radial-band groups and reports an all-36-candidate column.
+The supplementary `tools/paper_appendices/ablation_merged.py` and `ablation_union.py` reproduce
+those additional rows. They are later analyses and print their results to standard output.

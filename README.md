@@ -3,16 +3,52 @@
 Code and frozen analysis artifacts for the collaborative research project *Blind Denoiser Selection
 without Noise Identification*. The analysis scripts recompute the included results from stored
 tensors on a CPU; the image demo also runs a classical denoiser. This repository is being prepared
-alongside a revised preprint. A few experiments described in the current manuscript, notably the
-FBCNN extension for JPEG compression, are not present in the source bundle copied here and cannot
-yet be reproduced from it. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the exact scope and
+alongside a revised preprint. The later JPEG/FBCNN experiment and ablation scripts are supplied
+under `experiments/jpeg_specialist/` and `tools/paper_appendices/`; their frozen outputs permit
+CPU analysis without redistributing the third-party model. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the exact scope and
 [PAPER_CODE_MAP.md](PAPER_CODE_MAP.md) to find the included analyses.
 
-This is collaborative research. The source bundle was maintained in Giovanni Nocerino's
-repository; Matteo Colantoni contributed to the research and code. Giovanni gave permission to
-make this copy. This release includes later analysis and a deployment demo.
+The manuscript authors, in order, are Giovanni Nocerino, Matteo Colantoni,
+Rubén Sanchez-Garcia, and Luciano Dyballa. The source bundle was maintained in
+Giovanni Nocerino's repository and is copied here with his permission. This release
+includes later analysis and a deployment demo. Individual contributions should not be
+inferred from the manuscript author order.
 
 Paper: public preprint link to be added when available.
+
+## JPEG/FBCNN experiment
+
+The quality 20/10/5 JPEG tensors and FBCNN scores are under
+`experiments/jpeg_specialist/strong/`; the saved Table 25 analyses are under
+`experiments/jpeg_specialist/results/`. Recompute the CSVs from frozen inputs on a CPU:
+
+```bash
+python experiments/jpeg_specialist/strong_jpeg.py analyze
+```
+
+To **rescore images**, obtain ImageNette, the project's specialist checkpoints, and the
+third-party FBCNN colour model. The model and its weights are not redistributed here.
+Download them from the [official FBCNN repository](https://github.com/jiaxi-jiang/FBCNN)
+and its [v1.0 release](https://github.com/jiaxi-jiang/FBCNN/releases/tag/v1.0):
+
+```bash
+git clone https://github.com/jiaxi-jiang/FBCNN.git ../FBCNN
+mkdir -p ../FBCNN/model_zoo
+curl -fL https://github.com/jiaxi-jiang/FBCNN/releases/download/v1.0/fbcnn_color.pth \
+  -o ../FBCNN/model_zoo/fbcnn_color.pth
+shasum -a 256 ../FBCNN/model_zoo/fbcnn_color.pth
+# Expected: 8b0e4ef23d59cf7ac934a342cb31a17619e4fa4a0b3374a9d78c5174312387e8
+export FBCNN_REPO="$(cd .. && pwd)/FBCNN"
+export IMAGENETTE_ROOT=/path/to/imagenette
+export SPECIALISTS=/path/to/specialist/weights
+python experiments/jpeg_specialist/strong_jpeg.py score --device cuda
+```
+
+`score_route.load_fbcnn` refuses a checkpoint with a different SHA-256 digest. The
+experiment uses the released model without fine-tuning, blind to JPEG quality.
+FBCNN is credited to Jiang, Zhang and Timofte (ICCV 2021); its official code is
+Apache-2.0 licensed. Rescoring also requires the image and specialist inputs
+described above; `analyze` requires none of them.
 
 ## Idea and results
 

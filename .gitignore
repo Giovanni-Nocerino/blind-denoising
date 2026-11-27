@@ -15,3 +15,5 @@ __pycache__/
 
 # Third-party checkpoints (not redistributed)
 *.ckpt
+*.pth
+*.pt
