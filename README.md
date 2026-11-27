@@ -1,7 +1,7 @@
-# Blind Denoiser Selection without Noise Identification — code and analysis
+# Blind Denoiser Selection Without Noise Identification — code and analysis
 
 Code and frozen analysis artifacts for the collaborative research project *Blind Denoiser Selection
-without Noise Identification*. The analysis scripts recompute the included results from stored
+Without Noise Identification*. The analysis scripts recompute the included results from stored
 tensors on a CPU; the image demo also runs a classical denoiser. This repository accompanies a
 preprint in preparation. The JPEG/FBCNN experiment and ablation scripts are supplied
 under `experiments/jpeg_specialist/` and `tools/paper_appendices/`; their frozen outputs permit
