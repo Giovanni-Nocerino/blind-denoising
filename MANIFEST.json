@@ -786,9 +786,9 @@
    "sha256": "297bb0a9f2010295b2beabec61f8945aa6b7c8456068ba4e279849bfc5208bfb"
   },
   "lib/blocks.py": {
-   "bytes": 10891,
-   "mtime": "2026-11-11 17:54:20",
-   "sha256": "f71651c1e3f7b6ab5da1d7a6108427ead801ca77aef296edbeceed4c5f506f4e"
+   "bytes": 10845,
+   "mtime": "2026-11-27 21:32:53",
+   "sha256": "89df6c7d4b3e77ea53587496577e1937921d01c6483783c167440128f1f601de"
   },
   "lib/d13_final.py": {
    "bytes": 12418,
@@ -796,9 +796,9 @@
    "sha256": "613feab083bce3611b040ce21a15bebdec7ca088cb29e92265525a7c211125fe"
   },
   "lib/decision.py": {
-   "bytes": 10242,
-   "mtime": "2026-11-11 17:54:20",
-   "sha256": "86414a879a9fe9c100ae62dd0a4d155f342df079f960fe4c4fad0eb0da00dec1"
+   "bytes": 10244,
+   "mtime": "2026-11-27 21:32:53",
+   "sha256": "0ebf77369da23e8758de33cc7d9f1eb39cd2c28a48b5707c0aff8eee783afe62"
   },
   "lib/geometry.py": {
    "bytes": 9423,
@@ -816,9 +816,9 @@
    "sha256": "cc531f4781b5e428bc6d5f4f635c2d10ddb22121eb86fc4f4fdcf25a5c823853"
   },
   "lib/parametric.py": {
-   "bytes": 24117,
-   "mtime": "2026-11-11 17:54:20",
-   "sha256": "588eced1873e190f415c3094cbe898a7127749d3ed0d22206b01d3d9bfffeb5d"
+   "bytes": 24069,
+   "mtime": "2026-11-27 21:32:54",
+   "sha256": "f025311147d210a84aa1d70f0df975bdb708090fd4a0e58c30549db6282d727b"
   },
   "lib/scaling.py": {
    "bytes": 4435,
@@ -5256,9 +5256,9 @@
    "sha256": "9201f35e4e9938203e5d1d4308a47a07c067a4c55dedf48d70c5a3622dd33cab"
   },
   "src/noisefp/b2v3_design.py": {
-   "bytes": 34014,
-   "mtime": "2026-11-11 17:54:20",
-   "sha256": "c985f0e99a1c91393801260faab9b88d66190e97b350bc424748a03d7486162f"
+   "bytes": 33981,
+   "mtime": "2026-11-27 21:32:54",
+   "sha256": "0e60481f32c2d7f042bb7efee98d1e11295b20dfb7b4e92e2c7736f40f97f7c3"
   },
   "src/noisefp/b2v3_generate.py": {
    "bytes": 12395,
@@ -5317,8 +5317,8 @@
   },
   "src/noisefp/z17.py": {
    "bytes": 3831,
-   "mtime": "2026-11-11 17:54:20",
-   "sha256": "554eef689e904e9a16d2c34e7d92b7b38e811118b55b7686eb5f9d897e111bd6"
+   "mtime": "2026-11-27 21:32:55",
+   "sha256": "291fd06232aa18ce3be84f668b19aa7eccce046791759c251a41b98b98bd64e9"
   },
   "src/paths.py": {
    "bytes": 2347,
@@ -5346,9 +5346,9 @@
    "sha256": "355364bd7b3c8369d4c05ff5a505f8f376d5735cc070fa424b67db47694a9791"
   },
   "tools/build_00a.py": {
-   "bytes": 17196,
-   "mtime": "2026-11-11 17:54:20",
-   "sha256": "d05ef40506605785303c5eed01536fb5e0187c944d0c820276b9a21ddfc04e85"
+   "bytes": 17191,
+   "mtime": "2026-11-27 21:32:56",
+   "sha256": "df14f9aa8b016dd8afac21f3cde35ab67bc2009a83d799c41273b347a94fd37e"
   },
   "tools/build_00b.py": {
    "bytes": 16604,
@@ -5361,9 +5361,9 @@
    "sha256": "a018c674fe1f7b9a1d402dfafef2bde87d0945844630863e29a08d8128ba2940"
   },
   "tools/build_00d.py": {
-   "bytes": 11514,
-   "mtime": "2026-11-11 17:54:20",
-   "sha256": "2371e157b37fa1bb3c0c395a929c667119136713afec72f3fc1994961c4381da"
+   "bytes": 11484,
+   "mtime": "2026-11-27 21:32:55",
+   "sha256": "1b75259418094294ea9a01fa93e0f9ec12c70a8ab568c056b0ceff4f3bc8418a"
   },
   "tools/build_deploy_table.py": {
    "bytes": 5562,
@@ -5587,6 +5587,6 @@
   }
  },
  "n_files": 1117,
- "total_bytes": 81672272,
- "written": "2026-11-27 21:18:44"
+ "total_bytes": 81672112,
+ "written": "2026-11-27 21:47:22"
 }

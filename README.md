@@ -50,6 +50,10 @@ FBCNN is credited to Jiang, Zhang and Timofte (ICCV 2021); its official code is
 Apache-2.0 licensed. Rescoring also requires the image and specialist inputs
 described above; `analyze` requires none of them.
 
+The standalone `score_route.py` subcommands require intermediate specialist files that
+are not distributed in this copy. Use the documented `strong_jpeg.py analyze` command
+to reproduce the included JPEG tables from frozen inputs.
+
 ## Idea and results
 
 The question is which denoiser to apply when the corruption is unknown and a clean image is not
