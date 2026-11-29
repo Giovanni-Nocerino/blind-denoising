@@ -66,9 +66,9 @@ Reads `csv/decision_geometry.csv` and `csv/geometry_substitution*.csv`.
 """), ("code", HEAD), ("code", r"""
 G = csv("decision_geometry")
 pools = [p for p in POOLS if p in set(G.pool)]
-#: display names. The paper writes "Specialist" singular and calls the descriptor D13; the CSVs
+#: display names. The paper writes "Specialist" singular, "Pretrained" for sota_8, and calls the descriptor D13; the CSVs
 #: still carry the internal keys, so the rename lives here and never in a selection.
-PANEL = dict(LABEL, specialists_14="Specialist")
+PANEL = dict(LABEL, specialists_14="Specialist", sota_8="Pretrained")
 PR = csv("geometry_substitution_pairs")
 SU = csv("geometry_substitution").set_index("pool")
 
@@ -144,7 +144,7 @@ K = csv("sidd_cost")
 K = K[(K.metric == "gain vs synthetic fixed") & (K.arm == "Z13")]
 #: match on the pool KEY, never on the display string: the axis label is renamed freely below and
 #: a rename must not silently empty a selection.
-PANEL = dict(LABEL, specialists_14="Specialist")
+PANEL = dict(LABEL, specialists_14="Specialist", sota_8="Pretrained")
 PL = [p for p in POOLS if LABEL[p] in set(K.pool_label)]
 if len(PL) != len(POOLS):
     print("WARNING csv/sidd_cost.csv is missing "

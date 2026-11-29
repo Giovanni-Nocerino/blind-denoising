@@ -14,7 +14,7 @@ argues something. Setting it to True restores the two-panel layout, and E3 then 
 titles and into the right panel - the number is never lost either way.
 
 The pool names in the stored tables are the ones the assembly module froze (Operators, Pretrained);
-the paper writes Classical and General-purpose, so `PAPER` renames them at display time and no
+the paper writes Classical and Pretrained, so `PAPER` renames them at display time and no
 stored value is touched.
 
 Reads `csv/parametric_splits.csv`.
@@ -22,7 +22,7 @@ Reads `csv/parametric_splits.csv`.
 P = csv("parametric_splits")
 WITH_E3 = False                      # True restores the right-hand E3 panel
 TB = ["Operators", "Pretrained", "Hybrid"]
-PAPER = {"Operators": "Classical", "Pretrained": "General-purpose", "Hybrid": "Hybrid"}
+PAPER = {"Operators": "Classical", "Pretrained": "Pretrained", "Hybrid": "Hybrid"}
 TBC = {"Operators": "classical_11", "Pretrained": "sota_8", "Hybrid": "mixed_best_18"}
 ROWS = [("S1", "S1  interpolation"), ("S2", "S2  extrapolation up"),
         ("S3", "S3  extrapolation down")]

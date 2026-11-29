@@ -10,9 +10,9 @@ against mixture and impulse against everything else. Right: by degradation famil
 headroom that family offers. Reads `csv/decomposition_blocks.csv` and `csv/per_family.csv`.
 """), ("code", HEAD), ("code", r"""
 #: Panel order and display names follow the tables: Classical, Specialist, Hybrid,
-#: General-purpose. Matching on the pool KEY, so the rename cannot empty a selection.
+#: Pretrained. Matching on the pool KEY, so the rename cannot empty a selection.
 ORDER = ["classical_11", "specialists_14", "mixed_best_18", "sota_8"]
-PANEL = dict(LABEL, specialists_14="Specialist")
+PANEL = dict(LABEL, specialists_14="Specialist", sota_8="Pretrained")
 
 #: Shared legend for the figure below.
 handles = [Line2D([], [], color=style.INK, marker="o", linestyle="-", markersize=4,
