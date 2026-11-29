@@ -176,7 +176,7 @@ def panel(path: str, noisy: np.ndarray, routed: np.ndarray, r: dict, clean=None)
 
 # ------------------------------------------------------------------ CLI
 def main(argv=None):
-    p = argparse.ArgumentParser(description="Blind denoiser selection from noise structure.")
+    p = argparse.ArgumentParser(description="Blind denoiser selection without noise identification.")
     p.add_argument("image", help="the noisy image")
     p.add_argument("--pool", default="classical_11",
                    help="classical_11 (default, runnable) | specialists_14 | sota_8 | mixed_best_18")

@@ -1,4 +1,4 @@
-# Which Denoiser? Blind Selection from Noise Structure — code and analysis
+# Blind Denoiser Selection Without Noise Identification — code and analysis
 
 Everything the paper reports is produced by the code in this bundle from tensors that already
 exist. No GPU, no denoiser call, no training: the analysis runs on a laptop CPU in a few minutes.
