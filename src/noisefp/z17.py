@@ -53,8 +53,8 @@ def scale_correct(Z, names, scale="log"):
     return Z
 
 
-#: Block ablation, computed only with --ablation. Kept available for a reviewer who asks "why these
-#: thirteen", never reported by default.
+#: Block ablation, computed only with --ablation. Available for inspecting the choice of
+#: thirteen coordinates; never reported by default.
 ABLATION = {
     "Z13": M + B[:4] + S,
     "Z13 without bands": M + S,

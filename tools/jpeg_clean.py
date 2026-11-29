@@ -5,8 +5,7 @@
     python tools/jpeg_clean.py score ... --check-only                           # the gates only
     python tools/jpeg_clean.py analyze
 
-POST-FREEZE ANALYSIS, declared as such. Written on 8 November 2026 for reviewer q5fo, question 3
-("compression noise (for example JPEG artifacts)"). tools/jpeg_conditions.py compresses images that
+POST-FREEZE ANALYSIS, written on 8 November 2026 to assess JPEG-only inputs. tools/jpeg_conditions.py compresses images that
 already carry a calibration noise; here the clean photograph is compressed and nothing else, so
 the only corruption is the codec's. The frozen benchmark, its 14 calibration conditions, the
 references, the folds and the statistics are not touched; the new cells are held-out queries only.

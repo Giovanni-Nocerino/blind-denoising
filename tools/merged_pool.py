@@ -2,8 +2,8 @@
 
     python tools/merged_pool.py            # from the bundle root or from tools/
 
-POST-FREEZE ANALYSIS, declared as such. Written on 6 November 2026 after the ICLR 2027 reviews, at
-the supervisor's request (merge the classical, specialist and general-purpose pools). Nothing in the
+POST-FREEZE ANALYSIS, written on 6 November 2026 to merge the classical, specialist and
+general-purpose pools. Nothing in the
 frozen protocol changes: same tensors, same leave-one-domain-out folds (loaders.fold), same 1-NN
 rule on D13, same calibration-fixed baseline rule, same cell mean, same paired bootstrap
 (stats.boot, 5000 replicates, seed 20260915). Specialists are the v2 (DIV2K-trained) ones.

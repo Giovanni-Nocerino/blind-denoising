@@ -2,7 +2,7 @@
 
 The sentence is: the descriptor identifies the exact corruption in six images out of ten, and the
 preferred denoiser in more than eight. It is the most quotable thing in the paper, so it is also
-the thing a reviewer will press hardest. This module computes it as four NESTED questions rather
+the claim most in need of careful qualification. This module computes four NESTED questions rather
 than one number, because they are not the same claim and only the first two are what the sentence
 says:
 

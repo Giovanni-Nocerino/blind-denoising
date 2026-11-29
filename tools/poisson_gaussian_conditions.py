@@ -3,8 +3,8 @@
     python tools/poisson_gaussian_conditions.py --generate --imagenette <root> [--workers N]
     python tools/poisson_gaussian_conditions.py --analyze
 
-POST-FREEZE ANALYSIS, declared as such. Written on 6 November 2026 after the ICLR 2027 reviews
-(reviewer eBVG, weakness 2, and reviewer q5fo: noise outside the designed space), with the same
+POST-FREEZE ANALYSIS, written on 6 November 2026 to assess noise outside the designed
+space, with the same
 design as tools/jpeg_conditions.py, whose reproduction gate, image loading, scoring and analysis it
 reuses. The frozen benchmark and its 14 calibration conditions are not touched; the new cells are
 held-out queries only.

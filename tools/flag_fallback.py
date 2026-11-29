@@ -2,9 +2,8 @@
 
     python tools/flag_fallback.py          # from the bundle root or from tools/
 
-POST-FREEZE ANALYSIS, declared as such. Written on 6 November 2026 after the ICLR 2027 reviews
-(reviewer q5fo, question 3: in practice the noise is unknown and no clean reference exists; reviewer
-eBVG, weakness 2: noise outside the designed space). The paper's Limitations name a fallback to the
+POST-FREEZE ANALYSIS, written on 6 November 2026 to assess a practical fallback when
+the input lies outside the calibrated noise space. The paper's Limitations name a fallback to the
 best overall denoiser as a natural extension; this script measures it. It is a safeguard, not
 evidence that routing works on real noise, and must not be written as such: on SIDD the gated rule
 IS the fixed choice on most blocks, so not losing to the fixed choice there holds largely by

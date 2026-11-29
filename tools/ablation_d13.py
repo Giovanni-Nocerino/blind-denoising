@@ -2,8 +2,7 @@
 
     python tools/ablation_d13.py            # from the bundle root or from tools/
 
-POST-FREEZE ANALYSIS, declared as such. It was written on 6 November 2026, after the ICLR 2027
-reviews asked which statistics matter (reviewer eBVG, questions 1 and 2). Nothing in the frozen
+POST-FREEZE ANALYSIS, written on 6 November 2026 to diagnose which statistics matter. Nothing in the frozen
 protocol changes: same tensors, same leave-one-domain-out folds, same 1-NN rule, same cell mean,
 same paired bootstrap (stats.boot, 5000 replicates, seed 20260915).
 

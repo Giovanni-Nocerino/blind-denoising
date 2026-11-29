@@ -2,8 +2,8 @@
 
     python tools/merged_pool_baselines.py          # from the bundle root or from tools/
 
-POST-FREEZE ANALYSIS, declared as such. Written on 13 November 2026, after the ICLR 2027 reviews, so that
-every claim the rebuttal makes about the four pools has its merged-pool counterpart. Nothing new is
+POST-FREEZE ANALYSIS, written on 13 November 2026 so that every claim made about the four pools
+has its merged-pool counterpart. Nothing new is
 scored: every number reuses tensors already in raw/, read for the 36 distinct candidates of
 tools/merged_pool.build_union, and the code of the paper's own analyses is called unchanged.
 

@@ -4,8 +4,8 @@
     python tools/moceir_column.py score ... --check-only        # the gates, no scoring
     python tools/moceir_column.py analyze
 
-POST-FREEZE ANALYSIS, declared as such. Written on 7 November 2026, in answer to reviewer eBVG
-(Q3), who named MoCE-IR among recent degradation-aware expert-selection methods. MoCE-IR routes
+POST-FREEZE ANALYSIS, written on 7 November 2026 to compare with MoCE-IR, a recent
+degradation-aware expert-selection method. MoCE-IR routes
 between sub-blocks inside one network trained end to end on its degradations; it does not select
 among frozen denoisers. It therefore enters in the two roles that make sense next to a fixed pool of
 frozen candidates:

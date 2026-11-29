@@ -6,9 +6,8 @@
 
 On the cluster: experiments/learned_router/run.sbatch, two array tasks of 20 folds each.
 
-POST-FREEZE ANALYSIS, declared as such. It was written on 6 November 2026 in answer to the ICLR 2027
-reviewer eBVG, question 3: "a learned router using exactly the same data and supervision seems
-like a very natural baseline". An earlier run with logistic regression existed
+POST-FREEZE ANALYSIS, written on 6 November 2026 to compare learned routers trained on
+the same data and supervision with the nearest-neighbour method. An earlier run with logistic regression existed
 (experiments/discrete/z13_analysis.py, `learned`). It used the v1 specialists and was left out of
 the paper. This script redoes it with the v2 specialists and adds two more flexible learners.
 The frozen protocol is unchanged: same tensors, same leave-one-domain-out folds, same cell mean,

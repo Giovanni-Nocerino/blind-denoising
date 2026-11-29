@@ -3,8 +3,8 @@
     python tools/build_fig_routing_example.py score --weights <dir> --imagenette <root> [--device cuda]
     python tools/build_fig_routing_example.py render --imagenette <root>
 
-POST-FREEZE, declared as such. Written on 13 November 2026 after reviewer q5fo noted that the
-best overall denoiser of the classical pool, total variation, is a weak baseline. The example is
+POST-FREEZE, written on 13 November 2026 because the best overall denoiser of the classical pool,
+total variation, is a weak baseline. The example is
 redrawn on the merged pool of 36 candidates (tools/merged_pool.py), whose best overall denoiser is
 S_SCUNet_real in every fold. Same layout as the published figure: clean, noisy, best overall
 denoiser, D13 routing, PSNR under each panel, one enlarged region.

@@ -3,8 +3,7 @@
     python tools/jpeg_conditions.py --generate --imagenette <root> [--workers N]
     python tools/jpeg_conditions.py --analyze
 
-POST-FREEZE ANALYSIS, declared as such. Written on 6 November 2026 after the ICLR 2027 reviews
-(reviewer eBVG, weakness 2, and reviewer q5fo: noise outside the designed space). The frozen
+POST-FREEZE ANALYSIS, written on 6 November 2026 to assess noise outside the designed space. The frozen
 benchmark, its 14 calibration conditions, the references, the folds and the statistics are not
 touched. The new cells are held-out queries only.
 

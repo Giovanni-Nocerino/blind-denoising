@@ -6,8 +6,8 @@
 
 On the cluster: experiments/learned_router/run_union.sbatch.
 
-POST-FREEZE ANALYSIS, declared as such. Written on 10 November 2026 to complete the comparison of
-D13 1-NN with learned routers (reviewer eBVG, question 3) on the merged pool of tools/merged_pool.py,
+POST-FREEZE ANALYSIS, written on 10 November 2026 to compare D13 1-NN with learned
+routers on the merged pool of tools/merged_pool.py,
 the pool the co-authors asked for. Everything except the pool is tools/learned_router.py unchanged:
 the same four learners, the same grids, both nested selection rules, the same leave-one-domain-out
 folds and the same paired bootstrap (stats.boot, 5000 replicates, seed 20260915). The pool is

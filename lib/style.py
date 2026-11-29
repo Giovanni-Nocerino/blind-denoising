@@ -4,7 +4,7 @@ Nothing outside this module chooses a colour, a size or a font. The figure noteb
 `style.figure(...)`, `style.dot_ci(...)`, `style.save(...)` and never touch matplotlib's defaults,
 so the whole look of the paper is tuned here and the notebooks are rerun.
 
-AIM: a plain, conventional look for a single-column ICLR page - serif text, thin recessive rules,
+AIM: a plain, conventional look for a single-column manuscript page - serif text, thin recessive rules,
 no decorative tinting, plain titles. Structure is borrowed from the figure that worked (one panel
 per pool, the headroom as a light band behind the estimate, the estimate as a dot with its
 interval) with the ornament taken off.
@@ -20,7 +20,7 @@ pool also carries its own marker shape and every panel is titled with the pool's
 never the only thing telling two series apart. Revisit here if we ever put green and purple in the
 same panel without markers.
 
-SIZES. ICLR is a single text column about 5.5 inches wide. `WIDTH` is that; `WIDTH_HALF` is for a
+SIZES. The target is a single text column about 5.5 inches wide. `WIDTH` is that; `WIDTH_HALF` is for a
 figure meant to sit beside another. Heights are given per panel, not per figure, so a three-pool and
 a four-pool figure keep the same row height.
 """
@@ -67,7 +67,7 @@ def apply():
         "savefig.dpi": 300,
         "savefig.bbox": "tight",
         "savefig.pad_inches": 0.02,
-        "pdf.fonttype": 42,                  # embed as TrueType, not Type 3: ICLR asks for it
+        "pdf.fonttype": 42,                  # embed as TrueType, not Type 3
         "ps.fonttype": 42,
         "font.family": "serif",
         "font.serif": FONT_SERIF,

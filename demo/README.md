@@ -25,31 +25,12 @@ corrupted with `banding`. Adding `--clean --oracle` scores it: 25.12 dB in, 35.8
 
 ![example](example_panel.png)
 
-## On a real photograph
+## Use an image of your own
 
-A 480 x 640 colour photograph corrupted with impulse noise, routed with no reference and no noise
-estimate:
-
-```
-nearest condition         sp_5pct   d = 0.756   (next: speckle_10, d = 1.523)
-selected denoiser         median_3   +3.26 dB over median_5 on that condition
-vs no routing             tv_0.15 would be the single fixed choice   (+5.99 dB expected)
-```
-
-![a real photograph](example_photo.jpg)
-
-The third line is where the method earns its keep. A single fixed denoiser over this pool is
-`tv_0.15`, which is a reasonable average choice and close to useless against impulses; the
-descriptor places the image next to the impulsive calibration condition at a distance well inside
-the one to the runner-up, and the condition selects a median filter instead. The specks that remain
-are a consequence of denoising each colour channel separately: a pixel corrupted in one channel only
-survives as a coloured dot wherever the impulse density exceeds what a 3 x 3 median absorbs.
-
-Not every image works out this way. On a heavy additive corruption the retrieved condition selects
-the same denoiser the fixed choice would have used, and routing changes nothing — correctly, since
-there is nothing to route to when one member of the pool is good for the whole neighbourhood.
-Routing pays where the pool is complementary, and the `--clean --oracle` flags are there so you can
-check which case you are in rather than assume.
+Run `python route.py noisy.png --out -` to inspect the route without saving an output.
+Run `python route.py noisy.png` to apply the selected classical denoiser. The example panel
+above uses a generated synthetic image. The result depends on how well the calibration bank
+covers the input: a novel corruption can produce a poor match.
 
 ## Arguments
 

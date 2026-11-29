@@ -7,8 +7,7 @@ conditions, read out as an embedding through the paper's own 1-NN router.
 
 On the cluster: experiments/liu_embedding/run.sbatch.
 
-POST-FREEZE ANALYSIS, declared as such. Written on 8 November 2026 in answer to the ICLR 2027
-reviewer q5fo, question 1 (would a learned descriptor do better than D13?). The design below was
+POST-FREEZE ANALYSIS, written on 8 November 2026 to compare a learned descriptor with D13. The design below was
 fixed before any result was seen.
 
 WHAT CHANGES AND WHAT DOES NOT. Only the space in which the 1-NN search runs changes. The bank
