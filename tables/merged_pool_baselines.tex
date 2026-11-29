@@ -1,0 +1,156 @@
+\begin{tabular}{llllrrrlrrrrrlrrr}
+\toprule
+block & pool & pool\_label & metric & value & lo & hi & calls & psnr & vs\_router & vs\_router\_lo & vs\_router\_hi & recovered & fixed\_name & cnn\_gain & z13\_gain & captured \\
+\midrule
+selectors & classical\_11 & Classical & calibration-fixed: gain & 0.000 & 0.000 & 0.000 & 0 & 24.363 & -1.363 & -1.492 & -1.212 & 0.000 & -- & -- & -- & -- \\
+selectors & classical\_11 & Classical & Z13 1-NN routing: gain & 1.363 & 1.212 & 1.492 & 1 & 25.726 & -- & -- & -- & 0.665 & -- & -- & -- & -- \\
+selectors & classical\_11 & Classical & NIQE: gain & 0.865 & 0.590 & 1.095 & K & 25.228 & -0.498 & -0.644 & -0.374 & 0.422 & -- & -- & -- & -- \\
+selectors & classical\_11 & Classical & BRISQUE: gain & 0.055 & -0.392 & 0.431 & K & 24.418 & -1.310 & -1.639 & -1.009 & 0.027 & -- & -- & -- & -- \\
+selectors & classical\_11 & Classical & TOPIQ: gain & -0.451 & -0.798 & -0.139 & K & 23.911 & -1.815 & -2.059 & -1.577 & -0.220 & -- & -- & -- & -- \\
+selectors & classical\_11 & Classical & MUSIQ: gain & -0.872 & -1.338 & -0.460 & K & 23.491 & -2.234 & -2.595 & -1.893 & -0.425 & -- & -- & -- & -- \\
+selectors & classical\_11 & Classical & CLIP-IQA+: gain & 0.022 & -0.282 & 0.310 & K & 24.385 & -1.343 & -1.574 & -1.112 & 0.011 & -- & -- & -- & -- \\
+selectors & classical\_11 & Classical & ARNIQA: gain & -0.475 & -0.850 & -0.140 & K & 23.888 & -1.837 & -2.111 & -1.573 & -0.232 & -- & -- & -- & -- \\
+selectors & classical\_11 & Classical & MC-SURE: gain & -0.975 & -1.429 & -0.571 & 2K & 23.388 & -2.339 & -2.705 & -1.994 & -0.475 & -- & -- & -- & -- \\
+selectors & classical\_11 & Classical & oracle: gain & 2.050 & 1.937 & 2.162 & K (needs the truth) & 26.413 & 0.686 & 0.584 & 0.819 & 1.000 & -- & -- & -- & -- \\
+selectors & specialists\_14 & Specialists & calibration-fixed: gain & 0.000 & 0.000 & 0.000 & 0 & 25.914 & -1.578 & -1.669 & -1.479 & 0.000 & -- & -- & -- & -- \\
+selectors & specialists\_14 & Specialists & Z13 1-NN routing: gain & 1.577 & 1.479 & 1.669 & 1 & 27.491 & -- & -- & -- & 0.621 & -- & -- & -- & -- \\
+selectors & specialists\_14 & Specialists & NIQE: gain & 1.171 & 1.093 & 1.236 & K & 27.085 & -0.408 & -0.520 & -0.296 & 0.461 & -- & -- & -- & -- \\
+selectors & specialists\_14 & Specialists & BRISQUE: gain & 0.899 & 0.748 & 1.051 & K & 26.814 & -0.676 & -0.830 & -0.526 & 0.354 & -- & -- & -- & -- \\
+selectors & specialists\_14 & Specialists & TOPIQ: gain & 0.159 & -0.044 & 0.352 & K & 26.073 & -1.417 & -1.608 & -1.230 & 0.063 & -- & -- & -- & -- \\
+selectors & specialists\_14 & Specialists & MUSIQ: gain & 0.409 & 0.226 & 0.563 & K & 26.323 & -1.168 & -1.363 & -0.985 & 0.161 & -- & -- & -- & -- \\
+selectors & specialists\_14 & Specialists & CLIP-IQA+: gain & 0.293 & 0.006 & 0.573 & K & 26.207 & -1.287 & -1.564 & -1.014 & 0.115 & -- & -- & -- & -- \\
+selectors & specialists\_14 & Specialists & ARNIQA: gain & 0.497 & 0.295 & 0.680 & K & 26.411 & -1.078 & -1.270 & -0.907 & 0.196 & -- & -- & -- & -- \\
+selectors & specialists\_14 & Specialists & MC-SURE: gain & -1.229 & -1.401 & -1.081 & 2K & 24.685 & -2.808 & -3.005 & -2.628 & -0.484 & -- & -- & -- & -- \\
+selectors & specialists\_14 & Specialists & oracle: gain & 2.542 & 2.414 & 2.706 & K (needs the truth) & 28.456 & 0.965 & 0.820 & 1.148 & 1.000 & -- & -- & -- & -- \\
+selectors & sota\_8 & General-purpose & calibration-fixed: gain & 0.000 & 0.000 & 0.000 & 0 & 26.475 & -0.142 & -0.265 & 0.009 & 0.000 & -- & -- & -- & -- \\
+selectors & sota\_8 & General-purpose & Z13 1-NN routing: gain & 0.142 & -0.009 & 0.265 & 1 & 26.617 & -- & -- & -- & 0.153 & -- & -- & -- & -- \\
+selectors & sota\_8 & General-purpose & NIQE: gain & -1.247 & -1.527 & -1.009 & K & 25.228 & -1.391 & -1.589 & -1.194 & -1.344 & -- & -- & -- & -- \\
+selectors & sota\_8 & General-purpose & BRISQUE: gain & -1.428 & -1.701 & -1.181 & K & 25.047 & -1.572 & -1.770 & -1.374 & -1.540 & -- & -- & -- & -- \\
+selectors & sota\_8 & General-purpose & TOPIQ: gain & -0.334 & -0.484 & -0.214 & K & 26.141 & -0.476 & -0.604 & -0.352 & -0.360 & -- & -- & -- & -- \\
+selectors & sota\_8 & General-purpose & MUSIQ: gain & -0.348 & -0.519 & -0.198 & K & 26.127 & -0.491 & -0.643 & -0.351 & -0.375 & -- & -- & -- & -- \\
+selectors & sota\_8 & General-purpose & CLIP-IQA+: gain & -0.260 & -0.377 & -0.159 & K & 26.215 & -0.403 & -0.532 & -0.269 & -0.280 & -- & -- & -- & -- \\
+selectors & sota\_8 & General-purpose & ARNIQA: gain & -0.331 & -0.478 & -0.187 & K & 26.144 & -0.472 & -0.590 & -0.351 & -0.357 & -- & -- & -- & -- \\
+selectors & sota\_8 & General-purpose & MC-SURE: gain & -2.527 & -2.913 & -2.193 & 2K & 23.949 & -2.672 & -3.009 & -2.362 & -2.723 & -- & -- & -- & -- \\
+selectors & sota\_8 & General-purpose & oracle: gain & 0.928 & 0.814 & 1.073 & K (needs the truth) & 27.403 & 0.786 & 0.672 & 0.930 & 1.000 & -- & -- & -- & -- \\
+selectors & mixed\_best\_18 & Hybrid & calibration-fixed: gain & 0.000 & 0.000 & 0.000 & 0 & 26.475 & -0.985 & -1.161 & -0.710 & 0.000 & -- & -- & -- & -- \\
+selectors & mixed\_best\_18 & Hybrid & Z13 1-NN routing: gain & 0.986 & 0.710 & 1.161 & 1 & 27.461 & -- & -- & -- & 0.432 & -- & -- & -- & -- \\
+selectors & mixed\_best\_18 & Hybrid & NIQE: gain & -0.924 & -1.374 & -0.541 & K & 25.551 & -1.912 & -2.173 & -1.647 & -0.405 & -- & -- & -- & -- \\
+selectors & mixed\_best\_18 & Hybrid & BRISQUE: gain & -1.330 & -1.745 & -0.995 & K & 25.145 & -2.317 & -2.566 & -2.090 & -0.583 & -- & -- & -- & -- \\
+selectors & mixed\_best\_18 & Hybrid & TOPIQ: gain & 0.204 & -0.022 & 0.404 & K & 26.679 & -0.780 & -0.969 & -0.584 & 0.089 & -- & -- & -- & -- \\
+selectors & mixed\_best\_18 & Hybrid & MUSIQ: gain & -0.049 & -0.248 & 0.131 & K & 26.426 & -1.034 & -1.221 & -0.810 & -0.022 & -- & -- & -- & -- \\
+selectors & mixed\_best\_18 & Hybrid & CLIP-IQA+: gain & 0.377 & 0.140 & 0.604 & K & 26.852 & -0.608 & -0.807 & -0.385 & 0.165 & -- & -- & -- & -- \\
+selectors & mixed\_best\_18 & Hybrid & ARNIQA: gain & 0.174 & -0.085 & 0.408 & K & 26.649 & -0.809 & -1.046 & -0.584 & 0.076 & -- & -- & -- & -- \\
+selectors & mixed\_best\_18 & Hybrid & MC-SURE: gain & -3.538 & -3.965 & -3.161 & 2K & 22.937 & -4.526 & -4.899 & -4.191 & -1.550 & -- & -- & -- & -- \\
+selectors & mixed\_best\_18 & Hybrid & oracle: gain & 2.282 & 2.046 & 2.547 & K (needs the truth) & 28.757 & 1.297 & 1.087 & 1.561 & 1.000 & -- & -- & -- & -- \\
+selectors & union\_36 & Merged (36) & calibration-fixed: gain & 0.000 & 0.000 & 0.000 & 0 & 26.475 & -1.201 & -1.356 & -0.982 & 0.000 & -- & -- & -- & -- \\
+selectors & union\_36 & Merged (36) & Z13 1-NN routing: gain & 1.202 & 0.982 & 1.356 & 1 & 27.677 & -- & -- & -- & 0.392 & -- & -- & -- & -- \\
+selectors & union\_36 & Merged (36) & NIQE: gain & 0.070 & -0.322 & 0.381 & K & 26.545 & -1.134 & -1.409 & -0.871 & 0.023 & -- & -- & -- & -- \\
+selectors & union\_36 & Merged (36) & BRISQUE: gain & -0.439 & -0.807 & -0.158 & K & 26.037 & -1.640 & -1.877 & -1.437 & -0.143 & -- & -- & -- & -- \\
+selectors & union\_36 & Merged (36) & TOPIQ: gain & 0.297 & -0.007 & 0.549 & K & 26.772 & -0.903 & -1.124 & -0.691 & 0.097 & -- & -- & -- & -- \\
+selectors & union\_36 & Merged (36) & MUSIQ: gain & 0.241 & -0.012 & 0.483 & K & 26.716 & -0.960 & -1.192 & -0.721 & 0.079 & -- & -- & -- & -- \\
+selectors & union\_36 & Merged (36) & CLIP-IQA+: gain & 0.726 & 0.478 & 0.985 & K & 27.201 & -0.476 & -0.730 & -0.206 & 0.237 & -- & -- & -- & -- \\
+selectors & union\_36 & Merged (36) & ARNIQA: gain & 0.304 & 0.039 & 0.524 & K & 26.780 & -0.893 & -1.140 & -0.684 & 0.099 & -- & -- & -- & -- \\
+selectors & union\_36 & Merged (36) & MC-SURE: gain & -3.538 & -3.967 & -3.160 & 2K & 22.937 & -4.742 & -5.064 & -4.437 & -1.155 & -- & -- & -- & -- \\
+selectors & union\_36 & Merged (36) & oracle: gain & 3.063 & 2.868 & 3.288 & K (needs the truth) & 29.538 & 1.862 & 1.637 & 2.129 & 1.000 & -- & -- & -- & -- \\
+SIDD & classical\_11 & Classical & gain vs synthetic fixed & -3.293 & -3.781 & -2.836 & -- & -- & -- & -- & -- & -- & tv\_0.15 & -- & -- & -- \\
+SIDD & classical\_11 & Classical & regret vs oracle & 3.607 & 3.155 & 4.101 & -- & -- & -- & -- & -- & -- & tv\_0.15 & -- & -- & -- \\
+SIDD & classical\_11 & Classical & headroom & 0.314 & 0.194 & 0.448 & -- & -- & -- & -- & -- & -- & tv\_0.15 & -- & -- & -- \\
+SIDD & classical\_11 & Classical & SIDD-hindsight fixed vs synthetic fixed & 0.000 & 0.000 & 0.000 & -- & -- & -- & -- & -- & -- & tv\_0.15 & -- & -- & -- \\
+SIDD covering & classical\_11 & Classical & gain vs synthetic fixed, synthetic & -3.293 & -3.781 & -2.836 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & classical\_11 & Classical & regret vs oracle, synthetic & 3.607 & 3.155 & 4.101 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & classical\_11 & Classical & gain vs synthetic fixed, synthetic + SIDD Small & -0.154 & -0.328 & 0.023 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & classical\_11 & Classical & regret vs oracle, synthetic + SIDD Small & 0.468 & 0.373 & 0.568 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & classical\_11 & Classical & gain vs synthetic fixed, SIDD Small only & -0.116 & -0.306 & 0.075 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & classical\_11 & Classical & regret vs oracle, SIDD Small only & 0.430 & 0.331 & 0.541 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD & specialists\_14 & Specialists & gain vs synthetic fixed & -1.014 & -1.534 & -0.513 & -- & -- & -- & -- & -- & -- & M\_laplacian\_25 & -- & -- & -- \\
+SIDD & specialists\_14 & Specialists & regret vs oracle & 3.534 & 3.174 & 3.911 & -- & -- & -- & -- & -- & -- & M\_laplacian\_25 & -- & -- & -- \\
+SIDD & specialists\_14 & Specialists & headroom & 2.520 & 2.092 & 2.969 & -- & -- & -- & -- & -- & -- & M\_laplacian\_25 & -- & -- & -- \\
+SIDD & specialists\_14 & Specialists & SIDD-hindsight fixed vs synthetic fixed & 1.271 & 0.468 & 2.064 & -- & -- & -- & -- & -- & -- & M\_laplacian\_25 & -- & -- & -- \\
+SIDD covering & specialists\_14 & Specialists & gain vs synthetic fixed, synthetic & -1.014 & -1.534 & -0.513 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & specialists\_14 & Specialists & regret vs oracle, synthetic & 3.534 & 3.174 & 3.911 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & specialists\_14 & Specialists & gain vs synthetic fixed, synthetic + SIDD Small & 0.877 & 0.316 & 1.462 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & specialists\_14 & Specialists & regret vs oracle, synthetic + SIDD Small & 1.643 & 1.337 & 1.944 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & specialists\_14 & Specialists & gain vs synthetic fixed, SIDD Small only & 0.976 & 0.416 & 1.565 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & specialists\_14 & Specialists & regret vs oracle, SIDD Small only & 1.544 & 1.255 & 1.827 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD & sota\_8 & General-purpose & gain vs synthetic fixed & -7.946 & -8.868 & -6.968 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD & sota\_8 & General-purpose & regret vs oracle & 12.906 & 12.097 & 13.648 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD & sota\_8 & General-purpose & headroom & 4.960 & 4.173 & 5.820 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD & sota\_8 & General-purpose & SIDD-hindsight fixed vs synthetic fixed & 4.874 & 4.017 & 5.790 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD covering & sota\_8 & General-purpose & gain vs synthetic fixed, synthetic & -7.946 & -8.868 & -6.968 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & sota\_8 & General-purpose & regret vs oracle, synthetic & 12.906 & 12.097 & 13.648 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & sota\_8 & General-purpose & gain vs synthetic fixed, synthetic + SIDD Small & 4.838 & 3.978 & 5.764 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & sota\_8 & General-purpose & regret vs oracle, synthetic + SIDD Small & 0.122 & 0.008 & 0.309 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & sota\_8 & General-purpose & gain vs synthetic fixed, SIDD Small only & 4.874 & 4.017 & 5.790 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & sota\_8 & General-purpose & regret vs oracle, SIDD Small only & 0.086 & 0.000 & 0.248 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD & mixed\_best\_18 & Hybrid & gain vs synthetic fixed & -8.008 & -8.923 & -7.027 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD & mixed\_best\_18 & Hybrid & regret vs oracle & 13.061 & 12.268 & 13.793 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD & mixed\_best\_18 & Hybrid & headroom & 5.053 & 4.276 & 5.902 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD & mixed\_best\_18 & Hybrid & SIDD-hindsight fixed vs synthetic fixed & 4.874 & 4.017 & 5.790 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD covering & mixed\_best\_18 & Hybrid & gain vs synthetic fixed, synthetic & -8.008 & -8.923 & -7.027 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & mixed\_best\_18 & Hybrid & regret vs oracle, synthetic & 13.061 & 12.268 & 13.793 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & mixed\_best\_18 & Hybrid & gain vs synthetic fixed, synthetic + SIDD Small & 4.784 & 3.924 & 5.711 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & mixed\_best\_18 & Hybrid & regret vs oracle, synthetic + SIDD Small & 0.269 & 0.125 & 0.497 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & mixed\_best\_18 & Hybrid & gain vs synthetic fixed, SIDD Small only & 4.825 & 3.974 & 5.743 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & mixed\_best\_18 & Hybrid & regret vs oracle, SIDD Small only & 0.228 & 0.108 & 0.427 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD & union\_36 & Merged (36) & gain vs synthetic fixed & -8.978 & -9.971 & -7.931 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD & union\_36 & Merged (36) & regret vs oracle & 14.031 & 13.316 & 14.721 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD & union\_36 & Merged (36) & headroom & 5.053 & 4.276 & 5.902 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD & union\_36 & Merged (36) & SIDD-hindsight fixed vs synthetic fixed & 4.874 & 4.017 & 5.790 & -- & -- & -- & -- & -- & -- & S\_SCUNet\_real & -- & -- & -- \\
+SIDD covering & union\_36 & Merged (36) & gain vs synthetic fixed, synthetic & -8.978 & -9.971 & -7.931 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & union\_36 & Merged (36) & regret vs oracle, synthetic & 14.031 & 13.316 & 14.721 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & union\_36 & Merged (36) & gain vs synthetic fixed, synthetic + SIDD Small & 4.778 & 3.917 & 5.701 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & union\_36 & Merged (36) & regret vs oracle, synthetic + SIDD Small & 0.275 & 0.128 & 0.501 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & union\_36 & Merged (36) & gain vs synthetic fixed, SIDD Small only & 4.825 & 3.974 & 5.743 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+SIDD covering & union\_36 & Merged (36) & regret vs oracle, SIDD Small only & 0.228 & 0.108 & 0.427 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & classical\_11 & Classical & synthetic 26, gated gain & 1.283 & 1.106 & 1.431 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & classical\_11 & Classical & synthetic 26, gated minus routed & -0.081 & -0.125 & -0.044 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & classical\_11 & Classical & SIDD, routed gain & -3.293 & -3.781 & -2.836 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & classical\_11 & Classical & SIDD, gated gain & -0.442 & -0.676 & -0.240 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & classical\_11 & Classical & SIDD, share flagged & 0.902 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & specialists\_14 & Specialists & synthetic 26, gated gain & 1.447 & 1.357 & 1.529 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & specialists\_14 & Specialists & synthetic 26, gated minus routed & -0.131 & -0.189 & -0.080 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & specialists\_14 & Specialists & SIDD, routed gain & -1.014 & -1.534 & -0.513 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & specialists\_14 & Specialists & SIDD, gated gain & -0.242 & -0.415 & -0.110 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & specialists\_14 & Specialists & SIDD, share flagged & 0.902 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & sota\_8 & General-purpose & synthetic 26, gated gain & 0.166 & 0.026 & 0.282 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & sota\_8 & General-purpose & synthetic 26, gated minus routed & 0.023 & 0.003 & 0.053 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & sota\_8 & General-purpose & SIDD, routed gain & -7.946 & -8.868 & -6.968 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & sota\_8 & General-purpose & SIDD, gated gain & -0.474 & -0.747 & -0.242 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & sota\_8 & General-purpose & SIDD, share flagged & 0.902 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & mixed\_best\_18 & Hybrid & synthetic 26, gated gain & 0.919 & 0.684 & 1.068 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & mixed\_best\_18 & Hybrid & synthetic 26, gated minus routed & -0.067 & -0.128 & -0.003 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & mixed\_best\_18 & Hybrid & SIDD, routed gain & -8.008 & -8.923 & -7.027 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & mixed\_best\_18 & Hybrid & SIDD, gated gain & -0.501 & -0.794 & -0.254 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & mixed\_best\_18 & Hybrid & SIDD, share flagged & 0.902 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & union\_36 & Merged (36) & synthetic 26, gated gain & 1.136 & 0.955 & 1.276 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & union\_36 & Merged (36) & synthetic 26, gated minus routed & -0.065 & -0.119 & -0.009 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & union\_36 & Merged (36) & SIDD, routed gain & -8.978 & -9.971 & -7.931 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & union\_36 & Merged (36) & SIDD, gated gain & -0.841 & -1.246 & -0.493 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+flag & union\_36 & Merged (36) & SIDD, share flagged & 0.902 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+Liu & classical\_11 & Classical & primary (4 unseen levels): CNN minus Z13 type router & -0.051 & -0.190 & 0.068 & -- & -- & -- & -- & -- & -- & -- & 1.086 & 1.137 & -- \\
+Liu & classical\_11 & Classical & mixtures Liu can name: CNN minus Z13 type router & -1.353 & -1.930 & -0.934 & -- & -- & -- & -- & -- & -- & -- & -0.850 & 0.503 & -- \\
+Liu & classical\_11 & Classical & outside the taxonomy: CNN minus Z13 type router & -0.154 & -0.253 & -0.064 & -- & -- & -- & -- & -- & -- & -- & 0.782 & 0.936 & -- \\
+Liu & classical\_11 & Classical & all 26 held-out: CNN minus Z13 type router & -0.323 & -0.476 & -0.203 & -- & -- & -- & -- & -- & -- & -- & 0.578 & 0.901 & -- \\
+Liu & specialists\_14 & Specialists & primary (4 unseen levels): CNN minus Z13 type router & 0.043 & -0.183 & 0.290 & -- & -- & -- & -- & -- & -- & -- & 3.281 & 3.238 & -- \\
+Liu & specialists\_14 & Specialists & mixtures Liu can name: CNN minus Z13 type router & -0.987 & -1.388 & -0.644 & -- & -- & -- & -- & -- & -- & -- & 0.731 & 1.719 & -- \\
+Liu & specialists\_14 & Specialists & outside the taxonomy: CNN minus Z13 type router & -0.306 & -0.517 & -0.133 & -- & -- & -- & -- & -- & -- & -- & 1.963 & 2.269 & -- \\
+Liu & specialists\_14 & Specialists & all 26 held-out: CNN minus Z13 type router & -0.357 & -0.570 & -0.185 & -- & -- & -- & -- & -- & -- & -- & 1.976 & 2.334 & -- \\
+Liu & sota\_8 & General-purpose & primary (4 unseen levels): CNN minus Z13 type router & -0.059 & -0.152 & 0.031 & -- & -- & -- & -- & -- & -- & -- & 0.932 & 0.992 & -- \\
+Liu & sota\_8 & General-purpose & mixtures Liu can name: CNN minus Z13 type router & -1.174 & -1.455 & -0.916 & -- & -- & -- & -- & -- & -- & -- & 0.180 & 1.353 & -- \\
+Liu & sota\_8 & General-purpose & outside the taxonomy: CNN minus Z13 type router & -0.233 & -0.416 & -0.030 & -- & -- & -- & -- & -- & -- & -- & -0.844 & -0.611 & -- \\
+Liu & sota\_8 & General-purpose & all 26 held-out: CNN minus Z13 type router & -0.351 & -0.501 & -0.200 & -- & -- & -- & -- & -- & -- & -- & -0.414 & -0.063 & -- \\
+Liu & mixed\_best\_18 & Hybrid & primary (4 unseen levels): CNN minus Z13 type router & -0.031 & -0.193 & 0.158 & -- & -- & -- & -- & -- & -- & -- & 3.396 & 3.427 & -- \\
+Liu & mixed\_best\_18 & Hybrid & mixtures Liu can name: CNN minus Z13 type router & -1.219 & -1.521 & -0.937 & -- & -- & -- & -- & -- & -- & -- & 0.621 & 1.841 & -- \\
+Liu & mixed\_best\_18 & Hybrid & outside the taxonomy: CNN minus Z13 type router & -0.303 & -0.486 & -0.109 & -- & -- & -- & -- & -- & -- & -- & -0.824 & -0.521 & -- \\
+Liu & mixed\_best\_18 & Hybrid & all 26 held-out: CNN minus Z13 type router & -0.402 & -0.558 & -0.250 & -- & -- & -- & -- & -- & -- & -- & 0.048 & 0.450 & -- \\
+Liu & union\_36 & Merged (36) & primary (4 unseen levels): CNN minus Z13 type router & 0.036 & -0.139 & 0.258 & -- & -- & -- & -- & -- & -- & -- & 3.919 & 3.883 & -- \\
+Liu & union\_36 & Merged (36) & mixtures Liu can name: CNN minus Z13 type router & -1.531 & -1.886 & -1.196 & -- & -- & -- & -- & -- & -- & -- & 0.966 & 2.498 & -- \\
+Liu & union\_36 & Merged (36) & outside the taxonomy: CNN minus Z13 type router & -0.283 & -0.480 & -0.086 & -- & -- & -- & -- & -- & -- & -- & -0.659 & -0.376 & -- \\
+Liu & union\_36 & Merged (36) & all 26 held-out: CNN minus Z13 type router & -0.426 & -0.604 & -0.260 & -- & -- & -- & -- & -- & -- & -- & 0.295 & 0.721 & -- \\
+SIDD control & classical\_11 & Classical & 26 conditions, change with SIDD Small in the bank & 0.010 & -0.013 & 0.032 & -- & -- & -- & -- & -- & -- & -- & -- & -- & 0.005 \\
+SIDD control & specialists\_14 & Specialists & 26 conditions, change with SIDD Small in the bank & -0.018 & -0.041 & 0.003 & -- & -- & -- & -- & -- & -- & -- & -- & -- & 0.005 \\
+SIDD control & sota\_8 & General-purpose & 26 conditions, change with SIDD Small in the bank & -0.007 & -0.040 & 0.026 & -- & -- & -- & -- & -- & -- & -- & -- & -- & 0.005 \\
+SIDD control & mixed\_best\_18 & Hybrid & 26 conditions, change with SIDD Small in the bank & -0.010 & -0.048 & 0.025 & -- & -- & -- & -- & -- & -- & -- & -- & -- & 0.005 \\
+SIDD control & union\_36 & Merged (36) & 26 conditions, change with SIDD Small in the bank & -0.014 & -0.050 & 0.017 & -- & -- & -- & -- & -- & -- & -- & -- & -- & 0.005 \\
+\bottomrule
+\end{tabular}
