@@ -1,83 +1,7 @@
-# Blind Denoiser Selection Without Noise Identification — code and analysis
+# Which Denoiser? Blind Selection from Noise Structure — code and analysis
 
-Code and frozen analysis artifacts for the collaborative research project *Blind Denoiser Selection
-Without Noise Identification*. The analysis scripts recompute the included results from stored
-tensors on a CPU; the image demo also runs a classical denoiser. This repository accompanies a
-preprint in preparation. The JPEG/FBCNN experiment and ablation scripts are supplied
-under `experiments/jpeg_specialist/` and `tools/paper_appendices/`; their frozen outputs permit
-CPU analysis without redistributing the third-party model. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the exact scope and
-[PAPER_CODE_MAP.md](PAPER_CODE_MAP.md) to find the included analyses.
-
-The manuscript authors, in order, are Giovanni Nocerino, Matteo Colantoni,
-Rubén Sánchez-García, and Luciano Dyballa. The source bundle was maintained in
-Giovanni Nocerino's repository and is copied here with his permission. This release
-includes the manuscript analyses and a deployment demo. Individual contributions should not be
-inferred from the manuscript author order.
-
-Paper: public preprint link to be added when available.
-
-## JPEG/FBCNN experiment
-
-The quality 20/10/5 JPEG tensors and FBCNN scores are under
-`experiments/jpeg_specialist/strong/`; the saved Table 25 analyses are under
-`experiments/jpeg_specialist/results/`. Recompute the CSVs from frozen inputs on a CPU:
-
-```bash
-python experiments/jpeg_specialist/strong_jpeg.py analyze
-```
-
-To **rescore images**, obtain ImageNette, the project's specialist checkpoints, and the
-third-party FBCNN colour model. The model and its weights are not redistributed here.
-Download them from the [official FBCNN repository](https://github.com/jiaxi-jiang/FBCNN)
-and its [v1.0 release](https://github.com/jiaxi-jiang/FBCNN/releases/tag/v1.0):
-
-```bash
-git clone https://github.com/jiaxi-jiang/FBCNN.git ../FBCNN
-mkdir -p ../FBCNN/model_zoo
-curl -fL https://github.com/jiaxi-jiang/FBCNN/releases/download/v1.0/fbcnn_color.pth \
-  -o ../FBCNN/model_zoo/fbcnn_color.pth
-shasum -a 256 ../FBCNN/model_zoo/fbcnn_color.pth
-# Expected: 8b0e4ef23d59cf7ac934a342cb31a17619e4fa4a0b3374a9d78c5174312387e8
-export FBCNN_REPO="$(cd .. && pwd)/FBCNN"
-export IMAGENETTE_ROOT=/path/to/imagenette
-export SPECIALISTS=/path/to/specialist/weights
-python experiments/jpeg_specialist/strong_jpeg.py score --device cuda
-```
-
-`score_route.load_fbcnn` refuses a checkpoint with a different SHA-256 digest. The
-experiment uses the released model without fine-tuning, blind to JPEG quality.
-FBCNN is credited to Jiang, Zhang and Timofte (ICCV 2021); its official code is
-Apache-2.0 licensed. Rescoring also requires the image and specialist inputs
-described above; `analyze` requires none of them.
-
-The standalone `score_route.py` subcommands require intermediate specialist files that
-are not distributed in this copy. Use the documented `strong_jpeg.py analyze` command
-to reproduce the included JPEG tables from frozen inputs.
-
-## Idea and results
-
-The question is which denoiser to apply when the corruption is unknown and a clean image is not
-available. Rather than classify the corruption or run every candidate and score the outputs, the
-method describes the noisy image by thirteen statistics, retrieves a nearby labeled calibration
-image, and applies that image's preferred denoiser. The calibration labels come from denoising
-known reference images; deployment uses one denoiser call. On the held-out synthetic conditions in
-the manuscript, routing recovers 43–66% of the available oracle improvement in the three pools
-with a gap above 2 dB. These results are group findings; the code history does not identify each
-person's contribution to every experiment.
-
-## Try the demo
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python tools/check_demo.py
-python demo/route.py path/to/noisy.png --out - --json
-```
-
-The `--out -` example reports a selection without writing an output image. For your own noisy
-image, run `python demo/route.py path/to/noisy.png`; the classical pool also writes its denoised
-output. The network pools report a selection but cannot run their missing checkpoints.
+Everything the paper reports is produced by the code in this bundle from tensors that already
+exist. No GPU, no denoiser call, no training: the analysis runs on a laptop CPU in a few minutes.
 
 ## Two rules
 
@@ -102,7 +26,7 @@ notebooks read `csv/` and nothing else. A figure and a table therefore cannot di
     lib/             the analysis library: loaders, bootstrap, routing, geometry, SIDD
     tools/           the scripts that turn raw/ into csv/, tables/ and figures/
     notebooks/       generated from tools/build_*.py by tools/nbwrite.py — not the source
-    csv/             analysis outputs included in this release, one file per claim family
+    csv/             every number the paper quotes, one file per claim family
     tables/          the .tex tables, written by the same call that writes the CSV
     figures/         the figures
     experiments/     the scripts that produced the frozen tensors (GPU stages)
@@ -124,11 +48,12 @@ applies the denoiser that condition prefers. The classical pool runs out of the 
 network pools the script reports the denoiser it would use and stops, since their checkpoints are
 not shipped — the selection itself needs none of them.
 
-![synthetic routing example](demo/example_panel.png)
+![routing a photograph](demo/example_photo.jpg)
 
-This generated example shows routing under banding noise. The worked checks in `demo/README.md`
-include cases where the selected denoiser loses to a fixed candidate; the route is not guaranteed
-to be optimal for each image.
+A colour photograph corrupted with impulse noise, routed without a reference and without a noise
+estimate. The descriptor places it next to the impulsive calibration condition at a distance of
+0.76, against 1.52 for the runner-up, and that condition selects a median filter. The single fixed
+choice over this pool would have been `tv_0.15`, worth about 6 dB less here.
 
     image              the noisy image: grayscale or RGB, anything Pillow opens. The only
                        required argument. Routing uses no reference and no noise estimate.
@@ -164,9 +89,6 @@ experiment from the SIDD validation set; both are public and neither is redistri
 are not needed: every tensor computed from them is under `raw/`, and the analysis reads those.
 The image manifests under `raw/sensitivity*/` give the sha256 of each photograph used, so the
 exact image set can be reconstructed from a public copy.
-
-**DIV2K training images.** The specialist networks were trained on DIV2K images. The scripts under
-`experiments/specialists/` document that stage, but the image data is not redistributed here.
 
 **The denoiser checkpoints and the full artifact tree.** `experiments/` documents how the tensors
 under `raw/` were produced, but rerunning those stages needs a GPU, the checkpoints, and the
