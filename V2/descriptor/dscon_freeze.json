@@ -1,0 +1,19 @@
+{
+  "descriptor": "dscon",
+  "names": [
+    "corr_amount",
+    "corr_scale",
+    "corr_orient",
+    "fine_hv",
+    "marg_var",
+    "imp_frac",
+    "clip_frac"
+  ],
+  "frozen": "2026-11-30 15:57:29",
+  "decided_by": "Giovanni, 30 Nov 2026",
+  "sha256": {
+    "dscon.py": "0c91160cefffca28cbca3807886a08dbbdc255a492b6162895494ee17835cac7",
+    "stats_lib.py": "fb9cc342e474d8c4214fc44defd1dec432409eaa0746be63c77269d75ee1d60e",
+    "d13_final.py": "613feab083bce3611b040ce21a15bebdec7ca088cb29e92265525a7c211125fe"
+  }
+}

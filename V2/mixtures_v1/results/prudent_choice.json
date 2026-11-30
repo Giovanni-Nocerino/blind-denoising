@@ -1,0 +1,7 @@
+{
+  "rule": "knn_vote:10:0.5",
+  "chosen_on": "bank only, leave-one-domain-and-condition-out",
+  "written": "2026-11-30 12:24:11",
+  "bank_mean_psnr": 29.996128807928013,
+  "bank_vs_nn1": 0.09466740588753352
+}
