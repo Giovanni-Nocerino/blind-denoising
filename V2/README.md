@@ -234,10 +234,12 @@ figures in `mixtures_v1/results/figures/`.
 (`lib/style.py`) into `mixtures_v1/results/figures/paper/` (PDF, PNG in `png/`), with the numbers
 behind them as `results/fig{2,3,4}_tip*.csv`.
 
-- **Fig. 2, the descriptor space.** 105 conditions (60 single-noise, 45 mixtures), nearest
-  neighbour from the other nine domains. (a) The neighbour has the query's condition for 57% of
-  images, the same best candidate for 88% (singles 86%, mixtures 90%), against 63% when best
-  candidates are assigned to conditions at random. (b) PCA, PC1 against PC3 (mostly γ). (c)
+- **Fig. 2, the descriptor space.** 105 conditions (60 single-noise, 45 mixtures), the 5 nearest
+  neighbours from the other nine domains, as the router. (a) The router's choice is the best
+  candidate of the query's condition for 87% of images (singles 87%, mixtures 87%), against 54%
+  when the conditions' PSNR vectors are permuted among conditions; the neighbours' plurality
+  condition is the query's for 58%. With one neighbour: 88%, 63% and 57% (`fig2_knn.py`,
+  `fig2_tip_agreement_knn.csv`). (b) PCA, PC1 against PC3 (mostly γ). (c)
   Substitution loss against centroid distance: Spearman ρ = 0.55 over 9,380 ordered pairs whose
   best candidates differ.
 - **Fig. 3, routing against output selectors, on the mixtures.** NIQE −1.48, CLIP-IQA+ −0.21,
@@ -275,7 +277,7 @@ pairs (difference +0.04 [+0.03, +0.06]) and +0.86 with the other 44 pairs only
 | `mixtures_v1/jpeg_by_quality.py` | JPEG q20/10/5 by quality |
 | `mixtures_v1/knn_bank.py`, `mix_by_family.py` | the k curve on the bank; mixtures by family, per pair and loss tails |
 | `mixtures_v1/pca_dscon.py`, `slides_figs.py` | PCA of the descriptor space and the figures in `OUTLINE.md` |
-| `mixtures_v1/fig_tip.py`, `param_knn.py`, `mix_own_pair.py` | journal Figs. 2-4, parametric splits with k-NN, mixtures with the own pair's references |
+| `mixtures_v1/fig_tip.py`, `fig2_knn.py`, `param_knn.py`, `mix_own_pair.py` | journal Figs. 2-4, parametric splits with k-NN, mixtures with the own pair's references |
 | `mixtures_v1/results/` | summary CSVs for every table above, and `figures/` (journal figures in `figures/paper/`) |
 
 **Running the code.**

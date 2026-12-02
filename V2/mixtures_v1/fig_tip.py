@@ -7,11 +7,11 @@ parametric splits and the mixtures. Pool of 36 (Union-36), dscon + gamma. 2 Dec 
 Writes results/figures/paper/fig{2,3,4}_tip.{pdf,png} and the numbers behind them as
 results/fig{2,3,4}_tip*.csv. The look comes from submission/lib/style.py (the conference figures).
 
-Fig. 2  (a) share of images whose nearest neighbour (other nine domains, all 105 conditions: 60
-        single-noise conditions and 45 mixtures) has the query's condition, has the same best
-        candidate, and the permuted baseline (condition -> candidate assignment permuted at fixed
-        group sizes; closed form, lib/decision.py). Best candidate of a condition: highest mean PSNR
-        over the 36 candidates on the other nine domains. (b) PCA of dscon + gamma fitted on the
+Fig. 2  (a) with the 5 nearest neighbours (other nine domains, all 105 conditions: 60 single-noise
+        conditions and 45 mixtures), as the router: share of images whose neighbours' plurality
+        condition is the query's, whose routed candidate is the best candidate of the query's
+        condition, and the permuted baseline (agreement(); fig2_knn.py compares k = 1 and 5). Best
+        candidate of a condition: highest mean PSNR over the 36 candidates on the other nine domains. (b) PCA of dscon + gamma fitted on the
         standardised single-noise cells, PC1 against PC3 (PC3 is mostly gamma), mixtures in grey.
         (c) substitution loss against the standardised distance between condition centroids, for
         every ordered pair whose best candidates differ (lib/geometry.substitution).
@@ -44,7 +44,6 @@ import cover_ood as CO                                               # noqa: E40
 import mixture_design as MD                                          # noqa: E402
 import stats as ST                                                   # noqa: E402
 import style                                                         # noqa: E402
-from decision import _permutation_expectation                        # noqa: E402
 
 style.apply()
 R = HERE / "results"
@@ -100,29 +99,57 @@ def load():
 
 
 # ------------------------------------------------------------------ Fig. 2
+K_AGREE = 5                                                          # neighbours, as the router
+
+
+def agreement(D, ks=(1, 5), n_perm=200, seed=20260915):
+    """Neighbour agreement over the 105 conditions, references from the other nine domains.
+
+    For each k: "same condition" = the plurality condition of the k neighbours is the query's;
+    "same best candidate" = the router's choice (mean of the neighbours' condition PSNR vectors,
+    argmax) is the best candidate of the query's condition; "permuted baseline" = the same with the
+    condition -> PSNR-vector assignment permuted among conditions (each vector keeps its argmax, so
+    the number of conditions each candidate wins is unchanged), mean over n_perm permutations.
+    For k = 1 it equals the closed form of lib/decision.py in expectation.
+    """
+    X, P, cond, dom, img, kind = D["X"], D["P"], D["cond"], D["dom"], D["img"], D["kind"]
+    conds = sorted(set(cond)); cidx = {c: j for j, c in enumerate(conds)}; cj = np.array([cidx[c] for c in cond])
+    nc = len(conds); rng = np.random.default_rng(seed)
+    res = {k: dict(exact=np.zeros(len(X)), same=np.zeros(len(X)), perm=np.zeros(len(X))) for k in ks}
+    for t in sorted(set(dom)):
+        r, q = np.flatnonzero(dom != t), np.flatnonzero(dom == t)
+        mu, sd = X[r].mean(0), X[r].std(0); sd = np.where(sd < 1e-12, 1, sd)
+        Rz, Qz = (X[r] - mu) / sd, (X[q] - mu) / sd; rr = (Rz ** 2).sum(1)
+        D2 = np.concatenate([(Qz[i:i + 512] ** 2).sum(1)[:, None] - 2 * Qz[i:i + 512] @ Rz.T + rr
+                             for i in range(0, len(q), 512)])
+        L = np.stack([P[r[cj[r] == c]].mean(0) for c in range(nc)]); pref = L.argmax(1)
+        own = cj[q]
+        for k in ks:
+            nk = D2.argmin(1)[:, None] if k == 1 else np.argpartition(D2, k - 1, 1)[:, :k]
+            nb = cj[r[nk]]
+            counts = np.apply_along_axis(lambda v: np.bincount(v, minlength=nc), 1, nb)
+            res[k]["exact"][q] = counts.argmax(1) == own
+            res[k]["same"][q] = L[nb].mean(1).argmax(1) == pref[own]
+            acc = np.zeros(len(q))
+            for _ in range(n_perm):
+                Lp = L[rng.permutation(nc)]
+                acc += Lp[nb].mean(1).argmax(1) == Lp.argmax(1)[own]
+            res[k]["perm"][q] = acc / n_perm
+    rows = []
+    for name, sel in (("single noises", kind == "single"), ("mixtures", kind == "mixture"), ("all", np.ones(len(X), bool))):
+        cs = sorted(set(cond[sel]))
+        for k in ks:
+            G = grid([res[k][m][sel] for m in ("exact", "same", "perm")], dom[sel], img[sel], cond[sel], cs)
+            rows += boot_rows(G, ["same condition", "same best candidate", "permuted baseline"], queries=name, k=k)
+    return pd.DataFrame(rows)
+
+
 def fig2(D):
     X, P, cond, dom, img, kind = D["X"], D["P"], D["cond"], D["dom"], D["img"], D["kind"]
     conds = sorted(set(cond[kind == "single"]), key=lambda c: (FAMILIES.index(fam_of(c)), c)) + \
         sorted(set(cond[kind == "mixture"]))
     cidx = {c: j for j, c in enumerate(conds)}; cj = np.array([cidx[c] for c in cond])
-    doms = sorted(set(dom))
-    exact = np.zeros(len(X), bool); same = np.zeros(len(X), bool); perm = np.zeros(len(X))
-    for t in doms:
-        r, q = np.flatnonzero(dom != t), np.flatnonzero(dom == t)
-        mu, sd = X[r].mean(0), X[r].std(0); sd = np.where(sd < 1e-12, 1, sd)
-        Rz, Qz = (X[r] - mu) / sd, (X[q] - mu) / sd; rr = (Rz ** 2).sum(1)
-        nn = np.concatenate([((Qz[i:i + 512] ** 2).sum(1)[:, None] - 2 * Qz[i:i + 512] @ Rz.T + rr).argmin(1)
-                             for i in range(0, len(q), 512)])
-        pref = np.array([P[r[cj[r] == c]].mean(0).argmax() for c in range(len(conds))])
-        got = cj[r[nn]]
-        exact[q] = got == cj[q]; same[q] = pref[got] == pref[cj[q]]
-        perm[q] = np.where(exact[q], 1.0, _permutation_expectation(pref))
-    rows = []
-    for name, sel in (("single noises", kind == "single"), ("mixtures", kind == "mixture"), ("all", np.ones(len(X), bool))):
-        cs = [c for c in conds if (cond[sel] == c).any()]
-        G = grid([exact[sel].astype(float), same[sel].astype(float), perm[sel]], dom[sel], img[sel], cond[sel], cs)
-        rows += boot_rows(G, ["same condition", "same best candidate", "permuted baseline"], queries=name)
-    A = pd.DataFrame(rows)
+    A = agreement(D, ks=(K_AGREE,))
 
     # substitution loss: condition means over all domains, centroids standardised over all cells
     M = np.stack([P[cj == c].mean(0) for c in range(len(conds))])
@@ -168,7 +195,7 @@ def fig2(D):
                         fontsize=style.SIZE_SMALL - 1, color=style.INK)
     style.grid_y(ax, zero=False)
     ax.set_xticks(range(3)); ax.set_xticklabels(["single\nnoises", "mixtures", "all"], fontsize=style.SIZE_SMALL)
-    ax.set_ylim(0, 1.0); ax.set_xlim(-0.55, 2.55); ax.set_ylabel("share of images")
+    ax.set_ylim(0, 1.0); ax.set_xlim(-0.55, 2.55); ax.set_ylabel("share of images (5 nearest references)")
     ax.legend([Patch(facecolor=c, edgecolor="none") for _, c in bars],
               ["same condition", "same best denoiser,\nrandom assignment", "same best denoiser"], loc="lower center",
               bbox_to_anchor=(0.5, 1.0), ncol=1, frameon=False, fontsize=style.SIZE_SMALL - 0.5,
