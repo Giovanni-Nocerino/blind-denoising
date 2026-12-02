@@ -1,0 +1,25 @@
+{
+  "descriptor": "dscon_gamma",
+  "router": "5-NN, mean of label mean-PSNR vectors",
+  "names": [
+    "corr_amount",
+    "corr_scale",
+    "corr_orient",
+    "fine_hv",
+    "marg_var",
+    "imp_frac",
+    "clip_frac",
+    "gamma"
+  ],
+  "k": 5,
+  "frozen": "2026-12-02 10:49:34",
+  "decided_by": "Giovanni, 2 Dec 2026",
+  "replaces": "dscon 1-NN (dscon_freeze.json)",
+  "gate": "SIDD Small (320): first 7 values equal stored dscon, gamma equal to the stored gamma, max |d| 0",
+  "sha256": {
+    "dscon_gamma.py": "fc097ce923201a26bcfd230bcb435e71fd7c005225d2d1a38e515b139b9056d4",
+    "dscon.py": "0c91160cefffca28cbca3807886a08dbbdc255a492b6162895494ee17835cac7",
+    "stats_lib.py": "fb9cc342e474d8c4214fc44defd1dec432409eaa0746be63c77269d75ee1d60e",
+    "d13_final.py": "613feab083bce3611b040ce21a15bebdec7ca088cb29e92265525a7c211125fe"
+  }
+}

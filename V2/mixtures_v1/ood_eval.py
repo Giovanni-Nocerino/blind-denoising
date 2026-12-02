@@ -8,6 +8,8 @@ Suites (existing PSNR of the 36 candidates; images regenerated with their own si
   jpeg      noise + JPEG, 9 conditions (tools/jpeg_conditions.corrupt), photographs 1-30
   jclean    JPEG alone, 5 qualities (tools/jpeg_clean.corrupt)
   pg        Poisson + read noise, 6 conditions (tools/poisson_gaussian_conditions.corrupt)
+  jstrong   JPEG alone at quality 20/10/5, the paper's Appendix O study (jpeg_clean.corrupt;
+            tensors in experiments/jpeg_specialist/strong; added 1 December 2026)
   sidd      1,280 SIDD sRGB validation blocks (real camera noise)
 Gate: on every regenerated synthetic cell, D13's Z17 must equal the stored Z17 to 1e-9.
 
@@ -41,6 +43,9 @@ SUITES = {
                         "experiments/jpeg/jpeg_specialists_v2.npz"]),
     "jclean": dict(files=["experiments/jpeg_clean/jc_classical.npz", "experiments/jpeg_clean/jc_general_gpu.npz",
                           "experiments/jpeg_clean/jc_specialists_v2.npz"]),
+    "jstrong": dict(files=["experiments/jpeg_specialist/strong/jc_classical.npz",
+                           "experiments/jpeg_specialist/strong/jc_general_gpu.npz",
+                           "experiments/jpeg_specialist/strong/jc_specialists_v2.npz"]),
     "pg": dict(files=["experiments/poisson_gaussian/pg_classical.npz", "experiments/poisson_gaussian/pg_general_gpu.npz",
                       "experiments/poisson_gaussian/pg_specialists_v2.npz"]),
 }
@@ -62,6 +67,8 @@ def _job(args):
         cells = [(k, lambda im, ii, b=b, q=q: J.corrupt(im, di, conds_disc.index(b), ii, q)) for k, (b, q) in enumerate(J.CONDITIONS)]
     elif suite == "jclean":
         cells = [(k, lambda im, ii, q=q: JC.corrupt(im, q)) for k, q in enumerate(JC.QUALITIES)]
+    elif suite == "jstrong":
+        cells = [(k, lambda im, ii, q=q: JC.corrupt(im, q)) for k, q in enumerate((20, 10, 5))]
     else:
         cells = [(k, lambda im, ii, b=b, s=s: PG.corrupt(im, di, conds_disc.index(b), ii, s)) for k, (b, s) in enumerate(PG.CONDITIONS)]
     out = []
@@ -79,7 +86,8 @@ def build(a):
     os.chdir(SUB)
     import loaders as L
     D = L.load_discrete(); conds_disc = list(D["conds"]); doms = list(D["domains"])
-    jobs = [(s, di, d, conds_disc) for s in SUITES for di, d in enumerate(doms)]
+    want = a.suites.split(",") if a.suites else list(SUITES) + ["sidd"]
+    jobs = [(s, di, d, conds_disc) for s in SUITES if s in want for di, d in enumerate(doms)]
     store = {}
     with ProcessPoolExecutor(a.nproc) as ex:
         for suite, di, out in ex.map(_job, jobs):
@@ -94,6 +102,8 @@ def build(a):
             log(f"{suite} {doms[di]}: gate ok")
     for s, S in store.items():
         np.savez(R / f"ood_{s}_desc.npz", Z13=S["Z13"], DS=S["DS"], domains=np.array(doms))
+    if "sidd" not in want:
+        return
     import scipy.io as sio
     blocks = sio.loadmat(SIDD_MAT)["ValidationNoisyBlocksSrgb"]
     z = np.load(SUB / "raw" / "sidd" / "validation_cache" / "validation_z17.npz", allow_pickle=True)
@@ -224,4 +234,5 @@ def route(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("stage", choices=["build", "route"])
     ap.add_argument("--nproc", type=int, default=10)
+    ap.add_argument("--suites", default="", help="comma list of suites (and sidd); default all")
     a = ap.parse_args(); {"build": build, "route": route}[a.stage](a)

@@ -1,12 +1,15 @@
 # V2: mixtures and the dscon descriptor (journal version, work in progress)
 
 This folder holds what was added after the conference version for the journal version.
+**The story, the headline numbers and the paper plan are in [`OUTLINE.md`](OUTLINE.md).**
 
 1. **A mixture benchmark**: 45 pairs of noise families, 13,500 cells.
 2. **dscon**: a new 7-coordinate descriptor, built so that white noise reads zero.
 3. **One covered reference bank**, evaluated on every benchmark at once: parametric, mixtures, JPEG,
    Poisson + read noise, SIDD.
 4. **FBCNN as a 37th candidate**.
+5. **Calibration references** on the bank photographs, and the journal scope (section 4.6).
+6. **dscon + γ, routed with 5-NN**: the adopted journal descriptor (section 4.7).
 
 The rest of the repository is unchanged and still reproduces the paper. Nothing in V2 is used by
 the code outside V2.
@@ -165,11 +168,72 @@ covered bank the flag almost never fires (≤ 5.5%).
 k-NN vote with fallback to fixed (`prudent_rules.py`). The rule was chosen on the bank alone and
 then applied once to the mixtures. It gains +0.09 [+0.05, +0.14] over 1-NN on the mixtures.
 
+### 4.6 Calibration references and the journal scope (1 December 2026)
+
+**Calibration references** are built once on the bank photographs 31-60, which are never queried,
+and scored on all 37 candidates (`calibration.py`, `cal.sbatch`; the parametric and FBCNN gates
+pass; every regenerated cell is fingerprint-checked):
+- mixtures: the 45 pairs at level 3;
+- JPEG alone at quality 90/70/50/30/20/10/5;
+- SIDD Small (320 patches, labelled by ISO band), as before.
+
+**Protocols.** *cal seen*: the query's own pair or quality is among the references, on other
+photographs (the condition was anticipated at calibration time). *cal unseen*: it is excluded.
+Singles never see their own level; SIDD Small is disjoint from SIDD validation.
+
+**Journal scope** (`TIP=1 python cover_ood.py run`): singles, mixtures, JPEG alone at quality
+20/10/5 (the conference Appendix O cells, 900) and SIDD validation; pool 37, fixed `S_SCUNet_real`.
+Noise + JPEG and Poisson + read are dropped as queries and as references.
+
+| query | oracle | D13 bank | D13 cal seen / unseen | dscon bank | dscon cal seen | dscon cal unseen |
+|---|---|---|---|---|---|---|
+| singles (unseen level) | 3.31 | +2.15 | +1.59 / +1.59 | +2.41 | +2.22 [+2.02, +2.39] | +2.22 |
+| mixtures | 1.57 | -0.12 | +0.99 / +0.44 | +0.62 | +1.17 [+1.05, +1.27] | +0.85 [+0.72, +0.96] |
+| JPEG q20/10/5 | 0.76 | -1.89 | +0.07 / -0.06 | -1.53 | +0.38 [+0.20, +0.56] | +0.26 [+0.06, +0.47] |
+| SIDD validation | 5.05 | -10.43 | +4.67 / +4.67 | -7.87 | +3.32 [+2.12, +4.52] | +3.32 |
+
+Sources: `cover_ood_tip.csv`; the earlier pool-37 calibration run with all suites is
+`cover_ood_37cal.csv`. JPEG by quality: `jpeg_by_quality_tip.csv`.
+
+### 4.7 dscon + γ, routed with 5-NN (adopted 2 December 2026)
+
+**γ** is an 8th coordinate: the exponent of the noise-level function, var(noise) ∝ intensity^γ.
+It is the weighted slope of log robust variance (MAD²) of the finest Haar diagonal detail against
+log intensity, in 10 bins on [4, 251], on the flatter half of the 2×2 block positions; bins with
+fewer than 50 samples or within one robust sd of 0 or 255 are dropped, and fewer than 3 usable bins
+give 0. Typical values: 0 additive, about 0.85 Poisson, about 1.7 speckle, about 0 correlated and
+anisotropic, median -0.79 on SIDD (sRGB), and 0 on 79% of JPEG cells. Without it, Poisson and
+speckle read as Gaussian noise of the same level.
+
+**5-NN.** Each label maps to its mean PSNR vector over the 37 candidates; a query averages these
+vectors over its 5 nearest references and takes the argmax (k = 1 is the conference router). On the
+bank the k curve is flat from k = 3 to 20 (`knn_k_curve_bank.csv`).
+
+`descriptor/dscon_gamma.py` gives `descriptor(img) -> 8 values` and `route(...)`; it is frozen with
+`dscon_gamma_freeze.json` (dscon.py, stats_lib.py and d13_final.py keep their 30 November hashes).
+Run with `TIP=1 EXTRA=gamma KNN=5 python cover_ood.py run`.
+
+| descriptor, router | singles | mixtures seen / unseen | JPEG seen / unseen | SIDD |
+|---|---|---|---|---|
+| dscon, 1-NN | +2.22 | +1.17 / +0.85 | +0.38 / +0.26 | +3.32 |
+| dscon, 5-NN | +2.40 | +1.17 / +0.89 | +0.33 / +0.16 | +3.87 |
+| dscon + γ, 1-NN | +2.41 | +1.21 / +0.74 | +0.40 / +0.31 | +4.28 |
+| **dscon + γ, 5-NN** | **+2.61 [+2.45, +2.76]** | **+1.21 [+1.09, +1.31] / +0.86 [+0.73, +0.96]** | **+0.37 [+0.19, +0.55] / +0.24 [+0.04, +0.45]** | **+4.56 [+3.70, +5.48]** |
+
+Oracles: 3.31, 1.57, 0.76, 5.05. Calibration references, pool 37. Paired difference against dscon
+1-NN: singles +0.39 [+0.31, +0.47], mixtures +0.04 [+0.01, +0.06] seen and +0.01 [-0.03, +0.05]
+unseen, JPEG n.s., SIDD +1.25 [+0.67, +1.95]. Bank alone, dscon + γ 5-NN: singles +2.68, mixtures
++0.50, JPEG -1.52, SIDD -8.28. Sources: `cover_ood_tip_extra.csv` (1-NN, also dscon + nlf),
+`cover_ood_tip_k5_extra.csv` (5-NN), `jpeg_by_quality_tip_k5_extra.csv`, `mix_by_family_bank.csv`,
+`mix_pairs_bank_*.csv`, `mix_tail_bank.csv`; PCA loadings `pca_dscon.csv`, `pca_dscon_gamma.csv`;
+figures in `mixtures_v1/results/figures/`.
+
 ## 5. Files
 
 | path | what |
 |---|---|
 | `descriptor/dscon.py`, `stats_lib.py`, `dscon_freeze.json` | the frozen descriptor and its hashes |
+| `descriptor/dscon_gamma.py`, `dscon_gamma_freeze.json` | dscon + γ and the 5-NN router (the adopted journal descriptor) |
 | `descriptor/example_dscon.py` | dscon on the demo photograph under four noises (runs from this repository) |
 | `mixtures_v1/mixture_design.py`, `protocol.json`, `manifest.csv`, `gate_cells.json` | mixture design as code, frozen parameters and per-cell fingerprints |
 | `mixtures_v1/score_mixtures.py`, `mixtures.sbatch`, `parametric_frozen.py` | GPU scoring of the 36 candidates with the gate |
@@ -179,7 +243,11 @@ then applied once to the mixtures. It gains +0.09 [+0.05, +0.14] over 1-NN on th
 | `mixtures_v1/param_desc.py` | parametric S1-S3/E3 with a swapped descriptor |
 | `mixtures_v1/ood_eval.py`, `cover_ood.py` | OOD suites and the covered bank |
 | `mixtures_v1/fbcnn_all.py`, `fbcnn.sbatch` | FBCNN on every cell set, with model and input gates |
-| `mixtures_v1/results/` | summary CSVs for every table above |
+| `mixtures_v1/calibration.py`, `cal.sbatch`, `calibration/` | calibration references on the bank photographs, with their protocols |
+| `mixtures_v1/jpeg_by_quality.py` | JPEG q20/10/5 by quality |
+| `mixtures_v1/knn_bank.py`, `mix_by_family.py` | the k curve on the bank; mixtures by family, per pair and loss tails |
+| `mixtures_v1/pca_dscon.py`, `slides_figs.py` | PCA of the descriptor space and the figures in `OUTLINE.md` |
+| `mixtures_v1/results/` | summary CSVs for every table above, and `figures/` |
 
 **Running the code.**
 - `example_dscon.py` runs from this repository.

@@ -3,6 +3,12 @@
 
     python cover_ood.py small        # descriptors of the 320 SIDD Small patches (gate on Z17)
     python cover_ood.py run          # every benchmark, bank alone vs covered bank, flag fallback
+    TIP=1 EXTRA=gamma,nlf python cover_ood.py run   # dscon + a signal-dependence coordinate (each separately)
+    TIP=1 EXTRA=gamma KNN=5 python cover_ood.py run # the same with 5-NN (mean label PSNR over 5 references)
+    TIP=1 python cover_ood.py run    # the journal scope (1 December 2026): singles, mixtures, JPEG alone
+                                     # at quality 20/10/5 (the paper's Appendix O study, with FBCNN) and
+                                     # SIDD; pool 37; bank alone vs calibration references (seen/unseen);
+                                     # no noise + JPEG and no Poisson + read, as queries or references
 
 POST-FREEZE (30 November 2026), dscon frozen. Covering as in the paper (tools/jpeg_covering.py,
 lib/sidd.py covering): labelled references of the new corruption are appended to the bank, each label
@@ -178,19 +184,129 @@ def add_fbcnn(S):
     return S
 
 
-REF_SETS = {"bank": ["singles"], "covered": ["singles", "mixtures", "noise+JPEG", "JPEG alone", "SIDD Small"]}
+REF_SETS = {"bank": ["singles"], "covered": ["singles", "mixtures", "noise+JPEG", "JPEG alone", "SIDD Small"],
+            # calibration references (calibration.py): built once on the bank photographs 31-60
+            "cal seen": ["singles", "mix cal", "noise+JPEG cal", "JPEG alone cal", "SIDD Small"],
+            "cal unseen": ["singles", "mix cal", "noise+JPEG cal", "JPEG alone cal", "SIDD Small"]}
+JPEG_SETS = ("noise+JPEG", "JPEG alone", "noise+JPEG cal", "JPEG alone cal")
+JPEG_QUERIES = ("noise+JPEG", "JPEG alone", "JPEG q20/10/5")
+TIP_REF_SETS = {"bank": ["singles"],
+                "cal seen": ["singles", "mix cal", "JPEG alone cal", "SIDD Small"],
+                "cal unseen": ["singles", "mix cal", "JPEG alone cal", "SIDD Small"]}
+TIP_QUERIES = ["singles", "mixtures", "JPEG q20/10/5", "SIDD val"]
+
+
+def add_jstrong(S):
+    """JPEG alone at quality 20/10/5 (experiments/jpeg_specialist/strong), 36 candidates + FBCNN."""
+    import ood_eval as OE
+    d = np.load(R / "ood_jstrong_desc.npz", allow_pickle=True); P = OE._p36_synthetic("jstrong")
+    f = np.load(SUB / "experiments" / "jpeg_specialist" / "strong" / "fbcnn_scores.npz", allow_pickle=True)
+    z = np.load(SUB / OE.SUITES["jstrong"]["files"][0], allow_pickle=True)
+    conds = [str(c) for c in z["conditions"]]; doms = [str(x) for x in d["domains"]]
+    assert conds == [str(c) for c in f["jpeg_conditions"]] == ["jpeg20", "jpeg10", "jpeg5"]
+    assert doms == [str(x) for x in f["domains"]] == [str(x) for x in z["domains"]]
+    P = np.concatenate([P, np.asarray(f["P_jpeg"], float)[..., None]], -1)
+    nd, nc, ni = P.shape[:3]
+    di, ci, ii = [a.ravel() for a in np.meshgrid(np.arange(nd), np.arange(nc), np.arange(ni), indexing="ij")]
+    S["JPEG q20/10/5"] = dict(Z13=d["Z13"].reshape(-1, 13), DS=d["DS"].reshape(-1, 7), P=P.reshape(-1, 37),
+                              dom=np.array(doms)[di], img=ii, cond=np.array(conds)[ci],
+                              label=np.array([f"jpeg q{conds[c][4:]}" for c in ci]))
+    return S
+
+
+def _jlow():
+    """The quality 20 and 5 calibration part (CAL_PART=jlow): rows, P (37), Z13, DS, hash-checked."""
+    import json
+    import calibration as C
+    proto = json.loads((C.CAL / "cal_protocol_jlow.json").read_text())
+    assert MD.sha256_file(C.CAL / "cal_inputs_jlow.npz") == proto["inputs_sha256"]
+    sc = np.load(C.RES / "cal_scores37_jlow.npz"); d = np.load(C.CAL / "cal_desc_jlow.npz")
+    assert str(sc["inputs_sha256"]) == proto["inputs_sha256"] == str(d["inputs_sha256"])
+    assert [str(n) for n in sc["names"]] == C.NAMES37
+    z = np.load(C.CAL / "cal_inputs_jlow.npz", allow_pickle=False)
+    rs = [(str(a), str(b), int(c), str(e), str(g)) for a, b, c, e, g in zip(z["set"], z["cond"], z["dom_idx"], z["dom"], z["fname"])]
+    return rs, sc["P"], d["Z13"], d["DS"]
+
+
+def add_calibration(S):
+    """The calibration references, pool of 37 (calibration.py merge / desc)."""
+    import calibration as C
+    rs = C.rows(); P = np.load(C.RES / "cal_scores37.npz")["P"]; d = np.load(C.CAL / "cal_desc.npz")
+    want = __import__("json").loads(C.PROTO.read_text())["inputs_sha256"]
+    assert str(np.load(C.RES / "cal_scores37.npz")["inputs_sha256"]) == want == str(d["inputs_sha256"])
+    d = dict(Z13=d["Z13"], DS=d["DS"])
+    if os.environ.get("TIP") == "1":                     # quality 20 and 5 join "JPEG alone cal"
+        rj, Pj, Zj, Dj = _jlow()
+        rs = rs + rj; P = np.concatenate([P, Pj]); d = dict(Z13=np.concatenate([d["Z13"], Zj]), DS=np.concatenate([d["DS"], Dj]))
+    st = np.array([r[0] for r in rs]); cond = np.array([r[1] for r in rs]); dom = np.array([r[3] for r in rs])
+    img = pd.Series([r[4] for r in rs]).groupby(dom).rank(method="dense").astype(int).values - 1
+    for name, key in (("mix cal", "mixcal"), ("noise+JPEG cal", "jpegcal"), ("JPEG alone cal", "jcleancal")):
+        m = st == key
+        lab = cond[m] if key == "mixcal" else np.array([f"jpeg q{c.split('jpeg')[1]}" for c in cond[m]])
+        S[name] = dict(Z13=d["Z13"][m], DS=d["DS"][m], P=P[m], dom=dom[m], img=img[m], cond=cond[m], label=lab)
+    return S
+EXTRA_STATS = ("sig_slope", "nlf_lin", "nlf_quad", "nlf", "gamma")     # nlf = nlf_lin and nlf_quad together
+
+
+def add_extra(S, extra):
+    """dscon plus one signal-dependence coordinate (EXTRA=sig_slope,nlf_lin,...; 1 Dec 2026, post-freeze,
+    exploratory). sig_slope is D13's (column of Z13, every set); nlf_lin / nlf_quad come from the full
+    stats_lib table (lib_bank, lib_mix, lib_ood). Each becomes key DS_<name>."""
+    import stats_lib as SL
+    from d13_final import NAMES13
+    # every table: the 22 stats_lib columns, then gamma (dscon_gamma.gamma) as column 23
+    fb, fm = np.load(R / "fixstats_bank.npz", allow_pickle=True), np.load(R / "fixstats_mix.npz", allow_pickle=True)
+    assert list(fb["names"])[0] == "gamma"
+    lib = {"singles": np.c_[np.load(R / "lib_bank.npz")["T"], fb["T"][:, 0]],
+           "mixtures": np.c_[np.load(R / "lib_mix.npz")["T"], fm["T"][:, 0]]}
+    assert (fb["keys"] == np.load(R / "bank_dscon.npz")["keys"]).all()
+    assert (fm["row_keys"] == np.load(R / "desc_dscon.npz")["row_keys"]).all()
+    NM = list(SL.NAMES) + ["gamma"]
+    o = np.load(R / "lib_ood.npz")
+    if [str(n) for n in o["names"]] == NM:
+        lib["JPEG q20/10/5"] = o["jstrong"].reshape(-1, len(NM)); lib["SIDD val"] = o["sidd"]; lib["SIDD Small"] = o["siddsmall"]
+    else:                                     # gamma only (gamma_ood.npz), until the full table exists
+        assert extra == ["gamma"], "the full lib_ood.npz is needed for " + str(extra)
+        go = np.load(R / "gamma_ood.npz"); pad = lambda v: np.c_[np.full((len(v), len(SL.NAMES)), np.nan), v]
+        lib["JPEG q20/10/5"] = pad(go["jstrong"].ravel()); lib["SIDD val"] = pad(go["sidd"]); lib["SIDD Small"] = pad(go["siddsmall"])
+    if "mix cal" in S:
+        import calibration as C
+        cm, cj = np.load(C.CAL / "cal_lib.npz"), np.load(C.CAL / "cal_lib_jlow.npz")
+        assert [str(n) for n in cm["names"]] == NM == [str(n) for n in cj["names"]]
+        st = np.array([r[0] for r in C.rows()])
+        lib["mix cal"] = cm["T"][st == "mixcal"]; lib["noise+JPEG cal"] = cm["T"][st == "jpegcal"]
+        lib["JPEG alone cal"] = cm["T"][st == "jcleancal"]
+        if os.environ.get("TIP") == "1":
+            lib["JPEG alone cal"] = np.concatenate([lib["JPEG alone cal"], cj["T"]])
+    for name, d in S.items():
+        for x in extra:
+            if x == "sig_slope":
+                col = d["Z13"][:, list(NAMES13).index("sig_slope")]
+            elif name in lib:
+                assert len(lib[name]) == len(d["DS"]), name
+                col = lib[name][:, [NM.index(n) for n in (("nlf_lin", "nlf_quad") if x == "nlf" else (x,))]]
+            else:
+                col = np.full(len(d["DS"]), np.nan)          # set not used in this scope
+            d[f"DS_{x}"] = np.concatenate([d["DS"], col.reshape(len(d["DS"]), -1)], 1)
+    return S
+
+
 QUERIES = ["singles", "mixtures", "noise+JPEG", "JPEG alone", "Poisson+read", "SIDD val"]
 
 
-def _exclude(qset, qi, rset, r_idx, S):
-    """Boolean (len(qi), len(r_idx)): references the query must not see."""
+def _exclude(qset, qi, rset, r_idx, S, bank="covered"):
+    """Boolean (len(qi), len(r_idx)): references the query must not see. Singles never see their own
+    level. Mixtures and JPEG queries never see their own pair / quality, except with "cal seen", where
+    the calibration references of the query's own condition are the use case (other photographs)."""
     Q, Rf = S[qset], S[rset]
     ex = np.zeros((len(qi), len(r_idx)), bool)
     if qset == "singles" and rset == "singles":
         ex |= Q["cond"][qi][:, None] == Rf["cond"][r_idx][None, :]
-    if qset == "mixtures" and rset == "mixtures":
+    if bank == "cal seen":
+        return ex
+    if qset == "mixtures" and rset in ("mixtures", "mix cal"):
         ex |= Q["label"][qi][:, None] == Rf["label"][r_idx][None, :]
-    if qset in ("noise+JPEG", "JPEG alone") and rset in ("noise+JPEG", "JPEG alone"):
+    if qset in JPEG_QUERIES and rset in JPEG_SETS:
         ex |= Q["label"][qi][:, None] == Rf["label"][r_idx][None, :]
     return ex
 
@@ -199,22 +315,42 @@ def run():
     import stats as S_
     S = assemble()
     tag = ""
-    if os.environ.get("POOL") == "37":
+    banks = ["bank", "covered"]
+    QUERIES, REFS = globals()["QUERIES"], REF_SETS
+    if os.environ.get("TIP") == "1":
+        os.environ["CAL"] = "1"
+    if os.environ.get("POOL") == "37" or os.environ.get("CAL") == "1":
         S = add_fbcnn(S); tag = "_37"; log("pool of 37 (FBCNN appended)")
+    if os.environ.get("CAL") == "1":
+        S = add_calibration(S); tag = "_37cal"; banks += ["cal seen", "cal unseen"]
+        log("calibration references: " + ", ".join(f"{k} {len(S[k]['P'])}" for k in ("mix cal", "noise+JPEG cal", "JPEG alone cal")))
+    if os.environ.get("TIP") == "1":
+        S = add_jstrong(S); tag = "_tip"; banks = ["bank", "cal seen", "cal unseen"]
+        QUERIES, REFS = TIP_QUERIES, TIP_REF_SETS
+        log(f"TIP scope: queries {QUERIES}; JPEG q20/10/5 {len(S['JPEG q20/10/5']['P'])} cells")
+    KNN = int(os.environ.get("KNN", "1"))                 # 1 = the paper's router
+    if KNN > 1:
+        tag += f"_k{KNN}"
+    DESCS = [("D13", "Z13"), ("dscon", "DS")]
+    if os.environ.get("EXTRA"):
+        extra = os.environ["EXTRA"].split(","); assert set(extra) <= set(EXTRA_STATS), extra
+        S = add_extra(S, extra); tag += "_extra"
+        DESCS = [("dscon", "DS")] + [(f"dscon+{x}", f"DS_{x}") for x in extra]
+        log(f"descriptors: {[d for d, _ in DESCS]}")
     domains = sorted(set(S["singles"]["dom"]))
-    out = []
-    for desc, key in (("D13", "Z13"), ("dscon", "DS")):
-        for bank in ("bank", "covered"):
+    out = []; cells = {}
+    for desc, key in DESCS:
+        for bank in banks:
             res = {q: dict(g=np.full(len(S[q]["P"]), np.nan), gf=np.full(len(S[q]["P"]), np.nan), fl=np.zeros(len(S[q]["P"]), bool),
                            cov=np.zeros(len(S[q]["P"]), bool)) for q in QUERIES}
             thr_scores = []
             for fold in domains + ["ALL"]:
                 # references of this fold
                 parts = []
-                for rs in REF_SETS[bank]:
+                for rs in REFS[bank]:
                     dm = S[rs]["dom"]
                     keep = np.where((dm != fold) if fold != "ALL" else np.ones(len(dm), bool))[0]
-                    if rs in ("noise+JPEG", "JPEG alone", "mixtures") and fold == "ALL":
+                    if fold == "ALL":
                         keep = np.arange(len(dm))
                     parts.append((rs, keep))
                 pr = parts[0][1]                                      # parametric references
@@ -225,7 +361,7 @@ def run():
                 Rset = np.concatenate([[rs] * len(k) for rs, k in parts]); Ridx = np.concatenate([k for _, k in parts])
                 labs = sorted(set(Rlab)); li = np.array([labs.index(l) for l in Rlab])
                 Pref = np.concatenate([S[rs]["P"][k] for rs, k in parts])
-                best = np.array([Pref[li == l].mean(0).argmax() for l in range(len(labs))])
+                Lmean = np.array([Pref[li == l].mean(0) for l in range(len(labs))]); best = Lmean.argmax(1)
                 fits = []
                 for l in range(len(labs)):
                     X = Rz[li == l]
@@ -248,21 +384,26 @@ def run():
                         sub = qi[a:a + 600]
                         Qs = (S[q][key][sub] - mu) / sd
                         D2 = r2[None] - 2 * Qs @ Rz.T
-                        for rs in REF_SETS[bank]:
+                        for rs in REFS[bank]:
                             cols = np.where(Rset == rs)[0]
-                            D2[:, cols] = np.where(_exclude(q, sub, rs, Ridx[cols], S), np.inf, D2[:, cols])
+                            D2[:, cols] = np.where(_exclude(q, sub, rs, Ridx[cols], S, bank), np.inf, D2[:, cols])
                         nn = D2.argmin(1); ch = best[li[nn]]
+                        if KNN > 1:                       # mean label PSNR over the KNN nearest references
+                            nk = np.argpartition(D2, KNN - 1, 1)[:, :KNN]; ch = Lmean[li[nk]].mean(1).argmax(1)
                         P = S[q]["P"][sub]; ar = np.arange(len(sub))
                         g = P[ar, ch] - P[:, fixed]
                         so = s_out(Qs)
                         res[q]["g"][sub] = g; res[q]["so"] = res[q].get("so", np.full(len(S[q]["P"]), np.nan)); res[q]["so"][sub] = so
                         res[q]["cov"][sub] = Rset[nn] != "singles"
+                        res[q].setdefault("ch", np.full(len(S[q]["P"]), -1)); res[q]["ch"][sub] = ch
+                        res[q].setdefault("fx", np.full(len(S[q]["P"]), -1)); res[q]["fx"][sub] = fixed
                         res[q]["o"] = res[q].get("o", np.full(len(S[q]["P"]), np.nan)); res[q]["o"][sub] = P.max(1) - P[:, fixed]
                     if q == "singles" and fold != "ALL":
                         thr_scores.append(res[q]["so"][qi])
             thr = float(np.percentile(np.concatenate(thr_scores), 99))
             for q in QUERIES:
                 r = res[q]; fl = r["so"] > thr; gf = np.where(fl, 0.0, r["g"])
+                cells[f"{desc}|{bank}|{q}"] = dict(g=r["g"], gf=gf, ch=r["ch"], fixed=r["fx"], flag=fl)
                 if q == "SIDD val":
                     sc = S[q]["scene"]; us = np.unique(sc); rng = np.random.default_rng(S_.SEED); dr = []
                     for _ in range(S_.N_BOOT):
@@ -282,6 +423,10 @@ def run():
                                 hi_f=np.percentile(dr[:, 1], 97.5), nn_covering_ref=r["cov"].mean()))
             log(f"{desc} {bank} done")
     df = pd.DataFrame(out); df.to_csv(R / f"cover_ood{tag}.csv", index=False)
+    np.savez(R / f"cover_ood{tag}_cells.npz", **{f"{k}|{f}": v[f] for k, v in cells.items() for f in v},
+             **{f"cond|{q}": S[q]["cond"] for q in QUERIES}, **{f"dom|{q}": S[q]["dom"] for q in QUERIES},
+             **{f"img|{q}": S[q]["img"] for q in QUERIES}, **{f"P|{q}": S[q]["P"] for q in QUERIES},
+             names=np.array(MD.UNION36 + (["FBCNN"] if S["singles"]["P"].shape[1] == 37 else [])))
     df["g"] = [f"{a:+.2f} [{b:+.2f},{c:+.2f}]" for a, b, c in zip(df.gain, df.lo, df.hi)]
     df["g+flag"] = [f"{a:+.2f} [{b:+.2f},{c:+.2f}]" for a, b, c in zip(df.gain_flag, df.lo_f, df.hi_f)]
     pd.set_option("display.width", 250); pd.set_option("display.max_columns", 20)
