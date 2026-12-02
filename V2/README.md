@@ -228,6 +228,34 @@ unseen, JPEG n.s., SIDD +1.25 [+0.67, +1.95]. Bank alone, dscon + γ 5-NN: singl
 `mix_pairs_bank_*.csv`, `mix_tail_bank.csv`; PCA loadings `pca_dscon.csv`, `pca_dscon_gamma.csv`;
 figures in `mixtures_v1/results/figures/`.
 
+### 4.8 Journal figures (pool 36, dscon + γ, 5-NN; 2 December 2026)
+
+`mixtures_v1/fig_tip.py` draws three figures in the style of the conference figures
+(`lib/style.py`) into `mixtures_v1/results/figures/paper/` (PDF, PNG in `png/`), with the numbers
+behind them as `results/fig{2,3,4}_tip*.csv`.
+
+- **Fig. 2, the descriptor space.** 105 conditions (60 single-noise, 45 mixtures), nearest
+  neighbour from the other nine domains. (a) The neighbour has the query's condition for 57% of
+  images, the same best candidate for 88% (singles 86%, mixtures 90%), against 63% when best
+  candidates are assigned to conditions at random. (b) PCA, PC1 against PC3 (mostly γ). (c)
+  Substitution loss against centroid distance: Spearman ρ = 0.55 over 9,380 ordered pairs whose
+  best candidates differ.
+- **Fig. 3, routing against output selectors, on the mixtures.** NIQE −1.48, CLIP-IQA+ −0.21,
+  MC-SURE −4.76 dB, against routing +0.50 (single-noise references only), +1.21 (+ calibration
+  references of all 45 pairs) and +1.25 (+ those of the query's own pair). Oracle 1.57. Per
+  stratum: impulse, banding or anisotropic, other. Only these three selectors were scored on the
+  mixtures; none on the parametric benchmark.
+- **Fig. 4.** (a) Parametric splits with k-NN routing (`param_knn.py`, gated: k = 1 reproduces
+  D13 and dscon exactly): S1 +2.79 [+2.61, +2.96], S2 +2.26 [+2.07, +2.41], S3 +2.17
+  [+2.01, +2.33]; oracle 3.42, 2.96, 3.67. (b) Mixtures, the three reference variants. (c) The
+  45 pairs as a 10 × 10 family matrix: above the diagonal with the references of the same pair,
+  below with single-noise references only.
+
+**Own pair only** (`mix_own_pair.py`, gated cell by cell against `cover_ood.py`): adding only the
+query's own pair to the bank gives +1.25 [+1.14, +1.35] on the mixtures, against +1.21 with all 45
+pairs (difference +0.04 [+0.03, +0.06]) and +0.86 with the other 44 pairs only
+(`mix_own_pair.csv`, per pair `mix_own_pair_pairs.csv`).
+
 ## 5. Files
 
 | path | what |
@@ -247,7 +275,8 @@ figures in `mixtures_v1/results/figures/`.
 | `mixtures_v1/jpeg_by_quality.py` | JPEG q20/10/5 by quality |
 | `mixtures_v1/knn_bank.py`, `mix_by_family.py` | the k curve on the bank; mixtures by family, per pair and loss tails |
 | `mixtures_v1/pca_dscon.py`, `slides_figs.py` | PCA of the descriptor space and the figures in `OUTLINE.md` |
-| `mixtures_v1/results/` | summary CSVs for every table above, and `figures/` |
+| `mixtures_v1/fig_tip.py`, `param_knn.py`, `mix_own_pair.py` | journal Figs. 2-4, parametric splits with k-NN, mixtures with the own pair's references |
+| `mixtures_v1/results/` | summary CSVs for every table above, and `figures/` (journal figures in `figures/paper/`) |
 
 **Running the code.**
 - `example_dscon.py` runs from this repository.
